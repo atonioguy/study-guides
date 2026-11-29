@@ -595,7 +595,7 @@ Q('m5-tenets','a','A parenting blog asks whether a child\'s self-esteem comes mo
  'Inborn traits versus parenting is nature versus nurture. Active versus passive asks whether the child shapes her own development.');
 Q('m5-tenets','c','Piaget and Vygotsky agree on two of the three tenets. Which one do they disagree on?',
  ['Continuity versus discontinuity','Nature versus nurture','Active child versus passive child'],
- 'Piaget saw development as discontinuous stages and Vygotsky saw it as continuous. Both leaned toward nurture and both saw children as active.');
+ 'Piaget saw development as discontinuous stages and Vygotsky saw it as continuous. Both leaned toward nurture and both saw children as active.', {cut:1});
 Q('m5-tenets','c','How did Piaget and Vygotsky view the continuity of cognitive development, respectively?',
  ['Discontinuous; continuous','Continuous; discontinuous','Discontinuous; discontinuous','Continuous; continuous'],
  'Piaget\'s stage theory makes development discontinuous; Vygotsky saw it as continuous.');
@@ -604,14 +604,14 @@ Q('m5-tenets','r','Which describes Piaget\'s stance on the three tenets?',
  'Piaget: discontinuous stages, more nurture, and children as active participants. Continuous, more nurture, active is Vygotsky\'s stance.');
 Q('m5-tenets','r','Which describes Vygotsky\'s stance on the three tenets?',
  ['Continuous, more nurture, active','Discontinuous, more nurture, active','Continuous, more nature, passive','Discontinuous, more nature, passive'],
- 'Vygotsky: continuous, more nurture, active. Discontinuous, more nurture, active is Piaget\'s stance.');
+ 'Vygotsky: continuous, more nurture, active. Discontinuous, more nurture, active is Piaget\'s stance.', {cut:1});
 Q('m5-tenets','f','The figure contrasts a smooth growth curve (left) with a staircase (right). Which debate does it illustrate?',
  ['Continuity versus discontinuity','Nature versus nurture','Active child versus passive child'],
  'A smooth curve is continuous development; a staircase is development in stages (discontinuous).', {fig:'o_tenets'});
 TF('m5-tenets','t','Vygotsky viewed cognitive development as discontinuous.', false,
- 'Vygotsky viewed it as continuous. Piaget is the one who saw discontinuous stages.');
+ 'Vygotsky viewed it as continuous. Piaget is the one who saw discontinuous stages.', {cut:1});
 TF('m5-tenets','t','Piaget viewed cognitive development as discontinuous.', true,
- 'Piaget\'s four stages make development discontinuous. Vygotsky saw it as continuous.');
+ 'Piaget\'s four stages make development discontinuous. Vygotsky saw it as continuous.', {cut:1});
 TF('m5-tenets','t','Piaget and Vygotsky both saw cognitive development as due more to nurture than nature.', true,
  'Both leaned toward nurture. Where they split was continuity: Piaget discontinuous, Vygotsky continuous.');
 Q('m5-tenets','a','A girl\'s adult height lands right where her parents\' heights predicted, even though she ate poorly for much of childhood. Which side of a developmental debate does this support?',
@@ -1250,7 +1250,7 @@ BANK.forEach(q => { _n[q.t] = (_n[q.t] || 0) + 1; q.id = q.t + '-' + _n[q.t]; if
 const QBYID = Object.fromEntries(BANK.map(q => [q.id, q]));
 // plain-definition items replaced by a vignette version move to "Recycled" (shown, but not counted)
 BANK.forEach(q => { if (!q.replaces) return; const old = BANK.find(x => x !== q && !x.replaces && x.q.startsWith(q.replaces)); if (old) old.rec = 1; else console.warn('replaces: no match for', q.replaces); });
-const inUse = (q, inc) => inc || !q.rec;
+const inUse = (q, inc) => !q.cut && (inc || !q.rec);
 
 // storage
 const KEY = 'bmsc3324_exam3_v1';
@@ -1341,7 +1341,7 @@ function stopTimer() { if (timerH) { clearInterval(timerH); timerH = null; } }
 const fmtT = ms => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 function mockView() {
   if (S.mock) return mockQ();
-  const pool = BANK.filter(q => S.set['m' + TOPICS[q.t].m] && inUse(q, S.set.rec)); const nRec = BANK.filter(q => q.rec).length;
+  const pool = BANK.filter(q => S.set['m' + TOPICS[q.t].m] && inUse(q, S.set.rec)); const nRec = BANK.filter(q => q.rec && !q.cut).length;
   const n = Math.min(+S.set.len, pool.length), un = pool.filter(q => !S.q[q.id]).length;
   const seg = (key, vals) => `<div class="seg" data-key="${key}">${vals.map(([v, l]) => `<button type="button" data-v="${v}" class="${String(S.set[key]) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   $('#app').innerHTML = `
@@ -1360,7 +1360,7 @@ function mockView() {
   <h2>Past mocks</h2>
   ${S.hist.length ? `<p class="sm"><button class="btn link sm" id="clrHist" style="margin-left:0;padding-left:0">Clear mock history</button> <span class="mut">Question answers stay.</span></p>
   <table class="res"><tr><th>#</th><th>Date</th><th>Score</th></tr>${S.hist.slice().reverse().map(x => `<tr><td>${x.n}</td><td>${new Date(x.d).toLocaleDateString()}</td><td>${x.s} / ${x.of}</td></tr>`).join('')}</table>` : '<p class="mut sm">None yet.</p>'}
-  <p class="sm mut" style="margin-top:28px"><button class="btn link sm" id="reset" style="margin-left:0;padding-left:0">Reset progress</button> · v1.2</p>`;
+  <p class="sm mut" style="margin-top:28px"><button class="btn link sm" id="reset" style="margin-left:0;padding-left:0">Reset progress</button> · v1.3</p>`;
   document.querySelectorAll('[data-mod]').forEach(c => c.onchange = () => { S.set[c.dataset.mod] = c.checked; save(); mockView(); });
   document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.key; const v = b.dataset.v; S.set[k] = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v; save(); mockView(); });
   $('#startMock').onclick = () => startMock();
@@ -1497,7 +1497,7 @@ function prDraw() {
   let last = null;
   list.innerHTML = P.map(q => { const head = q.t !== last ? `<h2 class="sechead"><span class="mut sm">M${TOPICS[q.t].m} · ${P.filter(x => x.t === q.t).length}</span><br>${esc(TOPICS[q.t].name)}</h2>` : ''; last = q.t; return head + `<div class="qcard" data-q="${q.id}" data-n="${P.indexOf(q) + 1}"></div>`; }).join('');
   if (!S.pf.rec) {
-    const R = BANK.filter(q => q.rec && inSec(q, S.pf.sec)).sort((a, b) => ORDER.indexOf(a.t) - ORDER.indexOf(b.t));
+    const R = BANK.filter(q => q.rec && !q.cut && inSec(q, S.pf.sec)).sort((a, b) => ORDER.indexOf(a.t) - ORDER.indexOf(b.t));
     if (R.length) list.insertAdjacentHTML('beforeend', `<details class="recyc"><summary>Recycled: original definition versions (${R.length})</summary><p class="mut sm">Each of these was replaced by a scenario version. They don't count toward the totals or the filters above, and mocks skip them unless you turn them on in the Mock exam tab.</p>${R.map(q => `<div class="qcard" data-q="${q.id}"></div>`).join('')}</details>`);
   }
   list.querySelectorAll('.qcard').forEach(c => qCard(c));

@@ -17,7 +17,7 @@ Q('m5-tenets','a','A parenting blog asks whether a child\'s self-esteem comes mo
  'Inborn traits versus parenting is nature versus nurture. Active versus passive asks whether the child shapes her own development.');
 Q('m5-tenets','c','Piaget and Vygotsky agree on two of the three tenets. Which one do they disagree on?',
  ['Continuity versus discontinuity','Nature versus nurture','Active child versus passive child'],
- 'Piaget saw development as discontinuous stages and Vygotsky saw it as continuous. Both leaned toward nurture and both saw children as active.');
+ 'Piaget saw development as discontinuous stages and Vygotsky saw it as continuous. Both leaned toward nurture and both saw children as active.', {cut:1});
 Q('m5-tenets','c','How did Piaget and Vygotsky view the continuity of cognitive development, respectively?',
  ['Discontinuous; continuous','Continuous; discontinuous','Discontinuous; discontinuous','Continuous; continuous'],
  'Piaget\'s stage theory makes development discontinuous; Vygotsky saw it as continuous.');
@@ -26,14 +26,14 @@ Q('m5-tenets','r','Which describes Piaget\'s stance on the three tenets?',
  'Piaget: discontinuous stages, more nurture, and children as active participants. Continuous, more nurture, active is Vygotsky\'s stance.');
 Q('m5-tenets','r','Which describes Vygotsky\'s stance on the three tenets?',
  ['Continuous, more nurture, active','Discontinuous, more nurture, active','Continuous, more nature, passive','Discontinuous, more nature, passive'],
- 'Vygotsky: continuous, more nurture, active. Discontinuous, more nurture, active is Piaget\'s stance.');
+ 'Vygotsky: continuous, more nurture, active. Discontinuous, more nurture, active is Piaget\'s stance.', {cut:1});
 Q('m5-tenets','f','The figure contrasts a smooth growth curve (left) with a staircase (right). Which debate does it illustrate?',
  ['Continuity versus discontinuity','Nature versus nurture','Active child versus passive child'],
  'A smooth curve is continuous development; a staircase is development in stages (discontinuous).', {fig:'o_tenets'});
 TF('m5-tenets','t','Vygotsky viewed cognitive development as discontinuous.', false,
- 'Vygotsky viewed it as continuous. Piaget is the one who saw discontinuous stages.');
+ 'Vygotsky viewed it as continuous. Piaget is the one who saw discontinuous stages.', {cut:1});
 TF('m5-tenets','t','Piaget viewed cognitive development as discontinuous.', true,
- 'Piaget\'s four stages make development discontinuous. Vygotsky saw it as continuous.');
+ 'Piaget\'s four stages make development discontinuous. Vygotsky saw it as continuous.', {cut:1});
 TF('m5-tenets','t','Piaget and Vygotsky both saw cognitive development as due more to nurture than nature.', true,
  'Both leaned toward nurture. Where they split was continuity: Piaget discontinuous, Vygotsky continuous.');
 Q('m5-tenets','a','A girl\'s adult height lands right where her parents\' heights predicted, even though she ate poorly for much of childhood. Which side of a developmental debate does this support?',

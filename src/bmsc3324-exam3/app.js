@@ -5,7 +5,7 @@ BANK.forEach(q => { _n[q.t] = (_n[q.t] || 0) + 1; q.id = q.t + '-' + _n[q.t]; if
 const QBYID = Object.fromEntries(BANK.map(q => [q.id, q]));
 // plain-definition items replaced by a vignette version move to "Recycled" (shown, but not counted)
 BANK.forEach(q => { if (!q.replaces) return; const old = BANK.find(x => x !== q && !x.replaces && x.q.startsWith(q.replaces)); if (old) old.rec = 1; else console.warn('replaces: no match for', q.replaces); });
-const inUse = (q, inc) => inc || !q.rec;
+const inUse = (q, inc) => !q.cut && (inc || !q.rec);
 
 // storage
 const KEY = 'bmsc3324_exam3_v1';
@@ -96,7 +96,7 @@ function stopTimer() { if (timerH) { clearInterval(timerH); timerH = null; } }
 const fmtT = ms => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 function mockView() {
   if (S.mock) return mockQ();
-  const pool = BANK.filter(q => S.set['m' + TOPICS[q.t].m] && inUse(q, S.set.rec)); const nRec = BANK.filter(q => q.rec).length;
+  const pool = BANK.filter(q => S.set['m' + TOPICS[q.t].m] && inUse(q, S.set.rec)); const nRec = BANK.filter(q => q.rec && !q.cut).length;
   const n = Math.min(+S.set.len, pool.length), un = pool.filter(q => !S.q[q.id]).length;
   const seg = (key, vals) => `<div class="seg" data-key="${key}">${vals.map(([v, l]) => `<button type="button" data-v="${v}" class="${String(S.set[key]) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   $('#app').innerHTML = `
@@ -115,7 +115,7 @@ function mockView() {
   <h2>Past mocks</h2>
   ${S.hist.length ? `<p class="sm"><button class="btn link sm" id="clrHist" style="margin-left:0;padding-left:0">Clear mock history</button> <span class="mut">Question answers stay.</span></p>
   <table class="res"><tr><th>#</th><th>Date</th><th>Score</th></tr>${S.hist.slice().reverse().map(x => `<tr><td>${x.n}</td><td>${new Date(x.d).toLocaleDateString()}</td><td>${x.s} / ${x.of}</td></tr>`).join('')}</table>` : '<p class="mut sm">None yet.</p>'}
-  <p class="sm mut" style="margin-top:28px"><button class="btn link sm" id="reset" style="margin-left:0;padding-left:0">Reset progress</button> · v1.2</p>`;
+  <p class="sm mut" style="margin-top:28px"><button class="btn link sm" id="reset" style="margin-left:0;padding-left:0">Reset progress</button> · v1.3</p>`;
   document.querySelectorAll('[data-mod]').forEach(c => c.onchange = () => { S.set[c.dataset.mod] = c.checked; save(); mockView(); });
   document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.key; const v = b.dataset.v; S.set[k] = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v; save(); mockView(); });
   $('#startMock').onclick = () => startMock();
@@ -252,7 +252,7 @@ function prDraw() {
   let last = null;
   list.innerHTML = P.map(q => { const head = q.t !== last ? `<h2 class="sechead"><span class="mut sm">M${TOPICS[q.t].m} · ${P.filter(x => x.t === q.t).length}</span><br>${esc(TOPICS[q.t].name)}</h2>` : ''; last = q.t; return head + `<div class="qcard" data-q="${q.id}" data-n="${P.indexOf(q) + 1}"></div>`; }).join('');
   if (!S.pf.rec) {
-    const R = BANK.filter(q => q.rec && inSec(q, S.pf.sec)).sort((a, b) => ORDER.indexOf(a.t) - ORDER.indexOf(b.t));
+    const R = BANK.filter(q => q.rec && !q.cut && inSec(q, S.pf.sec)).sort((a, b) => ORDER.indexOf(a.t) - ORDER.indexOf(b.t));
     if (R.length) list.insertAdjacentHTML('beforeend', `<details class="recyc"><summary>Recycled: original definition versions (${R.length})</summary><p class="mut sm">Each of these was replaced by a scenario version. They don't count toward the totals or the filters above, and mocks skip them unless you turn them on in the Mock exam tab.</p>${R.map(q => `<div class="qcard" data-q="${q.id}"></div>`).join('')}</details>`);
   }
   list.querySelectorAll('.qcard').forEach(c => qCard(c));
