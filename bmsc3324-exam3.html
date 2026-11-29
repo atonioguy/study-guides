@@ -1359,8 +1359,8 @@ function qBody(q, order, picked, reveal, change) {
 }
 const secName = t => `M${TOPICS[t].m}: ${TOPICS[t].name}`;
 function secSelect(id, val) {
-  return `<select id="${id}" aria-label="Section"><option value="all">All sections</option>
-  ${[5, 6].map(m => `<optgroup label="Module ${m}: ${m === 5 ? 'Lifespan development' : 'Emotion and motivation'}"><option value="m${m}">M${m}: all</option>${ORDER.filter(t => TOPICS[t].m === m).map(t => `<option value="${t}">${secName(t)}</option>`).join('')}</optgroup>`).join('')}
+  return `<select id="${id}" aria-label="Section"><option value="all" data-l="All sections">All sections</option>
+  ${[5, 6].map(m => `<optgroup label="Module ${m}: ${m === 5 ? 'Lifespan development' : 'Emotion and motivation'}"><option value="m${m}" data-l="M${m}: all">M${m}: all</option>${ORDER.filter(t => TOPICS[t].m === m).map(t => `<option value="${t}" data-l="${esc(secName(t))}">${secName(t)}</option>`).join('')}</optgroup>`).join('')}
   </select>`.replace(`value="${val}"`, `value="${val}" selected`);
 }
 const inSec = (q, v) => v === 'all' || q.t === v || q.t.startsWith(v + '-');
@@ -1394,7 +1394,7 @@ function mockView() {
   <h2>Past mocks</h2>
   ${S.hist.length ? `<p class="sm"><button class="btn link sm" id="clrHist" style="margin-left:0;padding-left:0">Clear mock history</button> <span class="mut">Question answers stay.</span></p>
   <table class="res"><tr><th>#</th><th>Date</th><th>Score</th></tr>${S.hist.slice().reverse().map(x => `<tr><td>${x.n}</td><td>${new Date(x.d).toLocaleDateString()}</td><td>${x.s} / ${x.of}</td></tr>`).join('')}</table>` : '<p class="mut sm">None yet.</p>'}
-  <p class="sm mut" style="margin-top:28px"><button class="btn link sm" id="reset" style="margin-left:0;padding-left:0">Reset progress</button> · v1.7</p>`;
+  <p class="sm mut" style="margin-top:28px"><button class="btn link sm" id="reset" style="margin-left:0;padding-left:0">Reset progress</button> · v1.8</p>`;
   document.querySelectorAll('[data-mod]').forEach(c => c.onchange = () => { S.set[c.dataset.mod] = c.checked; save(); mockView(); });
   document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.key; const v = b.dataset.v; S.set[k] = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v; save(); mockView(); });
   $('#startMock').onclick = () => startMock();
@@ -1501,9 +1501,9 @@ function mockFinish() {
 
 // ---------- PRACTICE ----------
 let PR = null; // one-at-a-time run in progress
-function prPool() {
-  const f = S.pf;
-  return BANK.filter(q => inUse(q, f.rec) && inSec(q, f.sec) && (!f.missed || (S.q[q.id] && S.q[q.id].c === false)) && (!f.flag || S.flag[q.id]) && (!f.un || !S.q[q.id]))
+function prPool(sec) {
+  const f = S.pf; sec = sec || f.sec;
+  return BANK.filter(q => inUse(q, f.rec) && inSec(q, sec) && (!f.missed || (S.q[q.id] && S.q[q.id].c === false)) && (!f.flag || S.flag[q.id]) && (!f.un || !S.q[q.id]))
     .sort((a, b) => ORDER.indexOf(a.t) - ORDER.indexOf(b.t));
 }
 function practiceView() {
@@ -1527,6 +1527,9 @@ function practiceView() {
 }
 function prDraw() {
   const P = prPool(), list = $('#plist'); if (!list) return;
+  // each dropdown option shows how many questions it holds under the current filters
+  const all = prPool('all');
+  document.querySelectorAll('#psel option').forEach(o => { o.textContent = `${o.dataset.l} (${all.filter(q => inSec(q, o.value)).length})`; });
   $('#pcnt').textContent = `${P.length} question${P.length === 1 ? '' : 's'}`; $('#pquiz').disabled = !P.length;
   prClr(P);
   if (!P.length) { list.innerHTML = '<p class="mut">No questions match these filters.</p>'; return; }
