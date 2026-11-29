@@ -614,6 +614,31 @@ TF('m5-tenets','t','Piaget viewed cognitive development as discontinuous.', true
  'Piaget\'s four stages make development discontinuous. Vygotsky saw it as continuous.');
 TF('m5-tenets','t','Piaget and Vygotsky both saw cognitive development as due more to nurture than nature.', true,
  'Both leaned toward nurture. Where they split was continuity: Piaget discontinuous, Vygotsky continuous.');
+Q('m5-tenets','a','A girl\'s adult height lands right where her parents\' heights predicted, even though she ate poorly for much of childhood. Which side of a developmental debate does this support?',
+ ['Nature','Nurture','Continuity','Discontinuity'],
+ 'Height tracking genetics despite diet supports nature, the side that credits innate biology and genetics. Nurture credits experiences such as diet.');
+Q('m5-tenets','a','A child from an under-resourced school gains substantially on intelligence tests after moving to a district with tutoring and enriched classrooms. Which side of a developmental debate does this support?',
+ ['Nurture','Nature','Continuity','Discontinuity'],
+ 'Intelligence changing with environmental resources supports nurture. Nature would predict intelligence stays stable regardless of resources.');
+Q('m5-tenets','a','A temperament study finds that infants rated shy and anxious at 4 months still report low self-esteem as teens, even those raised by warm, encouraging parents. Which side of a developmental debate does this support?',
+ ['Nature','Nurture','Active child','Passive child'],
+ 'Self-esteem following inborn temperament despite parenting supports nature. Nurture would credit the parenting.');
+Q('m5-tenets','a','Two siblings lose their father in the same accident. One seeks out her own ways to cope, keeps up her routines, and recovers well; the other waits for things to improve and struggles. The first sibling best illustrates which view?',
+ ['Active child','Passive child','Continuity','Discontinuity'],
+ 'Directing her own recovery through her behavior fits the active child view. The passive view holds that people are at the mercy of their environment.');
+Q('m5-tenets','a','A theorist argues that children are born with blank minds and are shaped by whatever experiences the adults around them select. Which view is this?',
+ ['Passive child','Active child','Continuity','Discontinuity'],
+ 'Blank minds altered by selected experiences describes the passive child view. The active view has children influencing their own development through behavior.');
+Q('m5-tenets','a','A researcher argues that vocabulary growth is simply additive: children pick up a few more words each week, the same way at every age. Which view is this?',
+ ['Continuity','Discontinuity','Active child','Passive child'],
+ 'Gradual, additive learning that works the same at every age is the continuous view. Discontinuity says we learn differently at different ages, in stages.');
+Q('m5-tenets','a','A teacher notices that a 7-year-old now reasons in a qualitatively different way than she did at 5, not just faster or with more facts. Which view does this observation support?',
+ ['Discontinuity','Continuity','Nature','Nurture'],
+ 'A change in the kind of thinking, not just the amount, supports discontinuity, development in stages. Continuity describes fluid, gradual change.');
+TF('m5-tenets','t','Evidence that resilience can be built through therapy and social support favors the nature side of the nature versus nurture debate.', false,
+ 'Resilience that can be developed through experience favors nurture. Nature would hold that we are born resilient or not.');
+TF('m5-tenets','t','A child who seeks out books on her own and asks to join a reading club is shaping her own development, which fits the active child view.', true,
+ 'Influencing your own development through behavior is the active child view.');
 
 /* ---- m5-piaget ---- */
 Q('m5-piaget','a','A toddler whose scheme is "apples are round and red" points at a cherry and says "apple!" Which process is she using?',
@@ -1335,7 +1360,7 @@ function mockView() {
   <h2>Past mocks</h2>
   ${S.hist.length ? `<p class="sm"><button class="btn link sm" id="clrHist" style="margin-left:0;padding-left:0">Clear mock history</button> <span class="mut">Question answers stay.</span></p>
   <table class="res"><tr><th>#</th><th>Date</th><th>Score</th></tr>${S.hist.slice().reverse().map(x => `<tr><td>${x.n}</td><td>${new Date(x.d).toLocaleDateString()}</td><td>${x.s} / ${x.of}</td></tr>`).join('')}</table>` : '<p class="mut sm">None yet.</p>'}
-  <p class="sm mut" style="margin-top:28px"><button class="btn link sm" id="reset" style="margin-left:0;padding-left:0">Reset progress</button> · v1.1</p>`;
+  <p class="sm mut" style="margin-top:28px"><button class="btn link sm" id="reset" style="margin-left:0;padding-left:0">Reset progress</button> · v1.2</p>`;
   document.querySelectorAll('[data-mod]').forEach(c => c.onchange = () => { S.set[c.dataset.mod] = c.checked; save(); mockView(); });
   document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.key; const v = b.dataset.v; S.set[k] = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v; save(); mockView(); });
   $('#startMock').onclick = () => startMock();
