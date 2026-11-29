@@ -46,8 +46,8 @@ function optOrder(q, seed) {
 // ---------- shared question state ----------
 // S.q[id] = {n: times answered, t: last answered (ms), c: last answer correct, p: option index picked}
 S.q = S.q || {}; S.flag = S.flag || {}; S.hist = S.hist || [];
-S.set = Object.assign({ len: MOCK_N, timer: true, fb: 'each', m5: true, m6: true, rec: false }, S.set || {});
-S.pf = Object.assign({ sec: 'all', missed: false, flag: false, un: false, show: false, rec: false }, S.pf || {});
+S.set = Object.assign({ len: MOCK_N, timer: true, fb: 'each', m5: true, m6: true, rec: false, mix: true }, S.set || {});
+S.pf = Object.assign({ sec: 'all', missed: false, flag: false, un: false, show: false, rec: false, shuf: false, rep: false }, S.pf || {});
 const Q_MS = 47 * 60000 / MOCK_N; // same pace as the 47-minute, 30-question exam
 function record(q, pick) { const r = S.q[q.id] || { n: 0 }; r.n++; r.t = Date.now(); r.c = pick === q.ans; r.p = pick; S.q[q.id] = r; save(); }
 const age = q => (S.q[q.id] ? S.q[q.id].t : 0);
@@ -108,6 +108,7 @@ function mockView() {
     <label class="chk"><input type="checkbox" data-mod="rec" ${S.set.rec ? 'checked' : ''}> Include recycled definition questions (${nRec})</label>
     <div class="row"><span class="sm lab">Length</span>${seg('len', [[MOCK_N, MOCK_N + ' questions'], [10, '10 questions']])}</div>
     <div class="row"><span class="sm lab">Timer</span>${seg('timer', [[true, 'On'], [false, 'Off']])}<span class="mut sm">${S.set.timer ? Math.round(n * Q_MS / 60000) + ' min' : ''}</span></div>
+    <div class="row"><span class="sm lab">Order</span>${seg('mix', [[true, 'Mixed'], [false, 'By module']])}</div>
     <div class="row"><span class="sm lab">Feedback</span>${seg('fb', [['each', 'After each question'], ['end', 'At the end']])}</div>
     <p class="sm">${un} of ${pool.length} questions unseen.</p>
     <button class="btn pri" id="startMock" ${pool.length ? '' : 'disabled'}>Start mock ${S.hist.length + 1}</button>
@@ -115,7 +116,7 @@ function mockView() {
   <h2>Past mocks</h2>
   ${S.hist.length ? `<p class="sm"><button class="btn link sm" id="clrHist" style="margin-left:0;padding-left:0">Clear mock history</button> <span class="mut">Question answers stay.</span></p>
   <table class="res"><tr><th>#</th><th>Date</th><th>Score</th></tr>${S.hist.slice().reverse().map(x => `<tr><td>${x.n}</td><td>${new Date(x.d).toLocaleDateString()}</td><td>${x.s} / ${x.of}</td></tr>`).join('')}</table>` : '<p class="mut sm">None yet.</p>'}
-  <p class="sm mut" style="margin-top:28px"><button class="btn link sm" id="reset" style="margin-left:0;padding-left:0">Reset progress</button> · v1.4</p>`;
+  <p class="sm mut" style="margin-top:28px"><button class="btn link sm" id="reset" style="margin-left:0;padding-left:0">Reset progress</button> · v1.5</p>`;
   document.querySelectorAll('[data-mod]').forEach(c => c.onchange = () => { S.set[c.dataset.mod] = c.checked; save(); mockView(); });
   document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.key; const v = b.dataset.v; S.set[k] = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v; save(); mockView(); });
   $('#startMock').onclick = () => startMock();
@@ -146,7 +147,7 @@ function buildMock(len) {
     if (got.length < nm) got = pick(BANK.filter(x => x.t.startsWith('m' + m) && inUse(x, S.set.rec)), nm - got.length, got);
     res = res.concat(shuffle(got));
   });
-  return res;
+  return S.set.mix ? shuffle(res) : res;
 }
 function startMock() {
   const qs = buildMock(+S.set.len); if (!qs.length) return;
@@ -235,13 +236,15 @@ function practiceView() {
   <p class="mut">Every question the mock exams use, grouped by section. You can change an answer anytime. Tap your answer again to clear it.</p>
   <div class="filters">
     <div class="row">${secSelect('psel', S.pf.sec)}</div>
-    <div class="row">${pill('missed', 'Missed')}${pill('flag', 'Flagged')}${pill('un', 'Unanswered')}${pill('show', 'Show all answers')}${pill('rec', 'Include recycled')}</div>
+    <div class="row">${pill('missed', 'Missed')}${pill('flag', 'Flagged')}${pill('un', 'Unanswered')}${pill('show', 'Show all answers')}${pill('rec', 'Include recycled')}${pill('shuf', 'Shuffle')}</div>
     <div class="row"><button class="btn pri" id="pquiz">Quiz me one at a time</button><span class="mut sm" id="pcnt"></span><button class="btn sm" id="pclr" title="Clears your answers to the questions shown with the current filters. Flags and mock history are kept.">Reset answers</button></div>
+    <label class="chk rep"><input type="checkbox" id="prep" ${S.pf.rep ? 'checked' : ''}> Repeat missed until right</label>
   </div>
   <div class="plist" id="plist"></div>`;
   $('#psel').onchange = e => { S.pf.sec = e.target.value; save(); prDraw(); };
-  document.querySelectorAll('[data-pf]').forEach(b => b.onclick = () => { const k = b.dataset.pf; S.pf[k] = !S.pf[k]; b.classList.toggle('on', S.pf[k]); b.setAttribute('aria-pressed', S.pf[k]); save(); prDraw(); });
-  $('#pquiz').onclick = () => runPractice(prPool(), 'Practice');
+  document.querySelectorAll('[data-pf]').forEach(b => b.onclick = () => { const k = b.dataset.pf; S.pf[k] = !S.pf[k]; b.classList.toggle('on', S.pf[k]); b.setAttribute('aria-pressed', S.pf[k]); if (k === 'shuf') delete S.pfOrd; save(); prDraw(); });
+  $('#prep').onchange = e => { S.pf.rep = e.target.checked; save(); };
+  $('#pquiz').onclick = () => runPractice(prPool(), 'Practice', { shuf: S.pf.shuf, rep: S.pf.rep });
   prDraw();
 }
 function prDraw() {
@@ -249,6 +252,19 @@ function prDraw() {
   $('#pcnt').textContent = `${P.length} question${P.length === 1 ? '' : 's'}`; $('#pquiz').disabled = !P.length;
   prClr(P);
   if (!P.length) { list.innerHTML = '<p class="mut">No questions match these filters.</p>'; return; }
+  if (S.pf.shuf) {
+    const key = JSON.stringify([S.pf.sec, S.pf.missed, S.pf.flag, S.pf.un, S.pf.rec]);
+    if (!S.pfOrd || S.pfOrd.k !== key) { S.pfOrd = { k: key, ids: shuffle(P).map(q => q.id) }; save(); }
+    const rk = new Map(S.pfOrd.ids.map((id, i) => [id, i])), rank = q => rk.has(q.id) ? rk.get(q.id) : 1e9;
+    const sh = P.slice().sort((a, b) => rank(a) - rank(b));
+    list.innerHTML = `<p class="shufbar mut sm">Shuffled order <button class="btn link sm" id="reshuf">Reshuffle</button><button class="btn link sm" id="unshuf">Back to normal order</button></p>` +
+      sh.map((q, i) => `<div class="qcard" data-q="${q.id}" data-n="${i + 1}"></div>`).join('');
+    $('#reshuf').onclick = () => { delete S.pfOrd; save(); prDraw(); };
+    $('#unshuf').onclick = () => document.querySelector('[data-pf="shuf"]').click();
+    list.querySelectorAll('.qcard').forEach(c => qCard(c));
+    return;
+  }
+  delete S.pfOrd;
   let last = null;
   list.innerHTML = P.map(q => { const head = q.t !== last ? `<h2 class="sechead"><span class="mut sm">M${TOPICS[q.t].m} · ${P.filter(x => x.t === q.t).length}</span><br>${esc(TOPICS[q.t].name)}</h2>` : ''; last = q.t; return head + `<div class="qcard" data-q="${q.id}" data-n="${P.indexOf(q) + 1}"></div>`; }).join('');
   if (!S.pf.rec) {
@@ -273,35 +289,42 @@ function qCard(c) {
     save(); qCard(c); prClr();
   });
 }
-function runPractice(pool, title) {
-  const qs = shuffle(pool).sort((a, b) => age(a) - age(b));
-  PR = { qs, i: 0, picks: {}, title, seed: String(Date.now()) };
+const REP_GAP = 3; // a missed question comes back this many questions later
+function runPractice(pool, title, opt) {
+  opt = opt || {};
+  // Shuffle on: fully random. Off: unanswered first, then the ones answered longest ago
+  const qs = opt.shuf ? shuffle(pool) : shuffle(pool).sort((a, b) => age(a) - age(b));
+  // one entry per showing; with opt.rep a miss adds another showing of the same question
+  PR = { E: qs.map(q => ({ q, pick: undefined, again: false })), n: qs.length, i: 0, right: 0, missed: [], title, opt, seed: String(Date.now()) };
   window.scrollTo(0, 0); prShow();
 }
 function prShow() {
-  const p = PR;
-  if (p.i >= p.qs.length) {
-    const right = p.qs.filter(q => p.picks[q.id] === q.ans).length, miss = p.qs.filter(q => p.picks[q.id] !== q.ans);
-    $('#app').innerHTML = `<h1>${esc(p.title)} done</h1><p>${right} / ${p.qs.length} correct</p>
+  const p = PR, E = p.E;
+  if (p.i >= E.length) {
+    const miss = p.missed.map(id => QBYID[id]);
+    $('#app').innerHTML = `<h1>${esc(p.title)} done</h1><p>${p.right} / ${p.n} correct${p.opt.rep && miss.length ? ' on the first try' : ''}</p>
     <div class="row">${miss.length ? `<button class="btn pri" id="prRetry">Retry the ${miss.length} missed</button>` : ''}<button class="btn" id="prBack">Back to practice</button></div>`;
-    if ($('#prRetry')) $('#prRetry').onclick = () => runPractice(miss, 'Retry');
+    if ($('#prRetry')) $('#prRetry').onclick = () => runPractice(miss, 'Retry', p.opt);
     $('#prBack').onclick = () => { PR = null; practiceView(); };
     return;
   }
-  const q = p.qs[p.i], order = optOrder(q, p.seed), pk = p.picks[q.id], done = pk !== undefined, last = p.i === p.qs.length - 1;
+  const e = E[p.i], q = e.q, order = optOrder(q, p.seed + ':' + p.i), done = e.pick !== undefined, last = p.i === E.length - 1;
   $('#app').innerHTML = `
-  <div class="qhead">${qTag(q, (p.i + 1) + ' of ' + p.qs.length)}${flagBtn(q)}</div>
-  <div class="bar"><i style="width:${p.i / p.qs.length * 100}%"></i></div>
-  ${qBody(q, order, done ? pk : null, done, false)}
-  <div id="fb">${done ? fb(q, pk) : ''}</div>
+  <div class="qhead">${qTag(q, (p.i + 1) + ' of ' + E.length)}${e.again ? '<span class="again">Again</span>' : ''}${flagBtn(q)}</div>
+  <div class="bar"><i style="width:${p.i / E.length * 100}%"></i></div>
+  ${qBody(q, order, done ? e.pick : null, done, false)}
+  <div id="fb">${done ? fb(q, e.pick) : ''}</div>
   <div class="row nav2">${p.i > 0 ? '<button class="btn" id="prPrev">Back</button>' : ''}<button class="btn pri" id="prNext" ${done ? '' : 'disabled'}>${last ? 'Finish' : 'Next'}</button><button class="btn link" id="prEnd">End</button></div>`;
   document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
-    if (p.picks[q.id] !== undefined) return; const i = +b.dataset.i; p.picks[q.id] = i; record(q, i); prShow();
+    if (e.pick !== undefined) return; const i = +b.dataset.i; e.pick = i; const ok = i === q.ans;
+    if (!e.again) { if (ok) p.right++; else p.missed.push(q.id); }
+    if (!ok && p.opt.rep) E.splice(Math.min(p.i + 1 + REP_GAP, E.length), 0, { q, pick: undefined, again: true });
+    record(q, i); prShow();
     const f = $('#fb'); if (f && f.getBoundingClientRect().bottom > window.innerHeight) f.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
   if ($('#prPrev')) $('#prPrev').onclick = () => { p.i--; window.scrollTo(0, 0); prShow(); };
   $('#prNext').onclick = () => { p.i++; window.scrollTo(0, 0); prShow(); };
-  $('#prEnd').onclick = () => { p.i = p.qs.length; prShow(); };
+  $('#prEnd').onclick = () => { p.i = E.length; prShow(); };
 }
 
 // ---------- peek panel ----------
