@@ -264,7 +264,7 @@ TF('m5-brain','t','During adolescence, thinking shifts from concrete to abstract
 TF('m5-brain','a','A 19-year-old who now weighs future consequences before acting is benefiting from his maturing prefrontal cortex.', true,
  'The prefrontal cortex matures later in adolescence, raising self-regulation and future orientation; the dopaminergic changes come early.');
 TF('m5-brain','a','A 13-year-old\'s sudden surge in thrill seeking is driven mainly by changes in his dopaminergic system rather than his prefrontal cortex.', true,
- 'Early dopaminergic changes raise sensation seeking; the prefrontal cortex matures later and adds self-regulation.');
+ 'Early dopaminergic changes raise sensation seeking; the prefrontal cortex matures later and adds self-regulation.', {cut:1});
 
 /* ---- m5-social ---- */
 Q('m5-social','r','How do peers relate to the role of parents during adolescence?',
@@ -347,9 +347,9 @@ Q('m5-theories','c','Longevity theory and wear and tear theory belong to which c
 TF('m5-theories','a','A man whose hair grays as his hormone levels fall is showing evidence for a damage or error theory of aging.', false,
  'Graying with falling hormones is evidence for endocrine theory, which is programmed: hormones act as biological clocks.');
 TF('m5-theories','t','Cross-linking theory is a damage or error theory of aging.', true,
- 'Accumulated cross-linked proteins damage tissue, which makes it a damage or error theory.');
+ 'Accumulated cross-linked proteins damage tissue, which makes it a damage or error theory.', {cut:1});
 TF('m5-theories','t','Immunological theory is a programmed theory of aging.', true,
- 'Immunological theory is listed under the programmed theories, with longevity and endocrine. Cross-linking, free radicals, and the rest are damage or error.');
+ 'Immunological theory is listed under the programmed theories, with longevity and endocrine. Cross-linking, free radicals, and the rest are damage or error.', {cut:1});
 
 Q('m5-theories','c','Cross-linking theory and free radicals theory attribute aging to which causes, respectively?',
  ['Proteins bonding to each other; oxidative damage','Oxidative damage; proteins bonding to each other','Oxidative damage; unrepaired DNA damage','Unrepaired DNA damage; proteins bonding to each other'],

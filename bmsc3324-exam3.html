@@ -842,7 +842,7 @@ TF('m5-brain','t','During adolescence, thinking shifts from concrete to abstract
 TF('m5-brain','a','A 19-year-old who now weighs future consequences before acting is benefiting from his maturing prefrontal cortex.', true,
  'The prefrontal cortex matures later in adolescence, raising self-regulation and future orientation; the dopaminergic changes come early.');
 TF('m5-brain','a','A 13-year-old\'s sudden surge in thrill seeking is driven mainly by changes in his dopaminergic system rather than his prefrontal cortex.', true,
- 'Early dopaminergic changes raise sensation seeking; the prefrontal cortex matures later and adds self-regulation.');
+ 'Early dopaminergic changes raise sensation seeking; the prefrontal cortex matures later and adds self-regulation.', {cut:1});
 
 /* ---- m5-social ---- */
 Q('m5-social','r','How do peers relate to the role of parents during adolescence?',
@@ -925,9 +925,9 @@ Q('m5-theories','c','Longevity theory and wear and tear theory belong to which c
 TF('m5-theories','a','A man whose hair grays as his hormone levels fall is showing evidence for a damage or error theory of aging.', false,
  'Graying with falling hormones is evidence for endocrine theory, which is programmed: hormones act as biological clocks.');
 TF('m5-theories','t','Cross-linking theory is a damage or error theory of aging.', true,
- 'Accumulated cross-linked proteins damage tissue, which makes it a damage or error theory.');
+ 'Accumulated cross-linked proteins damage tissue, which makes it a damage or error theory.', {cut:1});
 TF('m5-theories','t','Immunological theory is a programmed theory of aging.', true,
- 'Immunological theory is listed under the programmed theories, with longevity and endocrine. Cross-linking, free radicals, and the rest are damage or error.');
+ 'Immunological theory is listed under the programmed theories, with longevity and endocrine. Cross-linking, free radicals, and the rest are damage or error.', {cut:1});
 
 Q('m5-theories','c','Cross-linking theory and free radicals theory attribute aging to which causes, respectively?',
  ['Proteins bonding to each other; oxidative damage','Oxidative damage; proteins bonding to each other','Oxidative damage; unrepaired DNA damage','Unrepaired DNA damage; proteins bonding to each other'],
@@ -1360,7 +1360,7 @@ function mockView() {
   <h2>Past mocks</h2>
   ${S.hist.length ? `<p class="sm"><button class="btn link sm" id="clrHist" style="margin-left:0;padding-left:0">Clear mock history</button> <span class="mut">Question answers stay.</span></p>
   <table class="res"><tr><th>#</th><th>Date</th><th>Score</th></tr>${S.hist.slice().reverse().map(x => `<tr><td>${x.n}</td><td>${new Date(x.d).toLocaleDateString()}</td><td>${x.s} / ${x.of}</td></tr>`).join('')}</table>` : '<p class="mut sm">None yet.</p>'}
-  <p class="sm mut" style="margin-top:28px"><button class="btn link sm" id="reset" style="margin-left:0;padding-left:0">Reset progress</button> · v1.3</p>`;
+  <p class="sm mut" style="margin-top:28px"><button class="btn link sm" id="reset" style="margin-left:0;padding-left:0">Reset progress</button> · v1.4</p>`;
   document.querySelectorAll('[data-mod]').forEach(c => c.onchange = () => { S.set[c.dataset.mod] = c.checked; save(); mockView(); });
   document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.key; const v = b.dataset.v; S.set[k] = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v; save(); mockView(); });
   $('#startMock').onclick = () => startMock();
