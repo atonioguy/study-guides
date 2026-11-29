@@ -46,7 +46,7 @@ function optOrder(q, seed) {
 // ---------- shared question state ----------
 // S.q[id] = {n: times answered, t: last answered (ms), c: last answer correct, p: option index picked}
 S.q = S.q || {}; S.flag = S.flag || {}; S.hist = S.hist || [];
-S.set = Object.assign({ len: MOCK_N, timer: true, fb: 'each', m5: true, m6: true, rec: false, mix: true }, S.set || {});
+S.set = Object.assign({ len: MOCK_N, timer: true, fb: 'each', m5: true, m6: true, rec: false, mshuf: false }, S.set || {}); delete S.set.mix;
 S.pf = Object.assign({ sec: 'all', missed: false, flag: false, un: false, show: false, rec: false, shuf: false, rep: false }, S.pf || {});
 const Q_MS = 47 * 60000 / MOCK_N; // same pace as the 47-minute, 30-question exam
 function record(q, pick) { const r = S.q[q.id] || { n: 0 }; r.n++; r.t = Date.now(); r.c = pick === q.ans; r.p = pick; S.q[q.id] = r; save(); }
@@ -108,7 +108,7 @@ function mockView() {
     <label class="chk"><input type="checkbox" data-mod="rec" ${S.set.rec ? 'checked' : ''}> Include recycled definition questions (${nRec})</label>
     <div class="row"><span class="sm lab">Length</span>${seg('len', [[MOCK_N, MOCK_N + ' questions'], [10, '10 questions']])}</div>
     <div class="row"><span class="sm lab">Timer</span>${seg('timer', [[true, 'On'], [false, 'Off']])}<span class="mut sm">${S.set.timer ? Math.round(n * Q_MS / 60000) + ' min' : ''}</span></div>
-    <div class="row"><span class="sm lab">Order</span>${seg('mix', [[true, 'Mixed'], [false, 'By module']])}</div>
+    <div class="row"><span class="sm lab">Shuffle</span>${seg('mshuf', [[false, 'Off'], [true, 'On']])}<span class="mut sm">${S.set.mshuf ? 'Both modules mixed together' : 'Module 5 first, then Module 6'}</span></div>
     <div class="row"><span class="sm lab">Feedback</span>${seg('fb', [['each', 'After each question'], ['end', 'At the end']])}</div>
     <p class="sm">${un} of ${pool.length} questions unseen.</p>
     <button class="btn pri" id="startMock" ${pool.length ? '' : 'disabled'}>Start mock ${S.hist.length + 1}</button>
@@ -116,7 +116,7 @@ function mockView() {
   <h2>Past mocks</h2>
   ${S.hist.length ? `<p class="sm"><button class="btn link sm" id="clrHist" style="margin-left:0;padding-left:0">Clear mock history</button> <span class="mut">Question answers stay.</span></p>
   <table class="res"><tr><th>#</th><th>Date</th><th>Score</th></tr>${S.hist.slice().reverse().map(x => `<tr><td>${x.n}</td><td>${new Date(x.d).toLocaleDateString()}</td><td>${x.s} / ${x.of}</td></tr>`).join('')}</table>` : '<p class="mut sm">None yet.</p>'}
-  <p class="sm mut" style="margin-top:28px"><button class="btn link sm" id="reset" style="margin-left:0;padding-left:0">Reset progress</button> · v1.5</p>`;
+  <p class="sm mut" style="margin-top:28px"><button class="btn link sm" id="reset" style="margin-left:0;padding-left:0">Reset progress</button> · v1.6</p>`;
   document.querySelectorAll('[data-mod]').forEach(c => c.onchange = () => { S.set[c.dataset.mod] = c.checked; save(); mockView(); });
   document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.key; const v = b.dataset.v; S.set[k] = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v; save(); mockView(); });
   $('#startMock').onclick = () => startMock();
@@ -147,7 +147,7 @@ function buildMock(len) {
     if (got.length < nm) got = pick(BANK.filter(x => x.t.startsWith('m' + m) && inUse(x, S.set.rec)), nm - got.length, got);
     res = res.concat(shuffle(got));
   });
-  return S.set.mix ? shuffle(res) : res;
+  return S.set.mshuf ? shuffle(res) : res;
 }
 function startMock() {
   const qs = buildMock(+S.set.len); if (!qs.length) return;
