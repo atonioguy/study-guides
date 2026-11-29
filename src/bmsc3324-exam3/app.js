@@ -116,7 +116,7 @@ function mockView() {
   <h2>Past mocks</h2>
   ${S.hist.length ? `<p class="sm"><button class="btn link sm" id="clrHist" style="margin-left:0;padding-left:0">Clear mock history</button> <span class="mut">Question answers stay.</span></p>
   <table class="res"><tr><th>#</th><th>Date</th><th>Score</th></tr>${S.hist.slice().reverse().map(x => `<tr><td>${x.n}</td><td>${new Date(x.d).toLocaleDateString()}</td><td>${x.s} / ${x.of}</td></tr>`).join('')}</table>` : '<p class="mut sm">None yet.</p>'}
-  <p class="sm mut" style="margin-top:28px"><button class="btn link sm" id="reset" style="margin-left:0;padding-left:0">Reset progress</button> · v1.6</p>`;
+  <p class="sm mut" style="margin-top:28px"><button class="btn link sm" id="reset" style="margin-left:0;padding-left:0">Reset progress</button> · v1.7</p>`;
   document.querySelectorAll('[data-mod]').forEach(c => c.onchange = () => { S.set[c.dataset.mod] = c.checked; save(); mockView(); });
   document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.key; const v = b.dataset.v; S.set[k] = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v; save(); mockView(); });
   $('#startMock').onclick = () => startMock();
@@ -354,7 +354,7 @@ const ovrOf = q => HL_OVR.find(o => q.q.startsWith(o[0]));
 const peekTopic = q => { const o = ovrOf(q); return (o && o[1]) || q.t; };
 function bestChunks(root, q) {
   const o = ovrOf(q);
-  if (o) { const c = chunksOf(root).find(c => c.els.map(e => e.textContent).join(' ').replace(/\s+/g, ' ').includes(o[2])); if (c) return [c]; }
+  if (o) { const all = chunksOf(root), cs = [].concat(o[2]).map(t => all.find(c => c.els.map(e => e.textContent).join(' ').replace(/\s+/g, ' ').includes(t))).filter(Boolean); if (cs.length) return [...new Set(cs)]; }
   if (!IDF) buildIDF();
   const qw = {};
   toks(q.o[q.ans] + ' ' + q.ex).forEach(w => qw[w] = Math.max(qw[w] || 0, 1));

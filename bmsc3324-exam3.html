@@ -344,6 +344,8 @@ ${FIG('marcia', 'Marcia\'s four identity statuses')}
 
 'm5-theories': `
 <p>No theory is fully satisfactory. Modern theories fall into two categories.</p>
+<ul><li>Programmed theories: longevity, endocrine, immunological.</li>
+<li>Damage or error theories: wear and tear, rate of living, cross-linking, free radicals, somatic DNA damage.</li></ul>
 <h4>Programmed</h4>
 <dl>
 <dt>${B('Longevity theory')}</dt><dd>Aging comes from genes switching on and off in sequence. Evidence: many of us age like a parent or grandparent.</dd>
@@ -1208,6 +1210,34 @@ TF('m6-motiv','t','In the behavior change pathway, intent/motivation comes befor
  'Awareness/education comes first, then intent/motivation, then behavioral change.');
 // Review-link overrides: [question stem prefix, topic to open (null = same), text of the cheat-sheet line to highlight]
 const HL_OVR = [
+ ['Piaget\'s concrete operations stage spans', null, 'Concrete operations (7–12 years)'],
+ ['Conservation, not symbolism, is the test', null, 'Test: conservation, understanding that changing'],
+ ['In Steinberg\'s image of "a powerful engi', null, 'cognitive control centers in the prefrontal cortex'],
+ ['A drug that blocks opioid receptors make', null, 'Liking: reward enjoyment'],
+ ['Which structure appears in the fear, rag', null, 'Medial amygdala → hippocampus → periaqueductal gray'],
+ ['Which theory of aging belongs to the pro', null, ['Programmed theories: longevity', 'Damage or error theories: wear and tear']],
+ ['Which theory of aging belongs to the dam', null, ['Programmed theories: longevity', 'Damage or error theories: wear and tear']],
+ ['Longevity theory and wear and tear theor', null, ['Programmed theories: longevity', 'Damage or error theories: wear and tear']],
+ ['A man whose hair grays as his hormone le', null, ['Programmed theories: longevity', 'Damage or error theories: wear and tear']],
+ ['A 78-year-old misses several bill paymen', null, 'difficulty in areas governed by the prefrontal cortex'],
+ ['A researcher tracks children from age 2 ', null, 'Is development fluid and gradual'],
+ ['A 3-year-old who knows the word "dog" se', null, 'Interpreting new information to fit existing'],
+ ['A child believes "all birds can fly." Af', null, 'Adjusting or restructuring the scheme'],
+ ['Which test marks the preoperational stag', null, 'Test: symbolism, representing real items'],
+ ['Thinking marked by irreversibility, cent', null, 'Thinking is marked by irreversibility'],
+ ['A second grader can add two-digit number', null, 'The level of problem solving'],
+ ['A drug blocks dopamine signaling. Which ', null, 'Activated by dopamine'],
+ ['Substance P, testosterone, and arginine-', null, 'Substance P, testosterone, arginine-vasopressin'],
+ ['Oxytocin, arginine-vasopressin, and endo', null, 'Oxytocin, arginine-vasopressin, endogenous opioids'],
+ ['Which two emotions appear on Plutchik\'s ', null, 'Acceptance, anger, anticipation (interest)'],
+ ['In Plutchik\'s wheel, annoyance, anger, a', null, 'Their intensity varies with arousal'],
+ ['How did Piaget and Vygotsky view the con', null, ['PiagetDiscontinuous', 'VygotskyContinuous']],
+ ['Piaget and Vygotsky both saw cognitive d', null, ['PiagetDiscontinuous', 'VygotskyContinuous']],
+ ['Early and late formal thought rely on wh', null, ['Early formal thought', 'Late formal thought']],
+ ['Cross-linking theory and free radicals t', null, ['Cross-linked proteins accumulate', 'Cumulative oxidative damage']],
+ ['Which statement correctly contrasts prim', null, ['Primary sex characteristics', 'Secondary sex characteristics']],
+ ['Opioids have which effects on the liking', null, ['Liking: reward enjoyment', 'Rage: anger and attack']],
+ ['Arginine-vasopressin is involved in both', null, ['Rage: anger and attack', 'Love: care and attachment']],
  ['Identical twins raised in different homes', null, 'Is development driven more by innate biology'],
  ['Which describes Piaget\'s stance', null, 'Discontinuous (stages)'],
  ['Which describes Vygotsky\'s stance', null, 'VygotskyContinuous'],
@@ -1364,7 +1394,7 @@ function mockView() {
   <h2>Past mocks</h2>
   ${S.hist.length ? `<p class="sm"><button class="btn link sm" id="clrHist" style="margin-left:0;padding-left:0">Clear mock history</button> <span class="mut">Question answers stay.</span></p>
   <table class="res"><tr><th>#</th><th>Date</th><th>Score</th></tr>${S.hist.slice().reverse().map(x => `<tr><td>${x.n}</td><td>${new Date(x.d).toLocaleDateString()}</td><td>${x.s} / ${x.of}</td></tr>`).join('')}</table>` : '<p class="mut sm">None yet.</p>'}
-  <p class="sm mut" style="margin-top:28px"><button class="btn link sm" id="reset" style="margin-left:0;padding-left:0">Reset progress</button> · v1.6</p>`;
+  <p class="sm mut" style="margin-top:28px"><button class="btn link sm" id="reset" style="margin-left:0;padding-left:0">Reset progress</button> · v1.7</p>`;
   document.querySelectorAll('[data-mod]').forEach(c => c.onchange = () => { S.set[c.dataset.mod] = c.checked; save(); mockView(); });
   document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.key; const v = b.dataset.v; S.set[k] = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v; save(); mockView(); });
   $('#startMock').onclick = () => startMock();
@@ -1602,7 +1632,7 @@ const ovrOf = q => HL_OVR.find(o => q.q.startsWith(o[0]));
 const peekTopic = q => { const o = ovrOf(q); return (o && o[1]) || q.t; };
 function bestChunks(root, q) {
   const o = ovrOf(q);
-  if (o) { const c = chunksOf(root).find(c => c.els.map(e => e.textContent).join(' ').replace(/\s+/g, ' ').includes(o[2])); if (c) return [c]; }
+  if (o) { const all = chunksOf(root), cs = [].concat(o[2]).map(t => all.find(c => c.els.map(e => e.textContent).join(' ').replace(/\s+/g, ' ').includes(t))).filter(Boolean); if (cs.length) return [...new Set(cs)]; }
   if (!IDF) buildIDF();
   const qw = {};
   toks(q.o[q.ans] + ' ' + q.ex).forEach(w => qw[w] = Math.max(qw[w] || 0, 1));

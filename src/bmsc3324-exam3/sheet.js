@@ -119,6 +119,8 @@ ${FIG('marcia', 'Marcia\'s four identity statuses')}
 
 'm5-theories': `
 <p>No theory is fully satisfactory. Modern theories fall into two categories.</p>
+<ul><li>Programmed theories: longevity, endocrine, immunological.</li>
+<li>Damage or error theories: wear and tear, rate of living, cross-linking, free radicals, somatic DNA damage.</li></ul>
 <h4>Programmed</h4>
 <dl>
 <dt>${B('Longevity theory')}</dt><dd>Aging comes from genes switching on and off in sequence. Evidence: many of us age like a parent or grandparent.</dd>
