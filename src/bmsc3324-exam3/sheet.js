@@ -29,6 +29,7 @@ const SHEET = {
 <dt>${B('Nature versus nurture')}</dt><dd>Is development driven more by innate biology and genetics (nature) or by experience (nurture)? Is self-esteem shaped more by personality traits or by parenting? Can diet and activity change adult height?</dd>
 <dt>${B('Active child versus passive child')}</dt><dd>Do individuals shape their own development through their behavior (active), or are they at the mercy of their environment (passive)? Are we all potential victims of PTSD, or can we direct our own recovery?</dd>
 </dl>
+<p>For most traits, the answer to nature versus nurture (and to active versus passive) is usually both.</p>
 ${FIG('tenets', 'Smooth growth curve versus a staircase of stages')}
 <h4>Where the two cognitive theorists stand</h4>
 <table><tr><th></th><th>Continuity</th><th>Nature/nurture</th><th>Active/passive</th></tr>
@@ -87,7 +88,20 @@ ${FIG('zpd', 'ZPD circles: what I can do, with help, can\'t do')}
 </dl>
 <h4>Hormone cascade</h4>
 <p>The hypothalamus raises ${B('LH-RF')} (luteinizing hormone-releasing factor) and ${B('FSH-RF')} (follicle-stimulating hormone-releasing factor) → these trigger the <b>pituitary</b> → which stimulates the thyroid, adrenal glands, and gonads. Both sexes make testosterone and estrogen; boys secrete more testosterone (physical changes and sex drive).</p>
-${FIG('puberty', 'Puberty changes in females and males')}`,
+${FIG('puberty', 'Puberty changes in females and males')}
+<h4>Girls vs boys: when changes begin</h4>
+<table><tr><th>Change</th><th>Girls</th><th>Boys</th></tr>
+<tr><td>Pubic hair</td><td>8–14</td><td>10–15</td></tr>
+<tr><td>Growth spurt</td><td>9½–14½</td><td>10½–16</td></tr>
+<tr><td>Underarm hair</td><td>10–16</td><td>12–17</td></tr>
+<tr><td>Skin oil and sweat</td><td>10–16</td><td>12–17</td></tr>
+<tr><td>Breast development</td><td>8–13</td><td>—</td></tr>
+<tr><td>Menarche</td><td>10–16½</td><td>—</td></tr>
+<tr><td>Change in voice</td><td>—</td><td>11–15</td></tr>
+<tr><td>Sperm production</td><td>—</td><td>12–14</td></tr></table>
+<ul><li>Same for both: pubic hair (one of the first visible signs), growth spurt, underarm hair, skin oil and sweat, with boys about two years behind.</li>
+<li>Only girls: breast development and menarche. Only boys: voice change and sperm production.</li>
+<li>Body shape: girls' shoulders slow while their hips keep widening; boys' hips slow while their shoulders keep growing, for some into the early 20s.</li></ul>`,
 
 'm5-brain': `
 <ul>
@@ -108,19 +122,25 @@ ${FIG('puberty', 'Puberty changes in females and males')}`,
 </dl>
 <h4>Romantic relationships</h4>
 <p>Same-sex childhood groups expand into mixed-sex groups, where romance forms (Connolly et al., 2000). Short-lived but important: teens' emotions are tied more to romance than to friends, family, or school (Furman &amp; Shaffer, 2003). They feed identity formation; often when LGBT youth come to see themselves as such.</p>
+<p>Teen romance is not a critical window: a first romantic relationship after high school is perfectly fine.</p>
 <h4>Identity formation (Marcia)</h4>
 <p>Two axes: degree of <b>exploration</b> (crisis) and degree of <b>commitment</b> (investment). Statuses change over time and lie on continua.</p>
 ${FIG('marcia', 'Marcia\'s four identity statuses')}
 <table><tr><th></th><th>Low exploration</th><th>High exploration</th></tr>
 <tr><td>High commitment</td><td><b>Foreclosure</b>: "I've made a choice without thinking"</td><td><b>Identity achievement</b>: "I thought about it and now know what to do"</td></tr>
 <tr><td>Low commitment</td><td><b>Identity diffusion</b>: "I don't know and don't care"</td><td><b>Moratorium</b>: "I'm thinking about what I should do"</td></tr></table>
+<ul><li>Best outcomes: identity achievement, also called identity consolidation.</li>
+<li>Worst outcomes: identity diffusion, with high stress and a strong link to anxiety and depression.</li>
+<li>Moratorium isn't necessarily healthy: exploring forever without committing (changing majors 10–12 times) delays adulthood.</li>
+<li>Foreclosure example: keeping the religion you were raised in without ever exploring others.</li></ul>
 <h4>Anxiety and depression</h4>
 <p>Rise in adolescence with hormonal changes. Female teens: anxiety about <b>2×</b> and depression <b>1.5–3×</b> the male rate (APA, 2013). Teens from abusive, neglectful, or mentally ill households face high stress, select into maladaptive peer groups, and <b>co-ruminate</b>, which worsens negative affect. Anxiety and depression then strain relationships, keeping them stable over time.</p>`,
 
 'm5-theories': `
 <p>No theory is fully satisfactory. Modern theories fall into two categories.</p>
 <ul><li>Programmed theories: longevity, endocrine, immunological.</li>
-<li>Damage or error theories: wear and tear, rate of living, cross-linking, free radicals, somatic DNA damage.</li></ul>
+<li>Damage or error theories: wear and tear, rate of living, cross-linking, free radicals, somatic DNA damage.</li>
+<li>Programmed theories reflect nature (biology); damage or error theories reflect experiences and choices.</li></ul>
 <h4>Programmed</h4>
 <dl>
 <dt>${B('Longevity theory')}</dt><dd>Aging comes from genes switching on and off in sequence. Evidence: many of us age like a parent or grandparent.</dd>
@@ -135,12 +155,18 @@ ${FIG('marcia', 'Marcia\'s four identity statuses')}
 <dt>${B('Free radicals theory')}</dt><dd>Cumulative oxidative damage to cells and tissues, mainly from aerobic metabolism.</dd>
 <dt>${B('Somatic DNA damage theory')}</dt><dd>DNA damage happens constantly; most is repaired, but some accumulates because DNA polymerases and other repair mechanisms can't keep up.</dd>
 </dl>
+<h4>Examples from lecture</h4>
+<ul><li>Wear and tear: hip, knee, and valve replacements after normal day-to-day activity, not extreme sports.</li>
+<li>Rate of living: chronically sleeping about four hours a night keeps oxygen metabolism high with no recovery, so you age faster.</li>
+<li>Free radicals: decades of marathon running bring better cardiovascular health but more strokes and dementia.</li>
+<li>Somatic DNA damage: bone remodeling, where osteoclasts break bone down and osteoblasts rebuild it, slows so breakdown outpaces rebuilding.</li></ul>
 <p class="mut sm">The notes spell it "Water and Tear" and also tag rate of living with "free radical theory."</p>
 ${FIG('hair', 'Gray hair: loss of melanocyte stem cells')}`,
 
 'm5-aging': `
 <h4>Normal aging</h4>
 <p>A natural process from birth to death; people don't all age at the same rate. Trouble recalling a name, misplacing items, walking into a room and forgetting why, taking longer to multitask, trouble paying attention. Cause: natural <b>hippocampus</b> atrophy over time.</p>
+<p>Normal aging loses declarative facts (names) while procedural skills (typing, cooking) stay intact.</p>
 <h4>Abnormal aging</h4>
 <p>Most prominent signs: difficulty in areas governed by the <b>prefrontal cortex</b>.</p>
 <ul>
@@ -151,6 +177,10 @@ ${FIG('hair', 'Gray hair: loss of melanocyte stem cells')}`,
 <li>Judgment problems: hygiene, poor financial decisions, falling for scams</li>
 <li>Slower or abnormal gait: smaller, rigid steps (bradykinesia)</li>
 </ul>
+<ul><li>Losing a procedural skill, like a recipe made for 30 years, is a red flag.</li>
+<li>Getting lost in a familiar neighborhood is often the first sign that prompts an evaluation.</li>
+<li>One sign alone isn't necessarily a red flag; two or three together mean it's time for an evaluation.</li>
+<li>PCPs start screens at 65–70 even without symptoms, to set a baseline.</li></ul>
 <h4>Testing for abnormal aging</h4>
 <ol><li>Objective cognitive screens from the PCP at 65 or 70</li><li>Rule out biological causes: hearing loss, stroke, infection, delirium, recent falls, sleep apnea, depression or mood disorders</li><li>See a specialist for detailed neuropsychological testing</li></ol>
 <h4>Cognitive and social aging ${TB}</h4>
@@ -195,6 +225,10 @@ ${FIG('hair', 'Gray hair: loss of melanocyte stem cells')}`,
 <h4>Plutchik: eight primary emotions</h4>
 <p>${B('Acceptance')}, anger, ${B('anticipation')} (interest), disgust, joy, fear, sadness, surprise. Their intensity varies with arousal (strength of the trigger): annoyance → anger → rage.</p>
 ${FIG('wheel', 'Plutchik\'s wheel of emotions')}
+<ul><li>Of Ekman's six, only happiness is positive; surprise is neutral (a surprise party and a bad surprise look the same); the other four are negative.</li>
+<li>Primary and basic mean the same thing; Plutchik's joy is Ekman's happiness.</li>
+<li>Complex (secondary) emotions are blends of basic emotions: embarrassment blends surprise and sadness.</li>
+<li>Emotions are rarely felt in isolation; they usually come in blends.</li></ul>
 <h4>Complex (secondary) emotions</h4>
 <p>Built on basic emotions: embarrassment, disappointment, ambivalence. We rarely feel a basic or secondary emotion in isolation.</p>`,
 
@@ -232,7 +266,10 @@ ${FIG('survival', 'Survival issues: stimulus, appraisal, reaction, behavior, fun
 <dl>
 <dt>${B('Homeostasis')}</dt><dd>The tendency to keep all bodily systems stable, like a thermostat. Maintained by (1) regular comparison to a ${B('set point')} (the ideal level) and (2) restoration to it. Some mechanisms are automatic (circulation, immune response); others need deliberate action. Works on reward and punishment.</dd>
 <dt>${B('Narrowing of attention')}</dt><dd>Tunnel vision as a drive intensifies: (1) attention moves toward rewards and away from punishment; (2) time perspective collapses toward the present, so we get impatient; (3) focus shifts to our own needs, so we become less altruistic and more selfish.</dd>
-</dl>`,
+</dl>
+<ul><li>Unmet drives keep intensifying until they grab attention, much like negative emotions.</li>
+<li>Endogenous cue: hunger pains in the abdomen. Exogenous cue: the smell of fresh bread.</li>
+<li>Some homeostatic mechanisms are automatic (blood sugar, immune responses); others need deliberate action guided by reward and punishment (feeding yourself).</li></ul>`,
 
 'm6-motiv': `
 <p>Drive states motivate us to: self-preserve, rest when exhausted, fulfill evolutionary functions (reproduction), and pay attention to internal and external triggers (thirst vs. fear).</p>
@@ -242,5 +279,6 @@ ${FIG('survival', 'Survival issues: stimulus, appraisal, reaction, behavior, fun
 <h4>Learning as permanent behavior change</h4>
 <p><b>Awareness / education → intent / motivation → behavioral change.</b></p>
 <p>The PCP hears your lungs, recommends you quit smoking, and gives you reading on the risks and on how well lungs rebound. Awareness comes first, then the intent to quit, then the actual change.</p>
+<p>Achievement motivation differs between people: high for all learning, domain-specific (only some subjects), or generally low.</p>
 <p>Motivation focuses attention on the desired outcome and helps us persevere through setbacks. We control our own motivation. <b>Internal</b> motivation (personal values) produces more behavior change, satisfaction, and positive outcomes than <b>external</b> motivation (money, recognition).</p>`,
 };

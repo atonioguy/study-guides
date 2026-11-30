@@ -123,6 +123,22 @@ Q('m6-basic','a','After finishing her last final, a student sits in the sun with
  ['Happiness','Surprise','Sadness','Anger'],
  'Happiness is the pleasant state that signals all is well. Surprise is a reaction to the unexpected, sadness follows a loss, and anger follows a blocked goal.');
 
+Q('m6-basic','r','How does valence break down across Ekman\'s six basic emotions?',
+ ['One positive, one neutral, four negative','Three positive, three negative','Two positive, one neutral, three negative','One positive, two neutral, three negative'],
+ 'Only happiness is positive, surprise is neutral, and anger, fear, disgust, and sadness are negative.');
+Q('m6-basic','c','Why are most of the basic emotions negative?',
+ ['Negative emotions are calls to action that protect survival','Negative emotions are more intense, so they are easier to recognize','Positive emotions are mostly secondary blends, so fewer count as basic','Negative emotions are learned early, so they are expressed more often'],
+ 'Each negative emotion signals that something needs a response (a loss, a threat, a poison), which ties it to survival.');
+Q('m6-basic','a','A student says something that comes out wrong in front of the class and gets an unexpected reaction. She feels embarrassed. Embarrassment is a blend of which basic emotions?',
+ ['Surprise and sadness','Fear and disgust','Anger and sadness','Surprise and fear'],
+ 'Embarrassment blends surprise (something unexpected happened) with sadness (a sense of loss).');
+TF('m6-basic','t','Emotions are usually experienced one at a time, in isolation from other emotions.', false,
+ 'Emotions rarely occur in isolation; they usually come in blends, such as two negative emotions at once or a basic and a secondary emotion together.');
+TF('m6-basic','t','Surprise is a neutral emotion: a surprise party and a bad surprise produce the same expression.', true,
+ 'Surprise can be good or bad, so it counts as neutral rather than positive or negative.');
+TF('m6-basic','t','Plutchik\'s joy corresponds to Ekman\'s happiness.', true,
+ 'The two lists overlap; joy and happiness are the same basic emotion.');
+
 /* ---- m6-surv ---- */
 Q('m6-surv','f','In the survival-issues figure, the third row reads threat → "danger" → [C] → escape → safety. Which emotion is hidden at C?',
  ['Fear','Anger','Surprise','Disgust'],
@@ -144,10 +160,23 @@ Q('m6-surv','a','Something unfamiliar brushes a swimmer\'s leg, and she stops to
  'Reacting to contact with an unfamiliar object is orientation, activated by surprise.');
 Q('m6-surv','r','In Plutchik\'s model, destruction (eliminating a barrier to meeting needs) is activated by',
  ['anger and rage','fear and terror','sadness and grief','curiosity and play'],
- 'Destruction is activated by anger and rage. Fear and terror activate protection.');
+ 'Destruction is activated by anger and rage. Fear and terror activate protection.', {rec:1});
 Q('m6-surv','r','In Plutchik\'s model, reintegration is activated by',
  ['sadness and grief','anger and rage','fear and terror','surprise'],
- 'Reintegration, the reaction to loss, is activated by sadness and grief.');
+ 'Reintegration, the reaction to loss, is activated by sadness and grief.', {rec:1});
+
+Q('m6-surv','f','In Plutchik\'s survival-issues table, the behavioral reaction "stop" serves which function?',
+ ['Gaining time to orient','Safety','Ejecting poison','Reattaching to the lost object'],
+ 'Unexpected event → "what is it?" → surprise → stop → gain time to orient. Safety follows escape, ejecting poison follows vomiting, and reattaching follows crying.');
+Q('m6-surv','f','In Plutchik\'s survival-issues table, the behavioral reaction "cry" serves which function?',
+ ['Reattaching to the lost object','Gaining time to orient','Destroying the obstacle','Safety'],
+ 'Loss of a valued object → abandonment → sadness → cry → reattach. Orienting follows stopping, destroying the obstacle follows attacking, and safety follows escaping.');
+Q('m6-surv','f','In Plutchik\'s survival-issues table, which emotion sits between the appraisal "what is it?" and the behavior "stop"?',
+ ['Surprise','Fear','Disgust','Sadness'],
+ 'Unexpected event → "what is it?" → surprise → stop. Fear follows "danger," disgust follows "poison," and sadness follows "abandonment."');
+Q('m6-surv','f','In Plutchik\'s survival-issues table, the row that ends in the function "safety" has which behavioral reaction?',
+ ['Escape','Attack','Stop','Cry'],
+ 'Threat → danger → fear → escape → safety. Attack leads to destroying the obstacle, stop to orienting, and cry to reattaching.');
 
 /* ---- m6-comm ---- */
 Q('m6-comm','a','At the edge of a visual cliff, a toddler looks back at his mother. She smiles, and he crawls across. This is an example of',
@@ -215,6 +244,14 @@ TF('m6-drive','t','Drive states, like emotions, have valence and facilitate appr
 TF('m6-drive','t','As a drive state intensifies, our time perspective stretches toward the future.', false,
  'It collapses toward the present, which makes us impatient.');
 
+Q('m6-drive','c','Abdominal hunger pains and the smell of fresh bread from a bakery are, respectively,',
+ ['endogenous cues; exogenous cues','exogenous cues; endogenous cues','endogenous cues; endogenous cues','exogenous cues; exogenous cues'],
+ 'Hunger pains come from inside the body (endogenous); the smell of bread comes from the environment (exogenous).');
+TF('m6-drive','t','An unmet drive state fades on its own if it is ignored long enough.', false,
+ 'Unmet drives keep intensifying until they grab attention and call us to action, much like negative emotions.');
+TF('m6-drive','t','Blood sugar regulation is an automatic homeostatic mechanism, while seeking food when hungry is a deliberate one guided by reward and punishment.', true,
+ 'Some mechanisms run without volitional control; others require deliberate action to seek rewards and avoid punishment.');
+
 /* ---- m6-motiv ---- */
 Q('m6-motiv','r','What is the correct order of the pathway for learning as permanent behavior change?',
  ['Awareness/education → intent/motivation → behavioral change','Intent/motivation → awareness/education → behavioral change','Awareness/education → behavioral change → intent/motivation','Behavioral change → intent/motivation → awareness/education'],
@@ -235,3 +272,6 @@ TF('m6-motiv','a','An employee who exercises to earn a gym bonus is more likely 
  'Internal motivation (personal values) leads to more behavior change than external motivation like a bonus.');
 TF('m6-motiv','t','In the behavior change pathway, intent/motivation comes before awareness/education.', false,
  'Awareness/education comes first, then intent/motivation, then behavioral change.');
+Q('m6-motiv','a','A student works hard and eagerly in biology but has little drive to study history or literature. Her achievement motivation is best described as',
+ ['domain-specific','domain-general','internal','external'],
+ 'Being motivated for some subjects but not others is domain-specific achievement motivation; domain-general motivation would cover all learning. Internal versus external describes the source of motivation, which the scenario does not specify.');

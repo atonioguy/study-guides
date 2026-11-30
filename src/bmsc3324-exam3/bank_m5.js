@@ -62,6 +62,9 @@ TF('m5-tenets','t','Evidence that resilience can be built through therapy and so
 TF('m5-tenets','t','A child who seeks out books on her own and asks to join a reading club is shaping her own development, which fits the active child view.', true,
  'Influencing your own development through behavior is the active child view.');
 
+TF('m5-tenets','t','For questions like whether intelligence or height comes from genes or experience, the usual answer to nature versus nurture is "both."', true,
+ 'Most traits reflect both innate biology and experience; the same goes for active versus passive child.');
+
 /* ---- m5-piaget ---- */
 Q('m5-piaget','a','A toddler whose scheme is "apples are round and red" points at a cherry and says "apple!" Which process is she using?',
  ['Assimilation','Accommodation','Equilibration','Disequilibrium'],
@@ -209,6 +212,10 @@ TF('m5-vyg','a','The math problems a child can solve entirely on her own mark th
 TF('m5-vyg','t','Cultural-Historical Activity Theory was developed by Piaget, not Vygotsky.', false,
  'It is Vygotsky\'s framework. Piaget is the father of the constructivist theory of knowing.');
 
+Q('m5-vyg','a','A 3-year-old points at a pond and says "Look at the gooses!" Her dad replies, "Those are geese." The dad\'s quick correction is an example of',
+ ['scaffolding','the lower limit','private speech','the upper limit'],
+ 'A more skilled person giving just enough immediate correction for the child to get it right is scaffolding. The lower and upper limits are the edges of her ZPD, and private speech is the child talking herself through a task.');
+
 /* ---- m5-phys ---- */
 Q('m5-phys','a','A 12-year-old girl has her first menstrual period. This event is called',
  ['menarche','spermarche','a rise in LH-RF','a secondary sex characteristic'],
@@ -242,6 +249,23 @@ Q('m5-phys','r','Which gland do LH-RF and FSH-RF directly trigger at puberty?',
  'The releasing factors trigger the pituitary, which then stimulates the thyroid, adrenal glands, and gonads.');
 TF('m5-phys','a','A girl\'s first menstrual period, menarche, is an example of a secondary sex characteristic.', false,
  'Menarche belongs to the primary sex characteristics, which are directly tied to reproduction.');
+
+Q('m5-phys','r','Which pubertal change is one of the first visible signs in both girls and boys?',
+ ['Pubic hair','Breast development','Change in voice','Menarche'],
+ 'Pubic hair is on both lists and is one of the first visible signs for both. Breast development and menarche happen only in girls, and voice change only in boys.');
+Q('m5-phys','c','Which pubertal change appears on the girls\' list and the boys\' list?',
+ ['Underarm hair','Breast development','Sperm production','Change in voice'],
+ 'Underarm hair shows up for both, starting around 10 in girls and 12 in boys. Breast development is girls only; sperm production and voice change are boys only.');
+Q('m5-phys','c','Which pubertal change appears only on the boys\' list?',
+ ['Change in voice','Pubic hair','Growth spurt','Skin oil and sweat'],
+ 'Voice change is boys only. Pubic hair, the growth spurt, and skin oil and sweat happen in both sexes.');
+TF('m5-phys','t','Underarm hair and increased skin oil and sweat appear in both sexes during puberty, starting about two years later in boys than in girls.', true,
+ 'Both begin around 10 in girls and 12 in boys, matching the roughly two-year lag.');
+TF('m5-phys','t','Breast development and menarche appear on both the girls\' and the boys\' lists of pubertal changes.', false,
+ 'Both are girls-only changes.');
+Q('m5-phys','c','How does body shape change during puberty in girls and boys, respectively?',
+ ['Shoulders slow while hips keep widening; hips slow while shoulders keep growing','Hips slow while shoulders keep growing; shoulders slow while hips keep widening','Shoulders and hips widen at the same rate; shoulders and hips widen at the same rate','Hips stop widening early; shoulders and hips stop growing at the end of puberty'],
+ 'Girls\' shoulders slow while their hips keep widening; boys\' hips slow while their shoulders keep growing, for some into the early 20s.');
 
 /* ---- m5-brain ---- */
 Q('m5-brain','a','A 15-year-old knows street racing is dangerous but does it anyway for the thrill. Which explanation fits Steinberg\'s account?',
@@ -310,6 +334,17 @@ TF('m5-social','s','Teen romantic relationships tend to form within mixed-sex, n
 TF('m5-social','a','A teen who mostly wants to know whether her classmates like her shows the social comparison pattern typical of late adolescence.', false,
  'Seeking general approval is typical of early and mid-adolescence. Late adolescence values a few close friends with similar goals.');
 
+Q('m5-social','r','Which identity status leads to the best socio-emotional outcomes and life satisfaction?',
+ ['Identity achievement','Moratorium','Foreclosure','Identity diffusion'],
+ 'Identity achievement, also called identity consolidation, pairs real exploration with real commitment. Diffusion has the worst outcomes, and moratorium and foreclosure each lack one of the two.');
+Q('m5-social','a','A 20-year-old says he doesn\'t know or care what he believes, won\'t try anything new, and commits to nothing. Which status is he in, and what is it linked to?',
+ ['Identity diffusion; high stress, anxiety, and depression','Identity diffusion; the best long-term life satisfaction','Moratorium; high stress, anxiety, and depression','Moratorium; the best long-term life satisfaction'],
+ 'No exploring and no commitment is identity diffusion, the status with the worst outcomes and a strong link to anxiety and depression.');
+TF('m5-social','t','Moratorium is the healthiest identity status, because the person keeps exploring without being locked into any commitment.', false,
+ 'Exploring forever without committing, like changing majors 10 to 12 times, delays adulthood. Identity achievement has the best outcomes.');
+TF('m5-social','t','A teen who has not had a romantic relationship by the end of high school has missed a critical window for that development.', false,
+ 'Teen romance is not a critical window; a first romantic relationship after high school is perfectly fine.');
+
 /* ---- m5-theories ---- */
 Q('m5-theories','a','A 70-year-old needs a replacement heart valve after his original one gradually stops working properly. Which theory of aging does this best illustrate?',
  ['Wear and tear','Cross-linking','Somatic DNA damage','Endocrine'],
@@ -357,6 +392,21 @@ Q('m5-theories','c','Cross-linking theory and free radicals theory attribute agi
 TF('m5-theories','t','Rate of living theory says the faster an organism\'s oxygen basal metabolism, the longer its life span.', false,
  'It is the reverse: the greater the rate of oxygen basal metabolism, the shorter the life span.');
 
+Q('m5-theories','c','Programmed theories and damage or error theories of aging line up with which sides of a developmental debate, respectively?',
+ ['Nature; nurture','Nurture; nature','Continuity; discontinuity','Discontinuity; continuity'],
+ 'Programmed aging is built into our biology (nature); damage or error aging comes from experiences and choices (nurture).');
+Q('m5-theories','a','A man who has run marathons for 40 years has excellent cardiovascular health, but his risk of stroke and dementia is higher than average. Which theory of aging best explains that added risk?',
+ ['Free radicals theory','Wear and tear theory','Cross-linking theory','Immunological theory'],
+ 'Decades of heavy aerobic metabolism generate oxidative damage, which is the free radicals theory. Wear and tear blames parts wearing out, cross-linking blames bonded proteins, and immunological blames immune decline.');
+Q('m5-theories','a','A woman has slept about four hours a night for years. Her body keeps processing large amounts of oxygen with little time to recover, and she seems to be aging faster than her friends. Which theory fits?',
+ ['Rate of living theory','Wear and tear theory','Endocrine theory','Longevity theory'],
+ 'A high rate of oxygen basal metabolism shortening life span is the rate of living theory. Endocrine and longevity are programmed theories, and wear and tear blames parts wearing out.');
+Q('m5-theories','a','Bone is constantly remodeled: osteoclasts break it down and osteoblasts build it back. With age, the rebuilding can no longer keep pace with the breakdown. Which theory of aging uses this example?',
+ ['Somatic DNA damage theory','Cross-linking theory','Endocrine theory','Immunological theory'],
+ 'Somatic DNA damage theory holds that repair mechanisms stop keeping up with ongoing damage, and the bone-remodeling example illustrates that. The others blame bonded proteins, hormones, or immune decline.');
+TF('m5-theories','t','Wear and tear theory explains hip and knee replacements mainly as the result of extreme activity, such as decades of marathon running.', false,
+ 'The point is that many people need hip, knee, and valve replacements after normal day-to-day activity, not extreme sports.');
+
 /* ---- m5-aging ---- */
 Q('m5-aging','a','A 72-year-old sometimes forgets a neighbor\'s name but recalls it later, and she pays her bills on time. Which description fits?',
  ['Normal aging, from hippocampal atrophy','Abnormal aging, from hippocampal atrophy','Normal aging, from prefrontal decline','Abnormal aging, from prefrontal decline'],
@@ -378,13 +428,22 @@ Q('m5-aging','r','Which is a sign of abnormal rather than normal aging?',
  'Disorientation to day, time, or place is abnormal. The other three are normal aging.');
 Q('m5-aging','a','A 75-year-old is slower than her grandson on a reaction-time game but beats him on a vocabulary test. This pattern reflects',
  ['declining fluid but maintained crystallized intelligence','declining crystallized but maintained fluid intelligence','declining fluid and crystallized intelligence'],
- 'Reaction time is fluid intelligence, which declines; vocabulary is crystallized intelligence, which draws on experience.', {tb:1});
+ 'Reaction time is fluid intelligence, which declines; vocabulary is crystallized intelligence, which draws on experience.', {tb:1, rec:1});
 Q('m5-aging','a','An 80-year-old drops casual acquaintances to spend more time with her closest family. Socioemotional selectivity theory says her social goals have shifted toward',
  ['emotion regulation','information gathering','information gathering and emotion regulation equally'],
- 'With age, social goals shift from information gathering to emotion regulation, so networks shrink to close others.', {tb:1});
+ 'With age, social goals shift from information gathering to emotion regulation, so networks shrink to close others.', {tb:1, rec:1});
 TF('m5-aging','a','A 70-year-old who walks into a room and forgets why she went in is most likely showing abnormal aging.', false,
  'Forgetting why you entered a room is normal aging, linked to hippocampal atrophy. Abnormal aging shows prefrontal problems.');
 TF('m5-aging','t','A 79-year-old with normal hearing who can no longer follow a dinner-table conversation is showing a sign of abnormal aging.', true,
  'Communication problems that aren\'t due to hearing loss are listed among the signs of abnormal aging.');
 TF('m5-aging','t','Perseveration, such as telling the same story over and over, is a sign of normal aging.', false,
  'Perseveration is listed among the signs of abnormal aging, not normal aging.');
+Q('m5-aging','a','A 74-year-old forgets an actor\'s name. Her neighbor can no longer follow a recipe he has cooked for 30 years. These are, respectively, most consistent with',
+ ['normal aging; abnormal aging','abnormal aging; normal aging','normal aging; normal aging','abnormal aging; abnormal aging'],
+ 'Forgetting declarative facts like names is normal, but losing a well-practiced procedural skill is a red flag for abnormal aging.');
+TF('m5-aging','t','Getting lost on a walk in a neighborhood someone has lived in for decades is often one of the first signs that prompts an evaluation for abnormal aging.', true,
+ 'Getting physically lost in a familiar place is often the precursor to an evaluation.');
+TF('m5-aging','t','Seeing any one sign of abnormal aging by itself is enough reason to seek an evaluation.', false,
+ 'One sign alone isn\'t necessarily a red flag; two or three together mean it\'s time for an evaluation.');
+TF('m5-aging','t','PCPs often start cognitive screens at 65 to 70 even when there are no symptoms, to set a baseline.', true,
+ 'Early screens give a baseline, so a later decline can be measured against it.');
