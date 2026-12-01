@@ -771,6 +771,61 @@ def q_pep(res=("Gly","Ala","Ser","Lys"),ends=(1,2),bond=3):
         bx=xs[0]+78;o.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1.5"/>'%(bx,y-4,bx,40,MUT)+_num(bx,28,bond))
     o.append('</svg>'); return "".join(o)
 
+# ---------- L2: nitrogen assimilation, alpha-ketoglutarate to glutamate to glutamine ----------
+def q_nas(enz=(1,2),mid=3):
+    """Alpha-ketoglutarate -> glutamate -> glutamine, NH4+ in on each arrow. enz: two enzyme names or badges; mid: glutamate or a badge."""
+    o=_q(480,290,15)+[_ah("m5a",FG),_ah("m5s",MUT)];x=170
+    t=lambda y,s:T(x,y,s,text_anchor="middle",fill=FG,font_weight="600")
+    o.append(t(40,"α-Ketoglutarate"))
+    o.append(_blank(x-60,132,120,26,"")+_num(x,145,mid) if isinstance(mid,int) else t(150,mid))
+    o.append(t(262,"Glutamine"))
+    for y0,e in ((52,enz[0]),(162,enz[1])):
+        o.append(_arr(x,y0,x,y0+74))
+        o.append('<path d="M%s %s Q%s %s %s %s" fill="none" stroke="%s" stroke-width="1.5" marker-end="url(#m5s)"/>'%(x-62,y0+22,x-22,y0+30,x-5,y0+44,MUT)+T(x-68,y0+28,"NH₄⁺",text_anchor="end",fill=MUT,font_size="14"))
+        o.append(_num(x+32,y0+37,e) if isinstance(e,int) else T(x+20,y0+42,e,fill=ACC,font_size="15"))
+    o.append('</svg>'); return "".join(o)
+
+# ---------- L2: where the carbon skeletons branch off ----------
+SKEL_B=("α-Ketoglutarate","Oxaloacetate","Pyruvate","3-Phosphoglycerate",("Phosphoenolpyruvate","+ erythrose 4-phosphate"))
+SKEL_P=(("Glutamate","glutamine, proline, arginine"),("Aspartate","asparagine"),("Alanine",None),("Serine","cysteine or glycine"),("Tyrosine",None))
+def q_skel(base=SKEL_B,prod=SKEL_P):
+    """The lecture's branch map: base molecule (left) -> amino acids (right), under Citric acid cycle and Glycolysis headings.
+    An int in base or as a product's first line draws a numbered blank."""
+    o=_q(480,350,15)+[_ah("m5a",FG)];xb=112;xp=244
+    h=lambda y,s:T(14,y,s,fill=ACC,font_weight="700",font_size="14")
+    o.append(h(26,"CITRIC ACID CYCLE")+h(172,"GLYCOLYSIS"))
+    for y,b,(p1,p2) in zip((62,118,210,266,322),base,prod):
+        if isinstance(b,int): o.append(_blank(xb-72,y-18,144,26,"")+_num(xb,y-5,b))
+        elif isinstance(b,tuple): o.append(T(xb,y-6,b[0],text_anchor="middle",fill=FG,font_weight="600")+T(xb,y+13,b[1],text_anchor="middle",fill=FG,font_size="14"))
+        else: o.append(T(xb,y,b,text_anchor="middle",fill=FG,font_weight="600"))
+        o.append(_arr(xb+90,y-5,xp-8,y-5))
+        y1=y if p2 is None else y-6
+        o.append((_blank(xp,y1-18,110,26,"")+_num(xp+55,y1-5,p1)) if isinstance(p1,int) else T(xp,y1,p1,fill=FG,font_weight="600"))
+        if p2: o.append(T(xp,y+13,"→ "+p2,fill=FG,font_size="14"))
+    o.append('</svg>'); return "".join(o)
+
+# ---------- L4: the urea cycle across the mitochondrial matrix and the cytosol ----------
+def q_urea(mol=("Carbamoyl phosphate","Citrulline","Arginine","Ornithine"),comp=("MITOCHONDRIAL MATRIX","CYTOSOL")):
+    """Five reactions: CO2 + NH4+ -> carbamoyl phosphate -> citrulline (ornithine joins) -> arginine (aspartate in, fumarate out)
+    -> ornithine (urea out), ornithine back into the matrix. An int in mol draws a numbered blank; a one-letter comp draws a badge."""
+    o=_q(480,330,15)+[_ah("m5a",FG),_ah("m5s",MUT)]
+    o.append('<rect x="196" y="36" width="16" height="286" fill="#f3f5f9"/><line x1="196" y1="36" x2="196" y2="322" stroke="%s"/><line x1="212" y1="36" x2="212" y2="322" stroke="%s"/>'%(LINE,LINE))
+    for x,c in ((98,comp[0]),(346,comp[1])):
+        o.append(_num(x,20,c,FG,FG,"#fff") if len(c)==1 else T(x,24,c,text_anchor="middle",fill=ACC,font_weight="700",font_size="14"))
+    def node(x,y,m,w=150):
+        return (_blank(x-w/2,y-18,w,26,"")+_num(x,y-5,m)) if isinstance(m,int) else T(x,y,m,text_anchor="middle",fill=FG,font_weight="600")
+    side=lambda d:'<path d="%s" fill="none" stroke="%s" stroke-width="1.5" marker-end="url(#m5s)"/>'%(d,MUT)
+    o.append(T(98,60,"CO₂ + NH₄⁺",text_anchor="middle",fill=FG,font_weight="600")+_arr(98,70,98,106))
+    o.append(side("M44 82 Q80 86 94 94")+T(30,76,"2 ATP",fill=MUT,font_size="14"))
+    o.append(node(98,126,mol[0],124)+_arr(98,136,98,192)+node(98,212,mol[1],124))
+    o.append(_arr(160,207,300,207))
+    o.append(side("M232 164 Q248 186 254 202")+T(220,156,"Aspartate, ATP",fill=MUT,font_size="14"))
+    o.append(side("M262 212 Q270 236 290 248")+T(296,256,"Fumarate",fill=MUT,font_size="14"))
+    o.append(node(370,212,mol[2],120)+_arr(370,224,370,280)+node(370,300,mol[3],120))
+    o.append(side("M370 244 Q400 250 424 262")+T(430,268,"Urea",fill=FG,font_weight="600",font_size="15"))
+    o.append('<path d="M306 300 L18 300 L18 164 L90 164" fill="none" stroke="%s" stroke-width="2" marker-end="url(#m5a)"/>'%FG)
+    o.append('</svg>'); return "".join(o)
+
 EX2={
  # ---- L1 ----
  "q-fis3":q_sugars(["glucose","glyceraldehyde","ribose"],[1,2,3]),
@@ -861,6 +916,14 @@ figs={
  "q-aa":q_aa(),
  # Gly-Ala-Ser-Lys, ends 1 and 2, the Gly-Ala bond 3
  "q-pep":q_pep(),
+ # ================= M6 L2 =================
+ # glutamate dehydrogenase 1, glutamine synthetase 2, glutamate 3
+ "q-nas":q_nas(),
+ # oxaloacetate 1, 3-phosphoglycerate 2
+ "q-skel":q_skel(base=("α-Ketoglutarate",1,"Pyruvate",2,SKEL_B[4])),
+ # ================= M6 L4 =================
+ # carbamoyl phosphate 1, citrulline 2, arginine 3, ornithine 4; matrix A, cytosol B
+ "q-urea":q_urea(mol=(1,2,3,4),comp=("A","B")),
 }
 here=os.path.dirname(os.path.abspath(__file__))
 open(os.path.join(here,"figs.js"),"w",encoding="utf-8").write("const FIGS="+json.dumps(figs,ensure_ascii=False)+";\n")
