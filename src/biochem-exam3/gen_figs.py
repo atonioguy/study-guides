@@ -826,6 +826,163 @@ def q_urea(mol=("Carbamoyl phosphate","Citrulline","Arginine","Ornithine"),comp=
     o.append('<path d="M306 300 L18 300 L18 164 L90 164" fill="none" stroke="%s" stroke-width="2" marker-end="url(#m5a)"/>'%FG)
     o.append('</svg>'); return "".join(o)
 
+# ================= Module 7 =================
+def _hexa(cx,cy,r,rot=-90):
+    return [(cx+r*math.cos(math.radians(rot+60*k)),cy+r*math.sin(math.radians(rot+60*k))) for k in range(6)]
+def _lab(x,y,s,col=ACC,fs="13"):
+    """Small label on a white pad (carbon numbers, ring N)."""
+    return '<circle cx="%.1f" cy="%.1f" r="9" fill="#fff"/>'%(x,y-4)+T(x,y,s,text_anchor="middle",fill=col,font_weight="700",font_size=fs)
+
+# ---------- L1: a nucleotide, phosphate / sugar / base ----------
+def q_nt(lab=(1,2,3),carb=("1′","2′","3′","4′","5′"),c2="OH"):
+    """Phosphate (left), pentose (middle), base (right) in dashed boxes. lab: badges (int) or labels (str) under each box.
+    carb: labels for carbons 1' to 5' (str, int badge, or None for none). c2: what the 2' carbon carries."""
+    o=_q(480,320 if any(lab) else 280)+['<g transform="translate(-62,-48) scale(1.33)">']
+    O,C1,C2,C3,C4=(232,100),(274,130),(258,180),(206,180),(190,130)
+    C5=(152,100);P=(96,100);N=(318,112);H=_hexa(354,90,34,150)
+    o.append(_bond(*C4,*C5)+_bond(*C5,*P)+_bond(*C1,*N))
+    o.append(_poly([O,C1,C2,C3,C4],"#f3f5f9"))
+    o.append(_poly(H,"#f3f5f9"))
+    o.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2"/>'%(C2[0],C2[1],C2[0]+4,C2[1]+30,FG)
+             +'<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2"/>'%(C3[0],C3[1],C3[0]-4,C3[1]+30,FG))
+    o.append(T(C2[0]+6,C2[1]+48,c2,text_anchor="middle",fill=FG,font_weight="700")+T(C3[0]-6,C3[1]+48,"OH",text_anchor="middle",fill=FG,font_weight="700"))
+    o.append(_atom(*O,"O",14)+_atom(*P,"P")+_atom(*N,"N",13))
+    for pt,(dx,dy),c in zip((C1,C2,C3,C4,C5),((16,22),(18,6),(-18,6),(-18,4),(0,-14)),carb):
+        if c is None: continue
+        x,y=pt[0]+dx,pt[1]+dy
+        o.append(_num(x,y-4,c) if isinstance(c,int) or (len(c)==1 and c.isupper()) else _lab(x,y,c))
+    o.append(_dbox(58,62,76,76)+_dbox(140,72,166,166)+_dbox(312,46,92,106))
+    for (x,y),l in zip(((96,170),(223,262),(358,178)),lab):
+        o.append(_num(x,y,l) if isinstance(l,int) else T(x,y+5,l,text_anchor="middle",fill=FG,font_weight="600"))
+    o.append('</g></svg>'); return "".join(o)
+
+# ---------- L1: a short stretch of double-stranded DNA ----------
+def q_dna(top="GATTCA",bot=None,ends=("5′","3′","3′","5′")):
+    """Top strand given, bottom strand its complement. bot: dict position -> int (numbered blank) or letter override.
+    ends: top-left, top-right, bottom-left, bottom-right (str, or int for a badge)."""
+    comp={"A":"T","T":"A","C":"G","G":"C"};bot=bot or {}
+    o=_q(480,200);x0=96;dx=58;yt=62;yb=142
+    o.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="3"/>'%(x0-8,yt-24,x0+dx*(len(top)-1)+8,yt-24,MUT))
+    o.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="3"/>'%(x0-8,yb+24,x0+dx*(len(top)-1)+8,yb+24,MUT))
+    for i,b in enumerate(top):
+        x=x0+i*dx;o.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1.6" stroke-dasharray="4 4"/>'%(x,yt+18,x,yb-18,MUT))
+        o.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2"/>'%(x,yt-24,x,yt-16,MUT)+'<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2"/>'%(x,yb+16,x,yb+24,MUT))
+        o.append('<rect x="%s" y="%s" width="36" height="32" rx="6" fill="#fff" stroke="%s" stroke-width="2"/>'%(x-18,yt-16,FG)+T(x,yt+6,b,text_anchor="middle",fill=FG,font_weight="700",font_size="17"))
+        v=bot.get(i,comp[b])
+        if isinstance(v,int): o.append('<rect x="%s" y="%s" width="36" height="32" rx="6" fill="#fff" stroke="%s" stroke-width="1.6" stroke-dasharray="5 4"/>'%(x-18,yb-16,FG)+_num(x,yb,v))
+        else: o.append('<rect x="%s" y="%s" width="36" height="32" rx="6" fill="#fff" stroke="%s" stroke-width="2"/>'%(x-18,yb-16,FG)+T(x,yb+6,v,text_anchor="middle",fill=FG,font_weight="700",font_size="17"))
+    xl,xr=x0-50,x0+dx*(len(top)-1)+50
+    for (x,y),e in zip(((xl,yt),(xr,yt),(xl,yb),(xr,yb)),ends):
+        o.append(_num(x,y,e) if isinstance(e,int) else T(x,y+6,e,text_anchor="middle",fill=FG,font_weight="700",font_size="17"))
+    o.append('</svg>'); return "".join(o)
+
+# ---------- L1: the two ring types ----------
+def q_ring(lab=("A","B")):
+    """Fused six- and five-atom rings (left) and a single six-atom ring (right), ring nitrogens marked; badges under each."""
+    o=_q(480,220);r=38
+    H1=_hexa(120,100,r,-90);s=math.sqrt(3)*r/2
+    a,b=H1[1],H1[2]   # right edge of the left hexagon
+    ex,ey=b[0]-a[0],b[1]-a[1];P=[a,b]
+    for k in range(3):
+        t=math.radians(-72);ex,ey=ex*math.cos(t)-ey*math.sin(t),ex*math.sin(t)+ey*math.cos(t);P.append((P[-1][0]+ex,P[-1][1]+ey))
+    o.append(_poly(H1,"#f3f5f9")+_poly(P,"#f3f5f9"))
+    H2=_hexa(360,100,r,-90);o.append(_poly(H2,"#f3f5f9"))
+    for (x,y) in (H1[5],H1[3],P[2],P[4]): o.append(_lab(x,y+5,"N",FG,"14"))
+    for (x,y) in (H2[3],H2[5]): o.append(_lab(x,y+5,"N",FG,"14"))
+    for x,l in ((150,lab[0]),(360,lab[1])):
+        o.append(_num(x,186,l) if isinstance(l,int) else _num(x,186,l,FG,FG,"#fff"))
+    o.append('</svg>'); return "".join(o)
+
+# ---------- L2: the oxidative phase and the first non-oxidative step ----------
+PPP_R=("Glucose 6-phosphate","6-Phosphogluconate","Ribulose 5-phosphate","Ribose 5-phosphate")
+PPP_E=("glucose-6-phosphate dehydrogenase","6-phosphogluconate dehydrogenase","ribose-5-phosphate ketoisomerase")
+PPP_S=(("NADP⁺","NADPH"),("NADP⁺","NADPH + CO₂"),None)
+def q_ppp(rows=PPP_R,enz=PPP_E,side=PPP_S):
+    """G6P -> 6-phosphogluconate -> ribulose 5-P (oxidative, one-way arrows) -> ribose 5-P (non-oxidative, two-way arrow).
+    Side arrows on the left; a dashed line splits the phases. An int in rows/enz/side-out draws a numbered blank."""
+    o=_q(480,380,15)+[_ah("m5a",FG),_ah("m5s",MUT)];x=172;ys=(40,140,240,346)
+    def node(y,m):
+        return (_blank(x-80,y-18,160,26,"")+_num(x,y-5,m)) if isinstance(m,int) else T(x,y,m,text_anchor="middle",fill=FG,font_weight="600")
+    for y,m in zip(ys,rows): o.append(node(y,m))
+    for i in range(3):
+        y0,y1=ys[i]+12,ys[i+1]-26
+        if i<2: o.append(_arr(x,y0,x,y1))
+        else: o.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2" marker-start="url(#m5a)" marker-end="url(#m5a)"/>'%(x,y0+4,x,y1,FG))
+        e=enz[i];ym=(y0+y1)/2
+        o.append(_num(x+30,ym,e) if isinstance(e,int) else T(x+18,ym+5,e,fill=ACC,font_size="14"))
+        sd=side[i]
+        if sd:
+            o.append('<path d="M%s %s Q%s %s %s %s" fill="none" stroke="%s" stroke-width="1.5" marker-end="url(#m5s)"/>'%(x-56,y0+10,x-14,y0+16,x-4,ym-2,MUT)+T(x-60,y0+16,sd[0],text_anchor="end",fill=MUT,font_size="14"))
+            o.append('<path d="M%s %s Q%s %s %s %s" fill="none" stroke="%s" stroke-width="1.5" marker-end="url(#m5s)"/>'%(x-4,ym+4,x-14,y1-14,x-56,y1-8,MUT))
+            o.append(_num(x-74,y1-10,sd[1]) if isinstance(sd[1],int) else T(x-60,y1-4,sd[1],text_anchor="end",fill=MUT,font_size="14"))
+    yl=ys[2]+30
+    o.append('<line x1="8" y1="%s" x2="472" y2="%s" stroke="%s" stroke-width="1.4" stroke-dasharray="6 5"/>'%(yl,yl,MUT))
+    o.append(T(10,yl-8,"OXIDATIVE",fill=MUT,font_size="12",font_weight="700")+T(10,yl+18,"NON-OXIDATIVE",fill=MUT,font_size="12",font_weight="700"))
+    o.append('</svg>'); return "".join(o)
+
+# ---------- L2: the non-oxidative carbon shuffle ----------
+SHUF=(("C₅","C₅","C₃","C₇","transketolase"),("C₃","C₇","C₆","C₄","transaldolase"),("C₄","C₅","C₆","C₃","transketolase"))
+def q_shuf(rows=SHUF):
+    """Three reactions, each 'a + b <-> c + d' with its enzyme under the arrow. An int draws a numbered blank."""
+    o=_q(480,250,15)+[_ah("m5a",FG)]
+    def box(x,y,v,w=56):
+        if isinstance(v,int): return '<rect x="%s" y="%s" width="%s" height="32" rx="6" fill="#fff" stroke="%s" stroke-width="1.6" stroke-dasharray="5 4"/>'%(x,y-21,w,FG)+_num(x+w/2,y-5,v)
+        return '<rect x="%s" y="%s" width="%s" height="32" rx="6" fill="#f3f5f9" stroke="%s" stroke-width="2"/>'%(x,y-21,w,FG)+T(x+w/2,y+2,v,text_anchor="middle",fill=FG,font_weight="700",font_size="17")
+    for i,(a,b,c,d,e) in enumerate(rows):
+        y=46+i*78
+        o.append(box(16,y,a)+T(88,y+2,"+",text_anchor="middle",fill=FG,font_weight="700",font_size="18")+box(104,y,b))
+        o.append('<line x1="176" y1="%s" x2="290" y2="%s" stroke="%s" stroke-width="2" marker-start="url(#m5a)" marker-end="url(#m5a)"/>'%(y-5,y-5,FG))
+        o.append(_num(233,y+20,e) if isinstance(e,int) else T(233,y+22,e,text_anchor="middle",fill=ACC,font_size="14"))
+        o.append(box(306,y,c)+T(378,y+2,"+",text_anchor="middle",fill=FG,font_weight="700",font_size="18")+box(394,y,d))
+    o.append('</svg>'); return "".join(o)
+
+# ---------- L3: de novo purine synthesis on PRPP ----------
+def q_pur(mol=("Ribose-5-phosphate","PRPP","IMP","AMP","GMP"),enz="PRPP synthetase",ring=("Glutamine","Glycine","Tetrahydrofolate"),amp=("Aspartate","GTP"),gmp=("Glutamine","ATP")):
+    """R5P -> PRPP (enzyme, ATP in) -> 10 steps (ring donors on the side) -> IMP -> AMP (left) and GMP (right).
+    An int in mol, enz, ring, amp or gmp draws a numbered blank."""
+    o=_q(480,400,15)+[_ah("m5a",FG),_ah("m5s",MUT)];x=240
+    def node(x,y,m,w=150):
+        return (_blank(x-w/2,y-18,w,26,"")+_num(x,y-5,m)) if isinstance(m,int) else T(x,y,m,text_anchor="middle",fill=FG,font_weight="600")
+    def side(x,y,v,anchor="start"):
+        return _num(x+(14 if anchor=="start" else -14),y-5,v) if isinstance(v,int) else T(x,y,v,text_anchor=anchor,fill=MUT,font_size="14")
+    o.append(node(x,34,mol[0],170)+_arr(x,44,x,96)+node(x,118,mol[1],110))
+    o.append(_num(x+30,70,enz) if isinstance(enz,int) else T(x+16,75,enz,fill=ACC,font_size="14"))
+    o.append('<path d="M%s 56 Q%s 62 %s 70" fill="none" stroke="%s" stroke-width="1.5" marker-end="url(#m5s)"/>'%(x-60,x-14,x-4,MUT)+T(x-66,62,"ATP",text_anchor="end",fill=MUT,font_size="14"))
+    o.append(_arr(x,128,x,214)+T(x+16,175,"10 steps",fill=ACC,font_size="14"))
+    for i,r in enumerate(ring):
+        y=146+i*24
+        o.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1.5" marker-end="url(#m5s)"/>'%(x-58,y-5,x-6,y-5,MUT))
+        o.append(side(x-64,y,r,"end"))
+    o.append(node(x,236,mol[2],110))
+    o.append(_arr(x-20,248,x-120,330)+_arr(x+20,248,x+120,330))
+    o.append(node(x-136,352,mol[3],110)+node(x+136,352,mol[4],110))
+    for (sx,sy,v,a) in ((x-96,280,amp[0],"end"),(x-110,300,amp[1],"end"),(x+96,280,gmp[0],"start"),(x+110,300,gmp[1],"start")):
+        o.append(side(sx,sy,v,a))
+    o.append(T(x-136,384,"→ ADP → ATP",text_anchor="middle",fill=MUT,font_size="14")+T(x+136,384,"→ GDP → GTP",text_anchor="middle",fill=MUT,font_size="14"))
+    o.append('</svg>'); return "".join(o)
+
+# ---------- L4: de novo pyrimidine synthesis, ring first ----------
+def q_pyr(enz="carbamoyl phosphate synthetase II",asp="Aspartate",mol=("Carbamoyl phosphate","Orotate","UMP")):
+    """Glutamine + HCO3- (2 ATP) -> carbamoyl phosphate -> 5 steps (aspartate in) -> orotate -> + PRPP -> UMP,
+    then UMP -> UDP -> UTP -> CTP (glutamine) along a row and UMP -> dUMP -> TMP below. An int draws a numbered blank."""
+    o=_q(480,420,15)+[_ah("m5a",FG),_ah("m5s",MUT)];x=150
+    def node(x,y,m,w=150):
+        return (_blank(x-w/2,y-18,w,26,"")+_num(x,y-5,m)) if isinstance(m,int) else T(x,y,m,text_anchor="middle",fill=FG,font_weight="600")
+    def sidein(y0,lab):
+        return '<path d="M%s %s Q%s %s %s %s" fill="none" stroke="%s" stroke-width="1.5" marker-end="url(#m5s)"/>'%(x-60,y0,x-14,y0+6,x-4,y0+14,MUT)+(_num(x-74,y0,lab) if isinstance(lab,int) else T(x-66,y0+5,lab,text_anchor="end",fill=MUT,font_size="14"))
+    o.append(T(x,34,"Glutamine + HCO₃⁻",text_anchor="middle",fill=FG,font_weight="600")+_arr(x,44,x,98)+sidein(56,"2 ATP"))
+    o.append(_num(x+30,72,enz) if isinstance(enz,int) else T(x+16,77,enz,fill=ACC,font_size="14"))
+    o.append(node(x,120,mol[0],170)+_arr(x,130,x,194)+sidein(142,asp)+T(x+16,170,"5 steps",fill=ACC,font_size="14"))
+    o.append(node(x,216,mol[1],110)+_arr(x,226,x,280)+sidein(236,"PRPP"))
+    o.append(node(x,302,mol[2],80))
+    xs=(x,250,338,430)
+    for a,b in zip(xs,xs[1:]): o.append(_arr(a+(30 if a==x else 24),297,b-26,297))
+    o.append(T(250,302,"UDP",text_anchor="middle",fill=FG,font_weight="600")+T(338,302,"UTP",text_anchor="middle",fill=FG,font_weight="600")+T(430,302,"CTP",text_anchor="middle",fill=FG,font_weight="600"))
+    o.append(T(384,276,"glutamine",text_anchor="middle",fill=MUT,font_size="13"))
+    o.append(_arr(x,314,x,370)+T(x+14,346,"ribonucleotide reductase",fill=ACC,font_size="14"))
+    o.append(T(x,392,"dUMP",text_anchor="middle",fill=FG,font_weight="600")+_arr(x+30,387,x+104,387)+T(x+136,392,"TMP",text_anchor="middle",fill=FG,font_weight="600"))
+    o.append('</svg>'); return "".join(o)
+
 EX2={
  # ---- L1 ----
  "q-fis3":q_sugars(["glucose","glyceraldehyde","ribose"],[1,2,3]),
@@ -924,6 +1081,27 @@ figs={
  # ================= M6 L4 =================
  # carbamoyl phosphate 1, citrulline 2, arginine 3, ornithine 4; matrix A, cytosol B
  "q-urea":q_urea(mol=(1,2,3,4),comp=("A","B")),
+
+ # ================= M7 L1 =================
+ # phosphate 1, sugar 2, base 3
+ "q-nt":q_nt(),
+ # carbons lettered: A 2', B 5', C 1', D 3'; parts unlabeled
+ "q-nt-c":q_nt(lab=("","",""),carb=("C","A","D",None,"B")),
+ # top 5'-GATTCA-3'; blank 1 under the first T, bottom-right end 2
+ "q-dna":q_dna(bot={2:1},ends=("5′","3′","3′",2)),
+ # purine A, pyrimidine B
+ "q-ring":q_ring(),
+ # ================= M7 L2 =================
+ # glucose-6-phosphate dehydrogenase 1, ribulose 5-phosphate 2
+ "q-ppp":q_ppp(rows=(PPP_R[0],PPP_R[1],2,PPP_R[3]),enz=(1,PPP_E[1],PPP_E[2])),
+ # transaldolase 1, the 7-carbon product of the first transketolase step 2
+ "q-shuf":q_shuf(rows=(("C₅","C₅","C₃",2,"transketolase"),("C₃","C₇","C₆","C₄",1),SHUF[2])),
+ # ================= M7 L3 =================
+ # PRPP 1, IMP 2, aspartate 3
+ "q-pur":q_pur(mol=("Ribose-5-phosphate",1,2,"AMP","GMP"),amp=(3,"GTP")),
+ # ================= M7 L4 =================
+ # carbamoyl phosphate synthetase II 1, aspartate 2
+ "q-pyr":q_pyr(enz=1,asp=2),
 }
 here=os.path.dirname(os.path.abspath(__file__))
 open(os.path.join(here,"figs.js"),"w",encoding="utf-8").write("const FIGS="+json.dumps(figs,ensure_ascii=False)+";\n")
