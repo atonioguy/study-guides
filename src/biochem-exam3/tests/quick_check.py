@@ -1,11 +1,11 @@
-# Quick browser pass for biochem-exam2.html at 1280 and 390, run after each lecture lesson.
+# Quick browser pass for biochem-exam3.html at 1280 and 390, run after each lecture lesson.
 # Stage 7 ports the full test_site.py; this is the light version until then.
 # usage (after build.py): python3 tests/quick_check.py [lesson ids / question ids to screenshot into /tmp/shots]
 import sys, os, threading, functools, json
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")); PORT = 8766
-URL = "http://127.0.0.1:%d/biochem-exam2.html" % PORT
+URL = "http://127.0.0.1:%d/biochem-exam3.html" % PORT
 SHOTS = sys.argv[1:]
 fails = []
 def check(c, m):
@@ -36,7 +36,7 @@ with sync_playwright() as p:
         sw = pg.evaluate("document.documentElement.scrollWidth")
         check(sw <= vw, "guide: no horizontal scroll (%d)" % sw)
         wide = pg.evaluate("[...document.querySelectorAll('.tw')].filter(t=>t.scrollWidth>t.clientWidth+1).map(t=>t.closest('.card').id+' '+t.scrollWidth+'/'+t.clientWidth)")
-        # a table up to 4 px wide (one unbreakable word, e.g. m4-map at 390) is a warning, not a failure
+        # a table up to 4 px wide (one unbreakable word, e.g. Exam 2's m4-map at 390) is a warning, not a failure
         slight = [w for w in wide if int(w.split()[1].split("/")[0]) - int(w.split("/")[1]) <= 4]
         if slight: print("  warn tables a few px wide:", slight)
         check(len(wide) == len(slight), "guide: no table wider than its card %s" % [w for w in wide if w not in slight])
@@ -58,7 +58,7 @@ with sync_playwright() as p:
         check(not over, "practice: no card overflows %s" % over[:2])
         # screenshot requested question cards by stem match on id (cards carry no id; find via QBY stems)
         for s in SHOTS:
-            if not s.startswith(("m4","m5")) or "-" in s: continue
+            if not s.startswith(("m6","m7")) or "-" in s: continue
             stem = pg.evaluate("(()=>{for(const M of MODS)for(const q of M.questions)if(q.id==='%s')return q.stem;})()" % s)
             if not stem: continue
             h = pg.evaluate_handle("(t)=>[...document.querySelectorAll('.plist .qcard')].find(c=>c.innerText.includes(t.slice(0,60)))", stem)

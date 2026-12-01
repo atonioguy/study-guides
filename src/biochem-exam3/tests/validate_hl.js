@@ -1,9 +1,9 @@
-// Checks study-guide Review highlights. Run: node tests/validate_hl.js  (from src/biochem-exam2)
+// Checks study-guide Review highlights. Run: node tests/validate_hl.js  (from src/biochem-exam3)
 // Each q.hl must appear verbatim (tags stripped) inside one p, li or tr of its ref lesson, or in the lesson's note,
 // matching what applyHL() does on the page (it searches p, li, tr and .call elements).
 const fs=require('fs'),path=require('path');
 const here=path.join(__dirname,'..');global.MODS=[];global.FIGS={};
-for(const m of ['m4.js','m5.js'])if(fs.existsSync(path.join(here,m)))eval(fs.readFileSync(path.join(here,m),'utf8'));
+for(const m of ['m6.js','m7.js'])if(fs.existsSync(path.join(here,m)))eval(fs.readFileSync(path.join(here,m),'utf8'));
 const ent=s=>s.replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
 const strip=s=>ent(s.replace(/<[^>]+>/g,''));
 function segs(html){const out=[];const re=/<(p|li|tr)\b[^>]*>([\s\S]*?)<\/\1>/g;let m;while((m=re.exec(html)))out.push(strip(m[2]));return out;}
