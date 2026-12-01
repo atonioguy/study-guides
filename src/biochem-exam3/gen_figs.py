@@ -1,4 +1,5 @@
-# Generates figs.js (question figures for Exam 2). Run: python3 gen_figs.py
+# Generates figs.js (question figures for Exam 3). Run: python3 gen_figs.py
+# The Exam 2 helpers stay; their old calls sit in EX2 as usage examples and are not written to figs.js.
 # Question figures: "q-" prefix, viewBox 480 wide, 14 to 16 px text so they read at 390 px.
 # Each run also writes /tmp/fig_<name>.svg for render checks.
 # ladder() draws any run of glycolysis steps; make new variants by changing its arguments, not by copying it.
@@ -731,7 +732,46 @@ def q_lpc(names=("Chylomicrons","VLDL","IDL","LDL","HDL")):
     o.append(_arr(62,204,62,80)+T(72,146,"bile",fill=MUT,font_size="14"))
     o.append('</svg>'); return "".join(o)
 
-figs={
+# ================= Module 6 =================
+def _atom(x,y,s,r=18,col=FG):
+    return '<circle cx="%s" cy="%s" r="%s" fill="#fff" stroke="%s" stroke-width="2"/>'%(x,y,r,col)+T(x,y+6 if r>14 else y+5,s,text_anchor="middle",fill=col,font_weight="700",font_size="17" if r>14 else "14")
+def _bond(x1,y1,x2,y2,dbl=False):
+    if not dbl: return '<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2.4"/>'%(x1,y1,x2,y2,FG)
+    import math
+    dx,dy=x2-x1,y2-y1;L=math.hypot(dx,dy);ox,oy=-dy/L*3.5,dx/L*3.5
+    return "".join('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="2.2"/>'%(x1+k*ox,y1+k*oy,x2+k*ox,y2+k*oy,FG) for k in (-1,1))
+def _dbox(x,y,w,h):
+    return '<rect x="%s" y="%s" width="%s" height="%s" rx="8" fill="none" stroke="%s" stroke-width="1.6" stroke-dasharray="6 4"/>'%(x,y,w,h,MUT)
+
+# ---------- L1: the three parts of an amino acid (the lecture's drag-and-drop layout) ----------
+def q_aa(lab=(1,2,3)):
+    """Amino group, side chain and carboxyl group in dashed boxes; an int draws a badge under the box, a str a label."""
+    o=_q(480,250)
+    o.append(_bond(130,110,220,110)+_bond(220,110,310,110)+_bond(130,110,84,76)+_bond(130,110,84,144)
+             +_bond(220,110,220,56)+_bond(220,110,220,160)+_bond(310,110,368,64,True)+_bond(310,110,368,156)+_bond(368,156,424,156))
+    o.append(_atom(130,110,"N")+_atom(84,76,"H",13)+_atom(84,144,"H",13)+_atom(220,110,"C")+_atom(220,52,"H",13)
+             +'<rect x="203" y="158" width="34" height="32" rx="6" fill="#fff" stroke="%s" stroke-width="2"/>'%FG+T(220,180,"R",text_anchor="middle",fill=FG,font_weight="700",font_size="17")
+             +_atom(310,110,"C")+_atom(368,64,"O")+_atom(368,156,"O")+_atom(424,156,"H",13))
+    o.append(_dbox(56,40,106,140)+_dbox(190,148,60,52)+_dbox(282,34,166,148))
+    for (x,y),l in zip(((109,224),(220,224),(365,224)),lab):
+        o.append(_num(x,y,l) if isinstance(l,int) else T(x,y+5,l,text_anchor="middle",fill=FG,font_weight="600"))
+    o.append('</svg>'); return "".join(o)
+
+# ---------- L1: a short polypeptide, ends and one bond badged ----------
+def q_pep(res=("Gly","Ala","Ser","Lys"),ends=(1,2),bond=3):
+    """Residues in boxes joined by bonds. ends: badges (int) or labels (str) at each end; bond: badge over the first link (None for none)."""
+    o=_q(480,130);xs=[66+i*96 for i in range(len(res))];y=80
+    o.append(_bond(36,y,xs[0],y)+_bond(xs[-1]+60,y,444,y))
+    for i,x in enumerate(xs):
+        if i: o.append(_bond(xs[i-1]+60,y,x,y))
+        o.append('<rect x="%s" y="%s" width="60" height="34" rx="6" fill="#fff" stroke="%s" stroke-width="2"/>'%(x,y-17,FG)+T(x+30,y+5,res[i],text_anchor="middle",fill=FG,font_weight="600"))
+    for x,e in ((24,ends[0]),(456,ends[1])):
+        o.append(_num(x,y,e) if isinstance(e,int) else T(x,y+5,e,text_anchor="middle",fill=FG,font_weight="700"))
+    if bond is not None:
+        bx=xs[0]+78;o.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1.5"/>'%(bx,y-4,bx,40,MUT)+_num(bx,28,bond))
+    o.append('</svg>'); return "".join(o)
+
+EX2={
  # ---- L1 ----
  "q-fis3":q_sugars(["glucose","glyceraldehyde","ribose"],[1,2,3]),
  "q-sugars3":q_sugars(["galactose","fructose","glucose"],[1,2,3]),
@@ -813,6 +853,14 @@ figs={
  "q-hmgr":q_reg(("HMG-CoA",""),("Mevalonate",""),(1,"Glucocorticoids"),("Insulin","Thyroid hormone"),gap=150,leg=("× decreases","+ increases")),
  # chylomicrons 1, VLDL 2, LDL 3, HDL 4; IDL printed
  "q-lpc":q_lpc(names=(1,2,"IDL",3,4)),
+}
+
+figs={
+ # ================= M6 L1 =================
+ # amino group 1, side chain 2, carboxyl group 3
+ "q-aa":q_aa(),
+ # Gly-Ala-Ser-Lys, ends 1 and 2, the Gly-Ala bond 3
+ "q-pep":q_pep(),
 }
 here=os.path.dirname(os.path.abspath(__file__))
 open(os.path.join(here,"figs.js"),"w",encoding="utf-8").write("const FIGS="+json.dumps(figs,ensure_ascii=False)+";\n")

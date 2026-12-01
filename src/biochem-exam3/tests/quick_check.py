@@ -11,6 +11,10 @@ fails = []
 def check(c, m):
     print(("  ok   " if c else "  FAIL ") + m)
     if not c: fails.append(m)
+# Element screenshots: sticky header/toolbar and the one-time lecture-button tip would otherwise land inside the shot.
+CLEAN = "header,.gtop{position:static!important}.tut{display:none!important}"
+def shot(pg, el, path):
+    h = pg.add_style_tag(content=CLEAN); el.screenshot(path=path); h.evaluate("e=>e.remove()")
 class Q(SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 class Srv(ThreadingHTTPServer):
@@ -44,7 +48,7 @@ with sync_playwright() as p:
         print("  lessons:", len(ids))
         for s in SHOTS:
             el = pg.query_selector("#" + s)
-            if el: el.screenshot(path="/tmp/shots/%s-%s.png" % (s, vw))
+            if el: shot(pg, el, "/tmp/shots/%s-%s.png" % (s, vw))
         # practice
         pg.click('#nav button[data-t="practice"]'); pg.wait_for_selector(".qcard")
         nq = pg.evaluate("document.querySelectorAll('.plist .qcard').length")
@@ -63,7 +67,7 @@ with sync_playwright() as p:
             if not stem: continue
             h = pg.evaluate_handle("(t)=>[...document.querySelectorAll('.plist .qcard')].find(c=>c.innerText.includes(t.slice(0,60)))", stem)
             el = h.as_element()
-            if el: el.screenshot(path="/tmp/shots/%s-%s.png" % (s, vw))
+            if el: shot(pg, el, "/tmp/shots/%s-%s.png" % (s, vw))
         # answer + review highlight
         pg.evaluate("document.querySelector('.plist .qcard .opt').click()")
         rv = pg.query_selector(".plist .qcard .rev")
