@@ -118,3 +118,21 @@ Scratch tools this session (not in the repo): `/home/claude/tools/checks.sh [ids
   - Kept on purpose (professor's own wording, checked in the lecture): "rainy day", "completely useless to us", "Growth includes childhood and pregnancy, not just injury or sickness", "Know the pathway and the base molecule" (his "that's really the key I am going to want you to know"), "This is not another transamination" in m6-deam and m6d09's "instead of merely moving" (his framing), pepsin "running around everywhere", "wear sunscreen", PPP "sits in the nucleotide module", pyrimidine "rather than building it on our ribose", "block... in a targeted manner". Also kept: "The lecture's example:" (m6-products, m7-dna, m6a33; Exam 2 shipped "From the lecture's check:"), all 11 "Lecture wording" notes, m7b05 "Of these choices, only NADPH" (names the option), m7-dna "Pair each base and flip the end labels" (a method in a lesson), m6e17 at three sentences (calc), the three-part so lines (real content). Same open item as Exam 2: the "Lecture wording" label sits close to "as worded in lecture".
   - VERSION v0.1 -> v1.0. Checks: build OK (v1.0, 463 KB), validate_hl 268/0, validate_lec 263/0, validate_inv 0 problems, quick_check ALL OK at 1280 and 390, test_site 344 ok, 0 failures at 1280 and 390, 0 em dashes in the build.
 - **Not committed yet** (Antonio: no commit/push until he says). Commit as Claude <noreply@anthropic.com>.
+- Step 5 committed and pushed Dec 1 as 613e9c2 (Antonio OK'd it).
+
+## Stage 7: real course LOs (given by Antonio Dec 1)
+
+Exam 2 used the course's exam LO list for `los`; Exam 3 has used the lecture lessons as stand-ins (6.1 to 6.5 = L1 to L5, 7.1 to 7.4 = L1 to L4), and the UI shows them as "LO 6.4: ..." in the Practice pills, LO headings, drill cards and the mock results "By objective" table. Real list:
+
+- 6.1 Explain how the primary structure of a protein affects its 3D structure
+- 6.2 Diagram the cellular location, rate-limiting steps, products, and regulation of amino acid degradation and synthesis
+- 6.3 Investigate the toxicological effects of insufficient, abnormal, or excessive amino acids or proteins
+- 6.4 Collaborate as a team to address the case scenario, create learning objectives, and complete the PBOD learning objectives summary (team activity, not on the exam: leave out, like Exam 2 left out 4.3)
+- 7.1 Contrast the structure of ribose and deoxyribose nucleotides and their corresponding macromolecule
+- 7.2 Diagram the cellular location, rate-limiting steps, products, and regulation of nucleotide synthesis
+- 7.3 Discuss the integration of glucose and nucleotide metabolism
+- 7.4 Apply knowledge of nucleotide metabolism to justify the use of selected anti-cancer drugs
+
+Suggested mapping (Antonio to OK): 6.1 = m6-aa, m6-groups, m6-levels, m6-products; 6.2 = m6-ess, m6-nfix, m6-assim, m6-skel, m6-turnover, m6-digest, m6-ubq, m6-transam, m6-deam, m6-urea, m6-skelfate, m6-gk, drills m6d1/m6d2; 6.3 = m6-aareg, m6-nh3, m6-pku, plus deficiency/toxicity questions retagged one by one (scurvy, THF/spina bifida, ammonia intoxication, urea cycle defects, PKU). 7.1 = M7 L1 cards; 7.2 = m7-pur, m7-pursalv, m7-gout, m7-pyr, m7-pvp, drill m7d2; 7.3 = m7-ppp, m7-ox, m7-g6pd, m7-nonox, drill m7d1; 7.4 = the drug paragraphs now inside m7-pursalv and m7-pvp (split into their own card so 7.4 has a lesson) and the 4 drug questions (m7c21 m7c22 m7d14 m7d15).
+Coverage note: the lectures barely touch rate-limiting steps (one line, PPP step 1) or named anticancer drugs (methotrexate/DHFR, THF), so the bank's 3 rate-limiting and 4 drug questions match the lecture. Lecture drives scope; only add 7.4 questions if Antonio wants them, and only from lecture content.
+Touches: `los` titles/nicks, guide keys (cards move between LO arrays, lecture order inside each), every question's `lo`, drill `lo`, file header comments, test_site.py LO-filter tests (lines ~217-251 use 6.2/6.3/7.2), any per-LO checks in validate_inv/quick_check. Mock builder mixes by module and kind, not LO.
