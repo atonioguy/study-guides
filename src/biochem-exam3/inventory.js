@@ -67,7 +67,7 @@ chk:[
 ["k1","b14","Which is more common?",["Alpha helix","Beta sheet"],"Alpha helix"]],
 main:[],
 side:["Letters-to-paragraph analogy for the four levels"]},
-{id:"m6-products",mod:"m6",lec:"L1",lo:"6.1",h:"Products other than protein",
+{id:"m6-products",mod:"m6",lec:"L1",lo:"6.2",h:"Products other than protein",
 a:"Amino acids are also the starting material for nucleotides, sphingosine and several hormones and signals, and you should know which amino acid makes which.",
 core:[
 ["c1","Amino acids are vital in forming purines and pyrimidines (the nucleotides).","b18",1],
@@ -137,13 +137,13 @@ main:[
 ["m1","b22","The levels of the amino acids themselves control the amounts of the biosynthetic enzymes generated and their activity levels."]],
 side:[]},
 // ================= M6 L3 Catabolism of Proteins =================
-{id:"m6-turnover",mod:"m6",lec:"L3",lo:"6.3",h:"Protein as fuel and protein turnover",
+{id:"m6-turnover",mod:"m6",lec:"L3",lo:"6.2",h:"Protein as fuel and protein turnover",
 a:"Protein covers a steady slice of our energy, most of a meal's worth right after eating it, and the body replaces a small share of its own protein every day.",
 core:[
 ["c1","Amino acids come from de novo synthesis and from breakdown of dietary and cellular proteins. In an adult 15 to 20% of energy needs come from protein. Excess amino acids can't be stored and are broken down, so right after a meal up to 90% of energy needs can be met by amino acids.","b2",2],
 ["c2","Protein turnover: each day humans break down and replace 1 to 2% of total body protein, typically muscle; different proteins degrade at different rates depending on usage and damage.","b2",2]],
 chk:[],main:[],side:[]},
-{id:"m6-digest",mod:"m6",lec:"L3",lo:"6.3",h:"Digesting dietary protein",
+{id:"m6-digest",mod:"m6",lec:"L3",lo:"6.2",h:"Digesting dietary protein",
 a:"Dietary protein is taken apart in order: acid and pepsin in the stomach, pancreatic proteases in the small intestine, then peptidases on the intestinal cells release single amino acids.",
 core:[
 ["c1","Digestion begins in the acidic stomach. The acid denatures the proteins, making the peptide bonds easier to reach.","b6,b7",1],
@@ -152,7 +152,7 @@ core:[
 ["c4","Peptidases on the external surface of the intestinal cells cleave oligopeptides into individual amino acids and place them into transporters. The most common is carboxypeptidase.","b7",1],
 ["c5","Celiac disease: gluten is rich in proline and glutamine, which resist complete digestion by pepsin and pancreatic proteases. The inflammatory response damages the intestinal epithelial cells and impairs nutrient absorption.","b7",2]],
 chk:[],main:[],side:[]},
-{id:"m6-ubq",mod:"m6",lec:"L3",lo:"6.3",h:"Degrading cellular proteins",
+{id:"m6-ubq",mod:"m6",lec:"L3",lo:"6.2",h:"Degrading cellular proteins",
 a:"Cells break down their own proteins two ways, and the ubiquitin route marks a protein through three enzymes before the proteasome destroys it.",
 core:[
 ["c1","ATP-independent degradation (lysosomes): blood glycoproteins, extracellular or membrane-associated proteins, and long-lived intracellular proteins.","b9",2],
@@ -169,7 +169,7 @@ chk:[
 main:[],
 side:["2004 Nobel Prize for ubiquitin-mediated degradation"]},
 // ================= M6 L4 Amino Acid Degradation Part 1: The Urea Cycle =================
-{id:"m6-transam",mod:"m6",lec:"L4",lo:"6.4",h:"Step 1: transamination",
+{id:"m6-transam",mod:"m6",lec:"L4",lo:"6.2",h:"Step 1: transamination",
 a:"Breaking an amino acid down starts by handing its amine group to α-ketoglutarate, the same reversible reaction that brought nitrogen in, and the enzyme needs PLP.",
 core:[
 ["c1","Amino acids from digestion or degradation are recycled into new proteins or oxidized for energy. Breakdown starts by removing the amino group. The transamination that assimilated nitrogen is reversible.","b2,b5",1],
@@ -184,7 +184,7 @@ chk:[
 ["k6","b12","The first reaction was run by a amino transferase enzyme that required the coenzyme pyridoxal phosphate.",null,["amino transferase enzyme","pyridoxal phosphate"]]],
 main:[],
 side:["Other, rare routes for removing the amine group"]},
-{id:"m6-deam",mod:"m6",lec:"L4",lo:"6.4",h:"Step 2: oxidative deamination",
+{id:"m6-deam",mod:"m6",lec:"L4",lo:"6.2",h:"Step 2: oxidative deamination",
 a:"Glutamate dehydrogenase pulls the amine off glutamate as ammonia and gives back α-ketoglutarate; it is the central regulatory enzyme of amino acid metabolism.",
 core:[
 ["c1","Glutamate made in the liver or brought from the blood is converted back to α-ketoglutarate by glutamate dehydrogenase. This is deamination, strictly removing the amine group (as ammonia), not transamination; it is oxidative because the product is oxidized.","b10,b11",2],
@@ -197,14 +197,14 @@ chk:[
 main:[
 ["m1","b11","glutamate dehydrogenase as the central regulatory enzyme"]],
 side:[]},
-{id:"m6-nh3",mod:"m6",lec:"L4",lo:"6.4",h:"Ammonia",
+{id:"m6-nh3",mod:"m6",lec:"L4",lo:"6.3",h:"Ammonia",
 a:"The amine group comes off as ammonia, which is toxic, so it has to reach the liver fast; too much in the blood drains α-ketoglutarate and damages the brain.",
 core:[
 ["c1","Oxidative deamination splits the amino acid into its carbon skeleton (the keto acid) and ammonia (NH3, which attracts a proton to form NH4+; used mostly interchangeably). Ammonia is toxic and must be neutralized or excreted immediately, in the liver; ammonia made elsewhere needs rapid transport there.","b13",2],
 ["c2","Toxic blood ammonia, as in impaired hepatic function, causes ammonia intoxication: tremors, slurred speech, blurred vision, coma, death. Likely because ammonia depletes α-ketoglutarate and impairs the citric acid cycle.","b13",3,{link:"Liver failure, such as cirrhosis, raises blood ammonia."}],
 ["c3","Excess ammonia travels in the blood as glutamine (ammonia + α-ketoglutarate -> glutamate -> glutamine). Glutaminase processes it in the intestines, kidneys and liver. Neonatal glutamine synthetase deficiency results in brain damage, organ failure and death.","b17",2]],
 chk:[],main:[],side:[]},
-{id:"m6-urea",mod:"m6",lec:"L4",lo:"6.4",h:"The urea cycle",
+{id:"m6-urea",mod:"m6",lec:"L4",lo:"6.2",h:"The urea cycle",
 a:"The liver turns ammonia into urea in five reactions, two in the mitochondria and three in the cytosol; carbamoyl phosphate synthetase I sets the pace, aspartate brings the second nitrogen, and fumarate links the cycle to gluconeogenesis.",
 core:[
 ["c1","The urea cycle removes ammonia from circulation in the liver, converts it to urea, and urea leaves in the urine. Five reactions: the first two in the mitochondria, the last three in the cytosol.","b13,b15",2],
@@ -223,7 +223,7 @@ main:[
 ["m1","b16","THIS is the rate limiting step of the cycle. The enzyme is regulated via an allosteric activator."]],
 side:["Detailed mechanisms of the steps (lecture: stop the video at 5:10)"]},
 // ================= M6 L5 Amino Acid Degradation Part 2: Carbon Skeleton Catabolism =================
-{id:"m6-skelfate",mod:"m6",lec:"L5",lo:"6.5",h:"What happens to the carbon skeletons",
+{id:"m6-skelfate",mod:"m6",lec:"L5",lo:"6.2",h:"What happens to the carbon skeletons",
 a:"Every carbon skeleton ends up as a citric acid cycle intermediate. Skeletons that give new oxaloacetate can make glucose; skeletons that give acetyl CoA or acetoacetyl CoA can only make fat or ketone bodies.",
 core:[
 ["c1","All carbon skeletons are catabolized into citric acid cycle intermediates used for carbohydrate and/or lipid synthesis, so all or part of every amino acid's skeleton can become carbohydrate, fat or both.","b2,b4",2],
@@ -231,13 +231,17 @@ core:[
 ["c3","Any skeleton that forms a citric acid cycle intermediate ends as a new oxaloacetate when the cycle completes; pyruvate forms oxaloacetate through pyruvate carboxylase. In the liver, excess oxaloacetate feeds gluconeogenesis.","b4",2],
 ["c4","Amino acids that form acetyl CoA or acetoacetyl CoA follow fatty acid synthesis or ketogenesis. Acetyl CoA can enter the citric acid cycle, but it first binds oxaloacetate, so there is no net oxaloacetate and no added gluconeogenesis.","b6",2]],
 chk:[],main:[],side:[]},
-{id:"m6-gk",mod:"m6",lec:"L5",lo:"6.5",h:"Glucogenic and ketogenic amino acids",
+{id:"m6-gk",mod:"m6",lec:"L5",lo:"6.2",h:"Glucogenic and ketogenic amino acids",
 a:"Most amino acids are glucogenic, only leucine and lysine are strictly ketogenic, and four can go either way depending on what their skeleton forms.",
 core:[
 ["c1","18 of the 20 common amino acids are glucogenic, 14 of them strictly glucogenic.","b4,b5",2],
 ["c2","Six are ketogenic. Leucine and lysine are the only strictly ketogenic amino acids.","b5,b6",2],
 ["c3","Both: tryptophan (ketogenic if it forms acetyl CoA or acetoacetyl CoA, glucogenic if pyruvate), isoleucine (acetyl CoA vs succinyl CoA), phenylalanine and tyrosine (acetoacetyl CoA vs fumarate).","b5,b6",2],
-["c4","PKU: phenylalanine hydroxylase deficiency, so phenylalanine can't be converted to tyrosine and builds up. Tyrosine becomes essential. Treated with a low-phenylalanine diet (avoid aspartame); newborns are screened.","",2,{nolec:true}]],
+["c4","PKU: phenylalanine hydroxylase deficiency, so phenylalanine can't be converted to tyrosine and builds up. Tyrosine becomes essential. Treated with a low-phenylalanine diet (avoid aspartame); newborns are screened.","",2,{nolec:true}],
+["c5","PKU: phenylpyruvate (the phenylketone in the urine) forms by transamination, phenylalanine + α-ketoglutarate -> phenylpyruvate + glutamate, driven by high phenylalanine.","",1,{nolec:true}],
+["c6","PKU: tyrosine -> DOPA (neurotransmitter precursor) and melanin; phenylalanine competitively inhibits tyrosinase, so less DOPA (brain development) and less melanin (hypopigmentation).","",2,{nolec:true}],
+["c7","PKU diet: low phenylalanine keeps plasma phenylalanine down, high tyrosine replaces what can't be made, preventing neurodevelopmental symptoms.","",1,{nolec:true}],
+["c8","MSUD: defect in branched-chain alpha-keto acid dehydrogenase; leucine, isoleucine, valine and their alpha-keto acids build up (transamination still works), maple-syrup urine, brain damage; low branched-chain diet.","",1,{nolec:true}]],
 chk:[
 ["k1","b7","Glycine",["Glucogenic","Ketogenic","Both"],"Glucogenic"],
 ["k2","b7","Isoleucine",["Both","Glucogenic","Ketogenic"],"Both"],
@@ -317,7 +321,7 @@ core:[
 chk:[],main:[],
 side:["Drawing the five bases or labeling every carbon (lecture: won't be asked)"]},
 // ================= M7 L2 Pentose Phosphate Pathway =================
-{id:"m7-ppp",mod:"m7",lec:"L2",lo:"7.2",h:"The pentose phosphate pathway",
+{id:"m7-ppp",mod:"m7",lec:"L2",lo:"7.3",h:"The pentose phosphate pathway",
 a:"The PPP is a side route for glucose that makes NADPH and ribose, all in the cytoplasm, busiest in tissues that make fat or divide fast.",
 core:[
 ["c1","An alternative route for glucose catabolism with two functions: NADPH (mostly for fatty acid synthesis) and ribose for nucleotides. It joins glucose catabolism to nucleotide anabolism.","b2",2],
@@ -326,7 +330,7 @@ core:[
 ["c4","Summary: 3 glucose-6-phosphate -> 3 CO2 + 3 pentoses. The pentoses go to nucleotide synthesis or are rearranged into 2 glucose-6-phosphate + 1 glyceraldehyde-3-phosphate to keep making NADPH. Two phases: the irreversible oxidative phase (main focus) and the reversible non-oxidative phase.","b2",2]],
 chk:[],main:[],
 side:["Glucose, fructose and galactose from the GI tract"]},
-{id:"m7-ox",mod:"m7",lec:"L2",lo:"7.2",h:"The oxidative phase",
+{id:"m7-ox",mod:"m7",lec:"L2",lo:"7.3",h:"The oxidative phase",
 a:"Three irreversible steps take glucose-6-phosphate to ribulose 5-phosphate, giving off one CO2 and making two NADPH; the first step commits and limits the rate.",
 core:[
 ["c1","Glucose-6-phosphate -> ribulose-5-phosphate + CO2, with 2 NADPH per G6P. Summary: Glucose-6-Phosphate + 2NADP+ + H2O -> Ribulose-5-Phosphate + 2NADPH + 2H+ + CO2.","b4,b5",2],
@@ -340,7 +344,7 @@ chk:[
 main:[
 ["m1","b7","the first step is the commitment step, and the rate limiting step"]],
 side:["The lactone intermediate","H6P dehydrogenase and cortisone to cortisol (Fun Fact)"]},
-{id:"m7-g6pd",mod:"m7",lec:"L2",lo:"7.2",h:"G6P dehydrogenase: regulation and deficiency",
+{id:"m7-g6pd",mod:"m7",lec:"L2",lo:"7.3",h:"G6P dehydrogenase: regulation and deficiency",
 a:"NADPH feeds back on G6P dehydrogenase, and red blood cells depend on this pathway for all their NADPH, so a deficiency lets them burst.",
 core:[
 ["c1","G6P dehydrogenase is the regulating point of the PPP. Its reaction is NADP+-dependent, so it is regulated by negative feedback with NADPH, which lowers NADP+ availability so there is nothing to accept the hydrogen.","b11",2],
@@ -349,7 +353,7 @@ chk:[],
 main:[
 ["m1","b11","As we mentioned, the enzyme G6P dehydrogenase is the regulating point of the PPP."]],
 side:[]},
-{id:"m7-nonox",mod:"m7",lec:"L2",lo:"7.2",h:"The non-oxidative phase",
+{id:"m7-nonox",mod:"m7",lec:"L2",lo:"7.3",h:"The non-oxidative phase",
 a:"Ribulose 5-phosphate becomes ribose 5-phosphate for nucleotides, or, when the cell needs NADPH more, transketolase and transaldolase shuffle carbons until three pentoses become two F6P and one G3P for glycolysis.",
 core:[
 ["c1","The non-oxidative phase is a series of reversible reactions that rearrange the pentose depending on the cell's needs. First step: ribulose-5-phosphate becomes the epimer xylulose-5-phosphate or the isomer ribose-5-phosphate. Ribose-5-phosphate ketoisomerase forms R5P, which supplies the ribose for nucleotides.","b15,b17,b18,b19",2,{alt:["ribose-5-phosphate isomerase","phosphopentose isomerase"]}],
@@ -367,7 +371,7 @@ chk:[
 main:[],
 side:["Non-oxidative video detail beyond the summary"]},
 // ================= M7 L3 Biosynthesis of Purine Nucleotides =================
-{id:"m7-pur",mod:"m7",lec:"L3",lo:"7.3",h:"De novo purine synthesis",
+{id:"m7-pur",mod:"m7",lec:"L3",lo:"7.2",h:"De novo purine synthesis",
 a:"Purines are built right on the ribose: R5P is activated to PRPP, ten steps make IMP, and IMP becomes AMP or GMP. Glutamine gives the amino groups, glycine starts the ring and tetrahydrofolate gives the carbons.",
 core:[
 ["c1","Nucleotides are made de novo (from the beginning) or through the salvage pathway from degraded nucleic acids. Humans depend mainly on de novo synthesis; many parasites rely only on salvage, which makes salvage an antiparasitic drug target.","b2",2],
@@ -382,7 +386,7 @@ chk:[
 ["k4","b11","What is the value of Tetrahydrofolate in purine synthesis?",["It provides the amino group","It is the precursor for all purine rings","It contributes the carbons"],"It contributes the carbons"]],
 main:[],
 side:["The individual ten steps"]},
-{id:"m7-pursalv",mod:"m7",lec:"L3",lo:"7.3",h:"Purine salvage, regulation and drugs",
+{id:"m7-pursalv",mod:"m7",lec:"L3",lo:"7.2",h:"Purine salvage and regulation",
 a:"Salvage reuses free purine bases with PRPP and saves ATP; PRPP supply is the main control, AMP and GMP feed back on IMP, and anticancer drugs cut off tetrahydrofolate.",
 core:[
 ["c1","Salvage happens mainly in the liver, for tissues that can't synthesize nucleotides directly (brain, red and white blood cells). It recycles intact purines from degraded nucleic acids and nucleotides and skips most of the energy-consuming steps, saving a lot of ATP.","b12",2],
@@ -390,14 +394,15 @@ core:[
 ["c3","De novo synthesis costs a lot of energy and is tightly regulated. The primary regulation site is PRPP concentration, controlled by R5P availability. AMP and GMP add negative feedback by inhibiting IMP synthesis.","b13",2],
 ["c4","Blocking nucleotide formation stops cancer cells from growing and spreading. Many anticancer therapies inhibit the formation of tetrahydrofolates and so block purine synthesis.","b13,b14",2,{link:"Tetrahydrofolate comes from folate (vitamin B9), the same coenzyme behind spina bifida in Module 6."}],
 ["c5","Gout: purines are broken down to uric acid (xanthine oxidase). Too much uric acid forms crystals in the joints. Allopurinol blocks xanthine oxidase; purine-rich food (red meat, organ meat, seafood) and alcohol raise uric acid.","",2,{nolec:true}],
-["c6","Lesch-Nyhan syndrome is a defect in a purine salvage enzyme (HGPRT), so purines are broken down instead of salvaged and uric acid rises.","",1,{nolec:true}]],
+["c6","Lesch-Nyhan syndrome is a defect in a purine salvage enzyme (HGPRT), so purines are broken down instead of salvaged and uric acid rises.","",1,{nolec:true}],
+["c7","6-Mercaptopurine: purine analog that blocks de novo purine synthesis; activated by HGPRT.","",1,{nolec:true}]],
 chk:[],
 main:[
 ["m1","b13","The primary regulation site occurs via PRPP concentration, which is controlled via the availability of R5P."],
 ["m2","b13","Additional regulation sites occur though other negative feedback loops involving AMP and GMP, both of which will inhibit the synthesis of IMP."]],
 side:[]},
 // ================= M7 L4 Biosynthesis of Pyrimidine Nucleotides =================
-{id:"m7-pyr",mod:"m7",lec:"L4",lo:"7.4",h:"Pyrimidine synthesis",
+{id:"m7-pyr",mod:"m7",lec:"L4",lo:"7.2",h:"Pyrimidine synthesis",
 a:"Pyrimidines build the ring first: carbamoyl phosphate synthetase II in the cytosol, aspartate, orotate, then onto PRPP to make UMP, which leads to CTP and, through dUMP, to TMP.",
 core:[
 ["c1","Pyrimidines: the ring is built first and then added to the ribose (PRPP), unlike purines, which are built on the ribose.","b2,b7",2],
@@ -407,14 +412,15 @@ core:[
 ["c5","To make TMP, UMP is first reduced to dUMP by ribonucleotide reductase; dUMP -> TMP -> TDP -> TTP.","b8",2,{alt:["thymidylate","dTMP"]}],
 ["c6","Salvage: mammalian cells reuse few free pyrimidines; uridine, cytidine, thymidine and deoxycytidine are converted to their nucleotides, phosphorylated by ATP (NDP + ATP -> NTP + ADP).","b11",1],
 ["c7","Regulation is similar to purines: PRPP control affects both; additional negative feedback involves UMP.","b12",2],
-["c8","Methotrexate (anticancer) targets dihydrofolate reductase, again hitting tetrahydrofolate, which dividing cells need to make TMP.","b12",2,{alt:["DHFR"]}]],
+["c8","Methotrexate (anticancer) targets dihydrofolate reductase, again hitting tetrahydrofolate, which dividing cells need to make TMP.","b12",2,{alt:["DHFR"]}],
+["c9","5-FU blocks thymidylate synthase (dUMP -> TMP); hydroxyurea blocks ribonucleotide reductase (no deoxyribonucleotides for DNA).","",2,{nolec:true}]],
 chk:[
 ["k1","b4","Remind me, what was the amino acid that I said was the precursor for all the purines? glycine",null,["glycine"]],
 ["k2","b10","Bicarbonate, NH3, 2 ATP, Carbamoyl Phosphate, Aspartate",null,["Bicarbonate","NH3","2 ATP","Carbamoyl Phosphate","Aspartate"]]],
 main:[
 ["m1","b12","Additional regulation sites occur through negative feedback loops involving UMP."]],
 side:["The individual five steps"]},
-{id:"m7-pvp",mod:"m7",lec:"L4",lo:"7.4",h:"Purine vs pyrimidine synthesis",
+{id:"m7-pvp",mod:"m7",lec:"L4",lo:"7.2",h:"Purine vs pyrimidine synthesis",
 a:"Purine and pyrimidine synthesis share their ribose source and PRPP, and differ in precursor amino acid, ring order, first product, carbon donor and carbamoyl phosphate synthetase II.",
 core:[
 ["c1","Same: the origin of the ribose (R5P from the PPP, activated as PRPP). Different: precursor amino acid (glycine vs aspartate), ring order (on the ribose vs ring first), first product (IMP vs UMP), carbamoyl phosphate synthetase II (pyrimidines only).","b13",2],

@@ -117,13 +117,15 @@ def mock_mix(page):
     m = start_mock(page); ids = m["ids"]
     m6ex = [i for i in ids if page.evaluate("(id)=>MODS[0].questions.some(q=>q.id===id&&q.kind==='ex')", i)]
     check(sorted(m6ex) == sorted(plan["keep"] + plan["oldest"]), "unseen first, then the oldest answered %s" % m6ex)
-    # beyond-lecture questions are in the pool: with every other M6 scn answered, both PKU scenarios are picked
+    # beyond-lecture questions are in the pool: with every other M6 scn answered, the mock's M6 scn are all beyond ones
     beyond = page.evaluate("""(key)=>{const S=JSON.parse(localStorage.getItem(key));S.q={};S.mock=null;
       const f=MODS[0].questions.filter(q=>q.kind==='scn');f.filter(q=>q.tag!=='beyond').forEach((q,i)=>{S.q[q.id]={n:1,t:1e12+i,c:true};});
       localStorage.setItem(key,JSON.stringify(S));return f.filter(q=>q.tag==='beyond').map(q=>q.id);}""", KEY)
     page.reload(); page.wait_for_selector("text=Start mock")
     m = start_mock(page)
-    check(len(beyond) == 2 and all(b in m["ids"] for b in beyond), "beyond-lecture questions can be picked %s" % beyond)
+    m6scn = [i for i in m["ids"] if page.evaluate("(id)=>MODS[0].questions.some(q=>q.id===id&&q.kind==='scn')", i)]
+    check(len(beyond) == 5 and len(m6scn) >= 2 and all(b in beyond for b in m6scn),
+          "beyond-lecture questions can be picked: every M6 scn in the mock is one of the unseen beyond ones %s" % m6scn)
     page.evaluate("(key)=>{const S=JSON.parse(localStorage.getItem(key));S.q={};S.mock=null;S.hist=[];S.mocks=0;localStorage.setItem(key,JSON.stringify(S));}", KEY)
     page.reload(); page.wait_for_selector("text=Start mock")
 
@@ -214,6 +216,15 @@ def practice_mode(page):
     by = lambda js: page.evaluate("MODS.reduce((a,m)=>a+m.questions.filter(q=>%s).length,0)" % js)
     summ = lambda: page.inner_text(".lof > summary")
     pill = lambda t: page.click(".lof button:has-text('%s')" % t)
+    # the course's Exam 3 objectives: 6.1 to 6.3 (6.4 is a team activity, not on the exam) and 7.1 to 7.4
+    los = page.evaluate("[...document.querySelectorAll('.lof .pill')].map(b=>b.textContent.split(' ')[0]).filter(x=>/^\\d\\.\\d$/.test(x))")
+    check(los == ["6.1", "6.2", "6.3", "7.1", "7.2", "7.3", "7.4"], "LO filter: one pill per course objective (%s)" % ",".join(los))
+    check(page.evaluate("[...document.querySelectorAll('.lof .pill')].some(b=>b.title==='LO 7.4: Apply knowledge of nucleotide metabolism to justify the use of selected anti-cancer drugs')"),
+          "LO filter: pill title is the course's LO wording")
+    check(by("!MODS.some(m=>m.los.some(l=>l.id===q.lo))") == 0 and all(page.evaluate("MODS.flatMap(m=>m.los.map(l=>l.id)).map(id=>MODS.some(m=>m.questions.some(q=>q.lo===id)))")),
+          "LO filter: every question's LO exists and every LO has questions")
+    pill("7.4 "); check(nq() == by("q.lo==='7.4'") == 10 and summ() == "Objectives: 7.4", "LO filter: 7.4 has the 10 anticancer drug questions")
+    pill("7.4 ")
     pill("6.2 "); check(nq() == by("q.lo==='6.2'") and summ() == "Objectives: 6.2", "LO filter: one objective (%d)" % nq())
     pill("7.2 "); check(nq() == by("q.lo==='6.2'||q.lo==='7.2'") and summ() == "Objectives: 6.2, 7.2", "LO filter: two objectives across modules")
     pill("M6: all"); check(nq() == by("q.lo[0]==='6'||q.lo==='7.2'") and summ() == "Objectives: M6, 7.2", "LO filter: module pill adds its objectives")
@@ -355,7 +366,7 @@ def sidebar_and_counter(p, vw, vh):
                 page.mouse.wheel(0, 500); page.wait_for_timeout(15)
             page.wait_for_timeout(400)
             got = page.evaluate("(()=>{const a=document.querySelector('.outline a.les.cur');const c=[...document.querySelectorAll('.gbody .card[id]')].filter(c=>c.getBoundingClientRect().top<=innerHeight*0.3).pop();"
-                                "return [a&&a.textContent,c&&c.querySelector('h3').textContent,document.querySelectorAll('.outline a.cur:not(.les)').length,document.querySelector('.gside').scrollTop]})()")
+                                "const h=c&&c.querySelector('h3').cloneNode(true);if(h)h.querySelectorAll('.tag').forEach(x=>x.remove());return [a&&a.textContent,h&&h.textContent.trim(),document.querySelectorAll('.outline a.cur:not(.les)').length,document.querySelector('.gside').scrollTop]})()")
             check(got[0] and got[0] == got[1] and got[2] == 1 and got[3] == 0, "sidebar marks the lesson being read and doesn't scroll itself (%s)" % got)
         page.evaluate("document.querySelector('.gside').scrollTop=500"); sy = page.evaluate("document.querySelector('.gside').scrollTop")
         nav(page, "practice"); nav(page, "sheet")

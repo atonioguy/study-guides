@@ -1517,8 +1517,8 @@ function buildMock(mods,len){
   const all=Q.filter(q=>mods.includes(q.mod));const n=Math.min(len,all.length);
   function ordered(list){
     const un=list.filter(q=>!S.q[q.id]),seen=shuffle(list.filter(q=>S.q[q.id])).sort((a,b)=>age(a)-age(b));
-    const byLo=shuffle([...new Set(un.map(q=>q.lo))]).map(lo=>shuffle(un.filter(q=>q.lo===lo)));const out=[];
-    while(byLo.some(a=>a.length))byLo.forEach(a=>{if(a.length)out.push(a.shift());});
+    const byLes=shuffle([...new Set(un.map(q=>q.src))]).map(s=>shuffle(un.filter(q=>q.src===s)));const out=[];
+    while(byLes.some(a=>a.length))byLes.forEach(a=>{if(a.length)out.push(a.shift());});
     return out.concat(seen);
   }
   const pool=new Map(mods.map(m=>[m,Object.fromEntries(KINDS.map(k=>[k,ordered(m.questions.filter(q=>q.kind===k))]))]));
