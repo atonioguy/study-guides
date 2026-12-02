@@ -1,6 +1,6 @@
-# Browser test for biochem-exam2.html. Run from the repo root after build.py:
-#   python3 src/biochem-exam2/tests/test_site.py
-# Serves the repo over http (the lecture window fetches lectures/biochem-exam2/*.json, which file:// blocks),
+# Browser test for biochem-exam3.html. Run from the repo root after build.py:
+#   python3 src/biochem-exam3/tests/test_site.py
+# Serves the repo over http (the lecture window fetches lectures/biochem-exam3/*.json, which file:// blocks),
 # then runs the same checks at desktop 1280 and mobile 390. Exits non-zero on any failure.
 import sys, os, threading, functools, subprocess
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 PORT = 8767
-URL = "http://127.0.0.1:%d/biochem-exam2.html" % PORT
+URL = "http://127.0.0.1:%d/biochem-exam3.html" % PORT
 fails = []
 
 
@@ -64,7 +64,7 @@ def mark_visible(page):
       const b=document.querySelector('.lwbody').getBoundingClientRect(),r=m.getBoundingClientRect();return r.top>=b.top-2&&r.top<=b.bottom-10;}""")
 
 
-KEY = "bmsc3401-exam2"
+KEY = "bmsc3401-exam3"
 MIX_JS = """()=>{const S=JSON.parse(localStorage.getItem('%s'));const by={};MODS.forEach(m=>m.questions.forEach(q=>by[q.id]=q));
   const qs=S.mock.qs.map(r=>by[r.id]);const c={};qs.forEach(q=>{const k=q.mod.short+' '+q.kind;c[k]=(c[k]||0)+1;c[q.mod.short]=(c[q.mod.short]||0)+1;c[q.kind]=(c[q.kind]||0)+1;});
   return {n:qs.length,c,ids:qs.map(q=>q.id),uniq:new Set(qs.map(q=>q.id)).size};}""" % KEY
@@ -73,105 +73,129 @@ MIX_JS = """()=>{const S=JSON.parse(localStorage.getItem('%s'));const by={};MODS
 def start_mock(page):
     page.click("text=Start mock"); page.wait_for_selector("#main .opt")
     m = page.evaluate(MIX_JS)
-    q = page.locator("text=Quit"); q.click(); q.click()
+    q = page.get_by_role("button", name="Quit", exact=True).element_handle(); q.click(); q.click()
     page.wait_for_selector("text=Start mock")
     return m
 
 
 def mock_mix(page):
-    """Mock builder: 40/40/20 kind mix split evenly across modules, unseen first, then oldest answered."""
+    """Mock builder: 25 -> 9 ex / 7 scn / 4 calc / 3 why / 2 fig (10 -> 3/3/2/1/1), each kind split across the modules,
+    the odd question rotating M6 -> M7 from one mock to the next; unseen first, then oldest; beyond questions included."""
     nav(page, "mock")
     check("not added yet" not in page.inner_text("#main"), "mock setup has no leftover module note")
+    KS = ("ex", "scn", "calc", "why", "fig")
+    mix = lambda c: tuple(c.get(k, 0) for k in KS)
+    split = lambda c: all(abs(c.get("M6 " + k, 0) - c.get("M7 " + k, 0)) <= 1 and c.get("M6 " + k, 0) + c.get("M7 " + k, 0) == c.get(k, 0) for k in KS)
     m = start_mock(page)
     c = m["c"]
     check(m["n"] == 25 and m["uniq"] == 25, "25-question mock, no repeats")
-    check((c.get("fig"), c.get("ex"), c.get("why")) == (10, 10, 5), "25: 10 fig / 10 ex / 5 why %s" % c)
-    check(sorted([c.get("M4"), c.get("M5")]) == [12, 13], "25: modules split 12/13 %s" % c)
-    check(c.get("M4 fig") == 5 and c.get("M5 fig") == 5 and c.get("M4 ex") == 5 and c.get("M5 ex") == 5
-          and sorted([c.get("M4 why"), c.get("M5 why")]) == [2, 3], "25: each kind split across M4 and M5")
+    check(mix(c) == (9, 7, 4, 3, 2), "25: 9 ex / 7 scn / 4 calc / 3 why / 2 fig %s" % (mix(c),))
+    check((c.get("M6"), c.get("M7")) == (13, 12), "25: mock 1 splits M6 13 / M7 12 %s" % c)
+    check(split(c), "25: each kind split across M6 and M7")
     page.click("text=10 questions")
     m = start_mock(page); c = m["c"]
-    check((m["n"], c.get("fig"), c.get("ex"), c.get("why"), c.get("M4"), c.get("M5")) == (10, 4, 4, 2, 5, 5), "10: 4/4/2, 5 per module %s" % c)
+    check((m["n"],) + mix(c) + (c.get("M6"), c.get("M7")) == (10, 3, 3, 2, 1, 1, 5, 5), "10: 3/3/2/1/1, 5 per module %s" % c)
     page.click("text=25 questions")
+    # the next mock gives the extra question to M7 (a quit mock doesn't count, so set the count directly)
+    page.evaluate("(key)=>{const S=JSON.parse(localStorage.getItem(key));S.mocks=1;S.mock=null;localStorage.setItem(key,JSON.stringify(S));}", KEY)
+    page.reload(); page.wait_for_selector("text=Start mock")
+    m = start_mock(page); c = m["c"]
+    check((c.get("M6"), c.get("M7")) == (12, 13) and mix(c) == (9, 7, 4, 3, 2) and split(c), "25: mock 2 splits M6 12 / M7 13 %s" % c)
+    page.evaluate("(key)=>{const S=JSON.parse(localStorage.getItem(key));S.mocks=0;S.mock=null;localStorage.setItem(key,JSON.stringify(S));}", KEY)
+    page.reload(); page.wait_for_selector("text=Start mock")
     # one module only
     page.locator("#main .box input[type=checkbox]").nth(1).uncheck()
     m = start_mock(page); c = m["c"]
-    check((m["n"], c.get("M4"), c.get("fig"), c.get("ex"), c.get("why")) == (25, 25, 10, 10, 5), "M4 only: 25 from M4, 10/10/5 %s" % c)
+    check((m["n"], c.get("M6")) + mix(c) == (25, 25, 9, 7, 4, 3, 2), "M6 only: 25 from M6, same mix %s" % c)
     page.locator("#main .box input[type=checkbox]").nth(1).check()
-    # unseen first: every M4 fig question answered except three; the mock takes those three, then the two oldest
+    # unseen first: every M6 ex question answered except three; mock 1 gives M6 five ex, so it takes those three, then the two oldest
     plan = page.evaluate("""(key)=>{const S=JSON.parse(localStorage.getItem(key));S.q={};S.mock=null;
-      const f=MODS[0].questions.filter(q=>q.kind==='fig');const keep=f.slice(0,3).map(q=>q.id);let t=1e12;
+      const f=MODS[0].questions.filter(q=>q.kind==='ex');const keep=f.slice(0,3).map(q=>q.id);let t=1e12;
       const seen=f.slice(3);seen.forEach((q,i)=>{S.q[q.id]={n:1,t:t+i*1000,c:true};});
       localStorage.setItem(key,JSON.stringify(S));return {keep,oldest:seen.slice(0,2).map(q=>q.id)};}""", KEY)
     page.reload(); page.wait_for_selector("text=Start mock")
     m = start_mock(page); ids = m["ids"]
-    m4fig = [i for i in ids if i in plan["keep"] or i in plan["oldest"] or page.evaluate("(id)=>MODS[0].questions.some(q=>q.id===id&&q.kind==='fig')", i)]
-    check(sorted(m4fig) == sorted(plan["keep"] + plan["oldest"]), "unseen first, then the oldest answered %s" % m4fig)
-    check(m["c"].get("M4 fig") == 5, "short pool still fills its share")
+    m6ex = [i for i in ids if page.evaluate("(id)=>MODS[0].questions.some(q=>q.id===id&&q.kind==='ex')", i)]
+    check(sorted(m6ex) == sorted(plan["keep"] + plan["oldest"]), "unseen first, then the oldest answered %s" % m6ex)
+    # beyond-lecture questions are in the pool: with every other M6 scn answered, both PKU scenarios are picked
+    beyond = page.evaluate("""(key)=>{const S=JSON.parse(localStorage.getItem(key));S.q={};S.mock=null;
+      const f=MODS[0].questions.filter(q=>q.kind==='scn');f.filter(q=>q.tag!=='beyond').forEach((q,i)=>{S.q[q.id]={n:1,t:1e12+i,c:true};});
+      localStorage.setItem(key,JSON.stringify(S));return f.filter(q=>q.tag==='beyond').map(q=>q.id);}""", KEY)
+    page.reload(); page.wait_for_selector("text=Start mock")
+    m = start_mock(page)
+    check(len(beyond) == 2 and all(b in m["ids"] for b in beyond), "beyond-lecture questions can be picked %s" % beyond)
     page.evaluate("(key)=>{const S=JSON.parse(localStorage.getItem(key));S.q={};S.mock=null;S.hist=[];S.mocks=0;localStorage.setItem(key,JSON.stringify(S));}", KEY)
     page.reload(); page.wait_for_selector("text=Start mock")
 
 
 def new_tools(page):
-    """Drills m4d3, m5d1, m5d2, m5d3: each control changes the picture and the readout; each fits its card."""
-    nav(page, "sheet"); page.wait_for_selector(".card.drill .rg")
-    J = lambda sel, js: page.eval_on_selector(sel, "c=>{" + js + "}")
+    """Drills m6d1 (urea ladder), m6d2 (gk map), m7d1 (PPP modes), m7d2 (purine/pyrimidine ladders): each control
+    changes the picture and the readout; each fits its card."""
+    nav(page, "sheet"); page.wait_for_selector(".card.drill .chl")
+    J = lambda sel, js: page.eval_on_selector(sel, "c=>{c=c.closest('.card');" + js + "}")
     btn = "const b=(t)=>[...c.querySelectorAll('button')].find(x=>x.textContent===t);"
-    # regulators: PEP inhibits PFK-1 and activates pyruvate kinase; alanine leaves PFK-1 grey
-    r = J(".card.drill .rg", btn + "b('PEP').click();const e=[...c.querySelectorAll('.rg-e')].map(x=>x.getAttribute('stroke'));return [e,c.querySelector('.out').textContent];")
-    check(r[0] == ["#b42318", "#1d7a3a"] and r[1].startswith("PEP."), "regulators: PEP red on PFK-1, green on pyruvate kinase %s" % r[0])
-    r = J(".card.drill .rg", btn + "b('Alanine').click();return [...c.querySelectorAll('.rg-e')].map(x=>x.getAttribute('stroke'));")
-    check(r == ["#9aa3ad", "#b42318"], "regulators: alanine only on pyruvate kinase %s" % r)
-    # fat types: straight chains fill the box with more molecules than kinked ones
-    r = J(".card.drill .fa", btn + "const n=()=>c.querySelectorAll('svg g[transform]').length;const a=n();b('Cis').click();const k=n();b('Trans').click();return [a,k,n(),c.querySelector('.out').textContent];")
-    check(r[0] > 2 * r[1] and r[2] == r[0] and r[3].startswith("Trans."), "fat types: saturated %d, cis %d, trans %d chains" % tuple(r[:3]))
-    # cholesterol: the fourth arrow is step 2 in the cytosol, 3 ATP and CO2; Back and Start over work
-    r = J(".card.drill .chl", btn + "for(let i=0;i<4;i++)b('Next').click();return [c.querySelector('.sm').textContent,[...c.querySelectorAll('.tal .full b')].map(x=>x.textContent)];")
-    check(r[0].startswith("2. ") and "Cytosol" in r[0] and r[1] == ["3 ATP", "CO₂"], "cholesterol: step 2 in the cytosol, %s" % r[1])
-    r = J(".card.drill .chl", btn + "b('Back').click();const a=[...c.querySelectorAll('.tal .full b')].map(x=>x.textContent);for(let i=0;i<4;i++)b('Next').click();return [a,c.querySelector('.sm').textContent,!!b('Start over')];")
-    check(r[0] == ["NADPH"] and r[1].startswith("5. ") and "ER membrane" in r[1] and r[2], "cholesterol: Back to the reductase, end on the ER membrane")
-    # lipoproteins: Step, then Play moves on by itself and the route draws in
-    r = J(".card.drill .lp", btn + "b('Step').click();return c.querySelector('.out').textContent;")
-    check(r.startswith("Chylomicrons."), "lipoproteins: first step is chylomicrons")
-    J(".card.drill .lp", btn + "b('Play').click();")
-    page.wait_for_timeout(1500)
-    r = J(".card.drill .lp", "const l=c.querySelector('.lp-g[data-k=vldl] .lp-l');return [c.querySelector('.out').textContent,getComputedStyle(l).strokeDashoffset,l.getAttribute('stroke')];")
-    check(r[0].startswith("VLDL.") and r[1] in ("0", "0px") and r[2] == "#1f4b8f", "lipoproteins: Play moves to VLDL and draws its route %s" % r[1:])
-    J(".card.drill .lp", btn + "b('Pause').click();")
-    for cls in ("rg", "fa", "chl", "lp"):
-        sw = page.eval_on_selector(".card.drill ." + cls, "c=>{const k=c.closest('.card');return [k.scrollWidth,k.clientWidth];}")
-        check(sw[0] <= sw[1] + 1, "%s drill fits its card (%d/%d)" % (cls, sw[0], sw[1]))
+    A, F = "#1f4b8f", "#1c1c1c"
+    # urea cycle: steps 3-4 are in the cytosol with 1 ATP and aspartate; Back to step 2 (no cells); the last step lights the return
+    r = J("#m6-urea ~ .card.drill .chl", btn + "for(let i=0;i<3;i++)b('Next').click();return [c.querySelector('.chl > .sm').textContent,[...c.querySelectorAll('.tal .full b')].map(x=>x.textContent)];")
+    check(r[0].startswith("3–4. ") and "Cytosol" in r[0] and r[1] == ["1 ATP", "Aspartate"], "urea cycle: steps 3–4 in the cytosol, %s" % r)
+    r = J("#m6-urea ~ .card.drill .chl", btn + "b('Back').click();return [c.querySelector('.chl > .sm').textContent,c.querySelectorAll('.tal .full').length];")
+    check(r[0].startswith("2. ") and "Matrix" in r[0] and r[1] == 0, "urea cycle: Back to step 2 in the matrix, no cells lit %s" % r)
+    r = J("#m6-urea ~ .card.drill .chl", btn + "b('Next').click();b('Next').click();return [c.querySelector('.chb').style.opacity,!!b('Start over'),c.querySelector('.out').textContent];")
+    check(r[0] == "1" and r[1] and "Ornithine is regenerated" in r[2], "urea cycle: step 5 lights ornithine's return, Start over")
+    # glucogenic/ketogenic map
+    gk = "#m6-gk ~ .card.drill .gk"
+    st = "const o=k=>c.querySelector('.gk-n[data-k='+k+']').style.opacity;"
+    r = J(gk, btn + st + "b('Leucine').click();return [o('glc'),o('ket'),o('acoa'),o('pyr')];")
+    check(r == ["0.45", "1", "1", "0.45"], "gk: leucine lights only the ketone route %s" % r)
+    r = J(gk, btn + st + "b('Valine').click();return [o('glc'),o('ket'),o('pyr'),c.querySelector('.out').textContent];")
+    check(r[:3] == ["1", "0.45", "1"] and r[3].startswith("Valine. Strictly glucogenic"), "gk: valine lights only the glucose route %s" % r[:3])
+    r = J(gk, btn + st + "b('Isoleucine').click();return [o('suc'),o('acoa'),o('pyr'),o('glc'),o('ket')];")
+    check(r == ["1", "1", "0.45", "1", "1"], "gk: isoleucine lights succinyl CoA and acetyl CoA, both ends %s" % r)
+    # PPP: NADPH mode fades the ribose branch and keeps 0 R5P; ribose mode keeps 3
+    pp = "#m7-nonox ~ .card.drill .pp"
+    r = J(pp, btn + "b('Cell needs NADPH').click();return [[...c.querySelectorAll('.tal b')].map(x=>x.textContent),c.querySelector('.pp-g[data-g=r5p]').style.opacity,c.querySelector('.pp-g[data-g=f6p]').style.opacity];")
+    check(r == [["6", "3", "0"], "0.2", "1"], "ppp: needs NADPH -> 6 NADPH, 3 CO2, 0 R5P, ribose branch faded %s" % r)
+    r = J(pp, btn + "b('Cell needs ribose').click();return [[...c.querySelectorAll('.tal b')].map(x=>x.textContent),c.querySelector('.pp-g[data-g=f6p]').style.opacity,c.querySelector('.out').textContent];")
+    check(r[0] == ["6", "3", "3"] and r[1] == "0.2" and r[2].startswith("Cell needs ribose."), "ppp: needs ribose -> 3 R5P kept, glycolysis branch faded %s" % r[:2])
+    # purine vs pyrimidine: purine step 2 lights the three ring donors; pyrimidine step 3 is PRPP joining
+    pv = "#m7-pvp ~ .card.drill"
+    lit = "return [...c.querySelectorAll('.chst')].filter(t=>t.getAttribute('fill')==='%s').map(t=>t.textContent);" % A
+    r = J(pv, btn + "b('Next').click();b('Next').click();" + lit)
+    check(r == ["Glutamine", "Glycine", "Tetrahydrofolate"], "purines: step 2 lights glutamine, glycine, tetrahydrofolate %s" % r)
+    r = J(pv, btn + "b('Pyrimidine').click();for(let i=0;i<3;i++)b('Next').click();return [c.querySelector('.chl > .sm').textContent].concat((()=>{" + lit + "})());")
+    check(r[0].startswith("3. Onto the ribose") and "Then onto PRPP" in r[0] and r[1:] == ["PRPP"], "pyrimidines: step 3 is PRPP joining the ring %s" % r)
+    for sel in ("#m6-urea ~ .card.drill", "#m6-gk ~ .card.drill", "#m7-nonox ~ .card.drill", "#m7-pvp ~ .card.drill"):
+        sw = page.eval_on_selector(sel, "k=>[k.scrollWidth,k.clientWidth]")
+        check(sw[0] <= sw[1] + 1, "%s fits its card (%d/%d)" % (sel.split()[0], sw[0], sw[1]))
     no_hscroll(page, "guide after the drills")
 
 
 def drill_link(page, vw):
     """A missed question whose lesson has a drill offers "Practice: ..." in a pop-up; a right answer doesn't."""
     nav(page, "practice")
-    card = page.evaluate_handle("""()=>[...document.querySelectorAll('.plist .qcard')].find(c=>c.innerText.includes('The fasting state is also called the postprandial state'))""").as_element()
-    check(card is not None, "found the m4-states T/F card")
+    q = page.evaluate("""()=>{const q=MODS[0].questions.find(q=>q.ref==='m6-urea'&&q.type==='tf');return {stem:q.stem.replace(/<[^>]+>/g,''),ans:q.ans?'True':'False',no:q.ans?'False':'True'};}""")
+    card = page.evaluate_handle("(st)=>[...document.querySelectorAll('.plist .qcard')].find(c=>c.querySelector('.stem').textContent.startsWith(st))", q["stem"][:60]).as_element()
+    check(card is not None, "found an m6-urea T/F card")
     card.evaluate("c=>{const m=c.querySelector('.opt.mine');if(m)m.click();}")  # an earlier random mock may have answered it already
-    card.evaluate("c=>[...c.querySelectorAll('.opt')].find(b=>b.textContent==='True').click()")
+    pick = lambda t: card.evaluate("(c,t)=>[...c.querySelectorAll('.opt')].find(b=>b.textContent===t).click()", t)
+    pick(q["no"])
     link = card.query_selector(".prac")
-    check(link is not None and link.inner_text().startswith("Practice: "), "missed question shows a Practice link")
-    card.evaluate("c=>[...c.querySelectorAll('.opt')].find(b=>b.textContent==='False').click()")
+    check(link is not None and link.inner_text() == "Practice: The urea cycle, step by step", "missed question shows a Practice link")
+    pick(q["ans"])
     check(card.query_selector(".prac") is None, "a right answer shows no Practice link")
-    card.evaluate("c=>[...c.querySelectorAll('.opt')].find(b=>b.textContent==='True').click()")
+    pick(q["no"])
     card.query_selector(".prac").evaluate("e=>e.click()")
-    page.wait_for_selector(".modal .gs", timeout=3000)
+    page.wait_for_selector(".modal .chl", timeout=3000)
     check(True, "Practice link opens the drill in a pop-up")
     sw = page.evaluate("[document.querySelector('.modal .mbox').scrollWidth,document.querySelector('.modal .mbox').clientWidth]")
     check(sw[0] <= sw[1] + 1, "drill fits the pop-up (%d/%d)" % tuple(sw))
-    # the slider drives the readout: 16 h shows both glycogenolysis and gluconeogenesis
-    page.evaluate("()=>{const s=document.querySelector('.modal .gs input[type=range]');s.value=300;s.dispatchEvent(new Event('input'));}")
-    on = page.evaluate("[...document.querySelectorAll('.modal .gs .src span.on')].map(s=>s.textContent)")
-    check(on == ["Glycogenolysis", "Gluconeogenesis"] and "16 h" in page.inner_text(".modal .gs .gsrow b"), "16 h: both sources on %s" % on)
-    page.evaluate("()=>{const s=document.querySelector('.modal .gs input[type=range]');s.value=900;s.dispatchEvent(new Event('input'));}")
-    check(page.inner_text(".modal .gs .out").startswith("Starved."), "late on the timeline reads Starved")
+    page.evaluate("()=>{const b=[...document.querySelectorAll('.modal button')].find(x=>x.textContent==='Next');b.click();}")
+    r = page.evaluate("[document.querySelector('.modal .chl > .sm').textContent,[...document.querySelectorAll('.modal .tal .full b')].map(x=>x.textContent)]")
+    check(r[0].startswith("1. Carbamoyl phosphate") and r[1] == ["2 ATP", "NH₄⁺"], "Next in the pop-up steps the drill %s" % r)
     page.keyboard.press("Escape")
     check(page.query_selector(".modal") is None, "Escape closes the drill pop-up")
     page.evaluate("(k)=>{const S=JSON.parse(localStorage.getItem(k));S.q={};localStorage.setItem(k,JSON.stringify(S));}", KEY)
     page.reload(); page.wait_for_selector(".qcard")
-
 
 
 # answers the question on screen in a one-at-a-time run, right or (miss=True) wrong, using MODS to find the key
@@ -190,18 +214,18 @@ def practice_mode(page):
     by = lambda js: page.evaluate("MODS.reduce((a,m)=>a+m.questions.filter(q=>%s).length,0)" % js)
     summ = lambda: page.inner_text(".lof > summary")
     pill = lambda t: page.click(".lof button:has-text('%s')" % t)
-    pill("4.2 "); check(nq() == by("q.lo==='4.2'") and summ() == "Objectives: 4.2", "LO filter: one objective (%d)" % nq())
-    pill("5.2 "); check(nq() == by("q.lo==='4.2'||q.lo==='5.2'") and summ() == "Objectives: 4.2, 5.2", "LO filter: two objectives across modules")
-    pill("M4: all"); check(nq() == by("q.lo[0]==='4'||q.lo==='5.2'") and summ() == "Objectives: M4, 5.2", "LO filter: module pill adds its objectives")
-    pill("M4: all"); check(nq() == by("q.lo==='5.2'"), "LO filter: module pill again removes them")
-    pill("5.2 "); check(nq() == by("true") and summ() == "Objectives: All", "LO filter: removing the last one goes back to all")
+    pill("6.2 "); check(nq() == by("q.lo==='6.2'") and summ() == "Objectives: 6.2", "LO filter: one objective (%d)" % nq())
+    pill("7.2 "); check(nq() == by("q.lo==='6.2'||q.lo==='7.2'") and summ() == "Objectives: 6.2, 7.2", "LO filter: two objectives across modules")
+    pill("M6: all"); check(nq() == by("q.lo[0]==='6'||q.lo==='7.2'") and summ() == "Objectives: M6, 7.2", "LO filter: module pill adds its objectives")
+    pill("M6: all"); check(nq() == by("q.lo==='7.2'"), "LO filter: module pill again removes them")
+    pill("7.2 "); check(nq() == by("true") and summ() == "Objectives: All", "LO filter: removing the last one goes back to all")
     # edit storage from another page on the same origin: the app saves its own state on pagehide
-    page.goto(URL.rsplit("/", 1)[0] + "/lectures/biochem-exam2/m4.json")
-    page.evaluate("""()=>{const s=JSON.parse(localStorage.getItem('bmsc3401-exam2'));s.set.pf.lo='mod:m5';localStorage.setItem('bmsc3401-exam2',JSON.stringify(s));}""")
+    page.goto(URL.rsplit("/", 1)[0] + "/lectures/biochem-exam3/m6.json")
+    page.evaluate("""()=>{const s=JSON.parse(localStorage.getItem('bmsc3401-exam3'));s.set.pf.lo='mod:m7';localStorage.setItem('bmsc3401-exam3',JSON.stringify(s));}""")
     page.goto(URL + "#practice"); page.wait_for_selector(".lof")
     page.evaluate("document.querySelectorAll('.tut').forEach(t=>t.remove())")
-    check(nq() == by("q.mod.id==='m5'") and summ() == "Objectives: M5", "LO filter: old saved 'mod:m5' carries over")
-    check(page.evaluate("Array.isArray(JSON.parse(localStorage.getItem('bmsc3401-exam2')).set.pf.lo)"), "LO filter: saved as a list")
+    check(nq() == by("q.mod.id==='m7'") and summ() == "Objectives: M7", "LO filter: old saved 'mod:m7' carries over")
+    check(page.evaluate("Array.isArray(JSON.parse(localStorage.getItem('bmsc3401-exam3')).set.pf.lo)"), "LO filter: saved as a list")
     page.evaluate("document.querySelector('.lof').open=true"); pill("All objectives")
     check(nq() == by("true"), "LO filter: All objectives")
     # shuffle
@@ -222,11 +246,11 @@ def practice_mode(page):
           and page.query_selector(".shufbar") is None, "Shuffle: Back to normal order restores the grouped list and turns Shuffle off")
     page.click(".filters button:has-text('Shuffle')"); c = ids(); page.click(".filters button:has-text('Shuffle')")
     check(c != a and c != b and ids() == grouped, "Shuffle pill: off gives the grouped list, on again gives a new order")
-    # repeat missed until right, on 4.1 (one miss, the rest right)
-    page.evaluate("document.querySelector('.lof').open=true"); pill("4.1 ")
-    n41 = by("q.lo==='4.1'")
+    # repeat missed until right, on 6.3 (one miss, the rest right)
+    page.evaluate("document.querySelector('.lof').open=true"); pill("6.3 ")
+    n41 = by("q.lo==='6.3'")
     page.check(".filters .chk.rep input")
-    check(page.evaluate("JSON.parse(localStorage.getItem('bmsc3401-exam2')).set.pf.rep===true"), "Repeat: checkbox saved")
+    check(page.evaluate("JSON.parse(localStorage.getItem('bmsc3401-exam3')).set.pf.rep===true"), "Repeat: checkbox saved")
     page.evaluate("[...document.querySelectorAll('.filters .btn.pri')].find(b=>b.textContent.includes('Quiz me')).click()"); page.wait_for_selector("#main .opt")
     missed = page.evaluate(ANSWER_JS, True)
     check(page.inner_text("#main .qhead span").startswith("1 / %d" % (n41 + 1)), "Repeat: a miss adds one showing (%d)" % (n41 + 1))
@@ -240,7 +264,7 @@ def practice_mode(page):
     page.evaluate("document.querySelector('#main .row .btn.pri').click()"); page.wait_for_selector("#main h1:has-text('done')")
     check("%d / %d correct on the first try" % (n41 - 1, n41) in page.inner_text("#main"), "Repeat: score counts first tries")
     check(page.query_selector("text=Retry the 1 missed") is not None, "Repeat: Retry offers the first-try miss")
-    check(page.evaluate("(id)=>JSON.parse(localStorage.getItem('bmsc3401-exam2')).q[id].c", missed) is True, "Repeat: right on the second try updates the record")
+    check(page.evaluate("(id)=>JSON.parse(localStorage.getItem('bmsc3401-exam3')).q[id].c", missed) is True, "Repeat: right on the second try updates the record")
     # without the checkbox a miss adds nothing
     nav(page, "practice"); page.uncheck(".filters .chk.rep input")
     page.evaluate("[...document.querySelectorAll('.filters .btn.pri')].find(b=>b.textContent.includes('Quiz me')).click()"); page.wait_for_selector("#main .opt"); page.evaluate(ANSWER_JS, True)
@@ -466,9 +490,11 @@ def run(p, name, vw, vh):
     # open the window from an L1 question
     btns = page.query_selector_all(".lecb")
     tags = [b.inner_text().strip() for b in btns]
-    check(all(t[:2] in ("M4", "M5") for t in tags), "only M4/M5 questions have lecture buttons (%d)" % len(btns))
-    check(all(any(t.startswith(m) for t in tags) for m in ("M4", "M5")), "M4 and M5 both have lecture buttons")
-    check(len(btns) == len(page.query_selector_all(".plist .qcard")), "every question has a lecture button")
+    check(all(t[:2] in ("M6", "M7") for t in tags), "only M6/M7 questions have lecture buttons (%d)" % len(btns))
+    check(all(any(t.startswith(m) for t in tags) for m in ("M6", "M7")), "M6 and M7 both have lecture buttons")
+    nlec = page.evaluate("MODS.reduce((a,m)=>a+m.questions.filter(q=>q.lec).length,0)")
+    nbey = page.evaluate("MODS.reduce((a,m)=>a+m.questions.filter(q=>q.tag==='beyond'&&!q.lec).length,0)")
+    check(len(btns) == nlec and len(btns) + nbey == len(page.query_selector_all(".plist .qcard")), "every question but the %d beyond-lecture ones has a lecture button" % nbey)
     # LO label: tap shows the full objective; tapping elsewhere closes it
     lot = page.query_selector("#main .lot")
     tap(page, lot); page.wait_for_selector(".lotip", timeout=3000)
@@ -476,14 +502,14 @@ def run(p, name, vw, vh):
     check(tip.startswith("LO ") and len(tip) > 20 and page.query_selector(".lw") is None, "tapping an LO label shows its full wording")
     page.mouse.click(5, vh - 5); page.wait_for_timeout(50)
     check(page.query_selector(".lotip") is None, "tapping elsewhere closes the LO popover")
-    b1 = btns[tags.index("M4 L1")]
+    b1 = btns[tags.index("M6 L1")]
     tap(page, b1)
     page.wait_for_selector(".lw mark.lwhl", timeout=5000)
     check(page.query_selector(".tut") is None, "clicking a lecture button dismisses the tutorial")
-    check("M4 L1" in page.inner_text(".lwtitle"), "window shows L1")
+    check("M6 L1" in page.inner_text(".lwtitle"), "window shows L1")
     page.wait_for_timeout(200)
     check(mark_visible(page), "highlight scrolled into view (L1)")
-    check(len(page.query_selector_all(".lw .lwb")) == 47, "whole lesson rendered (47 blocks)")
+    check(len(page.query_selector_all(".lw .lwb")) == 20, "whole lesson rendered (20 blocks)")
     check(page.query_selector(".lw iframe") is None, "no video iframes until clicked")
     if not phone:
         lw = rect(page, ".lw")
@@ -500,7 +526,7 @@ def run(p, name, vw, vh):
     page.click(".lw .lw-play >> nth=0")
     src = page.get_attribute(".lw iframe", "src") or ""
     check("youtube-nocookie.com/embed/" in src and "autoplay=1" in src, "video click swaps in the nocookie player")
-    l4 = [b for b, t in zip(btns, tags) if t == "M4 L4"]
+    l4 = [b for b, t in zip(btns, tags) if t == "M6 L4"]
     tap(page, l4[0])
     page.wait_for_function("document.querySelector('.lwtitle').textContent.includes('L4')")
     page.wait_for_selector(".lw mark.lwhl")
@@ -511,7 +537,7 @@ def run(p, name, vw, vh):
     tap(page, l4[3])
     page.wait_for_timeout(300)
     t2 = page.inner_text(".lw mark.lwhl")
-    check(t1 != t2 and len(page.query_selector_all(".lw .lwb")) == 31, "same-lesson click just moves the highlight")
+    check(t1 != t2 and len(page.query_selector_all(".lw .lwb")) == 20, "same-lesson click just moves the highlight")
     check(mark_visible(page), "moved highlight in view")
 
 
@@ -526,12 +552,12 @@ def run(p, name, vw, vh):
         check(mn["x"] + mn["width"] <= lw["x"] + 1, "page column leaves room for the lecture window")
         page.keyboard.press("Escape"); page.wait_for_timeout(50)
         check(abs(rect(page, "main")["x"] - mn["x"]) < 1, "closing the window doesn't move the page column")
-    # a list of snippets: m5c21 (palmitate synthesis) marks all three amounts
-    page.evaluate("""()=>{let e=[...document.querySelectorAll('.stem')].find(s=>s.textContent.includes('synthesis of one palmitate require'));
+    # a list of snippets: m6c19 (ubiquitin steps in order) marks all four labels of the drag check
+    page.evaluate("""()=>{let e=[...document.querySelectorAll('.stem')].find(s=>s.textContent.includes('steps of ubiquitin-dependent degradation in order'));
       while(e&&!e.querySelector('.lecb'))e=e.parentElement;e.querySelector('.lecb').click();}""")
-    page.wait_for_function("document.querySelectorAll('.lw mark.lwhl').length>=3", timeout=5000)
+    page.wait_for_function("document.querySelectorAll('.lw mark.lwhl').length>=4", timeout=5000)
     marks = page.evaluate("[...document.querySelectorAll('.lw mark.lwhl')].map(m=>m.textContent).join(' ')")
-    check(all(w in marks for w in ("8 molecules of Acetyl-CoA", "7 molecules of ATP", "14 molecules of NADPH")), "multi-snippet highlight (m5c21)")
+    check(all(w in marks for w in ("Binds to ubiquitin to activate it.", "transferase enzyme", "Ligates the ubiquitin onto the protein", "Digests the tagged protein")), "multi-snippet highlight (m6c19)")
 
     # drag / resize / persist (desktop) or sheet height (phone)
     if not phone:
@@ -631,7 +657,7 @@ def run(p, name, vw, vh):
     check("Mock" in page.inner_text(".qhead") and "5 / " in page.inner_text(".qhead"), "mock resumes after tab switch")
     page.reload(); page.wait_for_selector("#main .opt")
     check("5 / " in page.inner_text(".qhead"), "mock resumes after reload")
-    q = page.locator("text=Quit"); q.click(); q.click()
+    q = page.get_by_role("button", name="Quit", exact=True).element_handle(); q.click(); q.click()
     page.wait_for_selector("text=Start mock")
     check(page.query_selector(".qhead") is None, "quit returns to mock start")
 
@@ -644,7 +670,7 @@ def run(p, name, vw, vh):
         none = none and page.query_selector("#main .lecb") is None
         page.click("#main .row .btn.pri"); page.wait_for_timeout(50)
     check(none, "no-feedback mock: no lecture button until results")
-    q = page.locator("text=Quit"); q.click(); q.click()
+    q = page.get_by_role("button", name="Quit", exact=True).element_handle(); q.click(); q.click()
     page.wait_for_selector("text=Start mock")
     page.click("text=After each question")
 
@@ -696,9 +722,9 @@ if __name__ == "__main__":
         run(p, "desktop", 1280, 800)
         run(p, "mobile", 390, 844)
     srv.shutdown()
-    built = open(os.path.join(ROOT, "biochem-exam2.html"), encoding="utf-8").read()
+    built = open(os.path.join(ROOT, "biochem-exam3.html"), encoding="utf-8").read()
     check(built.count("—") == 0, "no em dashes in built file")
-    here = os.path.join(ROOT, "src", "biochem-exam2")
+    here = os.path.join(ROOT, "src", "biochem-exam3")
     for v in ("validate_hl.js", "validate_lec.js", "validate_inv.js"):
         check(subprocess.run(["node", os.path.join("tests", v)], cwd=here).returncode == 0, v)
     print("\n%d failure(s)" % len(fails))

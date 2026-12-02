@@ -123,7 +123,7 @@ details.mod>summary{cursor:pointer;font-size:17px;font-weight:600;padding:8px 0}
 .hh .out{font-size:15px;margin:8px 0}
 .gs .gsrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.gs .gsrow>b{min-width:132px}
 .bp .seg{display:flex;gap:6px;flex-wrap:wrap}.bp .row{gap:8px}
-.rg .pills,.fa .pills{margin:6px 0}.rg .pills .btn{min-width:64px}.rg .out{min-height:44px}.fa .out{min-height:66px}.chl .tal{grid-template-columns:repeat(3,1fr)}.chl .out{min-height:66px}.chl .row{margin:6px 0}.lp .row{margin:6px 0}.lp .out{min-height:66px}
+.rg .pills,.fa .pills{margin:6px 0}.rg .pills .btn{min-width:64px}.rg .out{min-height:44px}.fa .out{min-height:66px}.chl .tal{grid-template-columns:repeat(3,1fr)}.pp .out{min-height:88px}.gk .pills{margin:6px 0;gap:6px}.gk .pills .btn{padding:4px 10px;font-size:14px;min-height:0}.gk .out{min-height:88px}.pp .row{margin:6px 0}.chl .out{min-height:66px}.chl .row{margin:6px 0}.lp .row{margin:6px 0}.lp .out{min-height:66px}
 .gs .src{display:flex;flex-wrap:wrap;gap:6px}.gs .src span{border:1px solid var(--line);border-radius:12px;padding:2px 9px;font-size:13px;color:var(--mut)}.gs .src span.on{color:#fff}
 .gs .gauge{flex:1;min-width:120px;max-width:260px;height:10px;border:1px solid var(--line);border-radius:5px;overflow:hidden}.gs .gauge i{display:block;height:100%;background:var(--acc)}
 .split{display:flex;height:26px;border-radius:5px;overflow:hidden;border:1px solid var(--line);font-size:13px}
@@ -533,7 +533,8 @@ b:`<p>The liver removes ammonia from circulation with the <b>urea cycle</b>, con
 <tr><td>Makes carbamoyl phosphate, citrulline</td><td>Makes arginine, fumarate, urea, ornithine</td></tr></table>
 <p>Per turn: 3 ATP and two nitrogens into one urea.</p>`,
 nl:"Lecture wording",note:`The lecture counts 3 ATP per urea. The third ATP is split to AMP, so some books count 4 high-energy phosphate bonds instead. As ATP molecules, it is 3.`,
-so:"CPS I makes carbamoyl phosphate (rate limiting), OTC makes citrulline, aspartate brings the second N to make arginine and fumarate, and arginase gives urea and ornithine back."}
+so:"CPS I makes carbamoyl phosphate (rate limiting), OTC makes citrulline, aspartate brings the second N to make arginine and fumarate, and arginase gives urea and ornithine back."},
+{drill:"m6d1"}
 ],
 "6.5":[
 // ---------------- L5 Amino Acid Degradation Part 2: Carbon Skeleton Catabolism ----------------
@@ -558,6 +559,7 @@ b:`<p>18 of the 20 common amino acids are glucogenic, and 14 of those 18 are str
 <tr><td>Isoleucine</td><td>Acetyl CoA</td><td>Succinyl CoA</td></tr>
 <tr><td>Phenyl&shy;alanine, tyrosine</td><td>Acetoacetyl CoA</td><td>Fumarate</td></tr></table>`,
 so:"18 glucogenic (14 strictly) and 6 ketogenic. Only leucine and lysine are strictly ketogenic; tryptophan, isoleucine, phenylalanine and tyrosine are both."},
+{drill:"m6d2"},
 
 {id:"m6-pku",h:"Phenylketonuria (PKU)",beyond:true,
 b:`<p>PKU is a deficiency of <b>phenylalanine hydroxylase</b>, the enzyme that converts phenylalanine to tyrosine. Phenylalanine can't be converted, so it builds up, and tyrosine becomes essential because it now has to come from the diet.</p>
@@ -656,7 +658,7 @@ opts:["1 is the N-terminal, 2 is the C-terminal","1 is the C-terminal, 2 is the 
 exp:"A primary structure is always written from the N-terminal to the C-terminal, so the first amino acid listed is at the N-terminal end."},
 {id:"m6a23",lo:"6.1",src:"L1",ref:"m6-levels",type:"mc",kind:"scn",inv:["m6-levels.c2"],
 stem:"A mutation in one gene changes a single amino acid in a protein's sequence. What can that do to the protein?",
-opts:["It can alter the entire protein, because side chains decide how the chain folds and interacts","Nothing, because one amino acid is too small to matter","It can only change the protein's quaternary structure","It removes the protein's peptide bonds"],ans:0,
+opts:["It can alter the entire protein, because side chains decide how the chain folds","Nothing, because one amino acid is too small to change how a protein folds","It can only change the protein's quaternary structure, never the others","It removes the protein's peptide bonds on both sides of that amino acid"],ans:0,
 exp:"The order of amino acids is set by the DNA, and the side chains in that sequence interact to form the final protein. Altering even a single amino acid can alter the entire protein."},
 {id:"m6a24",lo:"6.1",src:"L1",ref:"m6-levels",type:"mc",kind:"ex",inv:["m6-levels.c3"],
 stem:"What forms the hydrogen bonds that hold secondary structure together?",
@@ -733,7 +735,7 @@ opts:["2","3","4","6"],ans:1,
 exp:"Leucine, lysine and valine are essential. Glycine, serine and tyrosine are non-essential."},
 {id:"m6b07",lo:"6.2",src:"L2",ref:"m6-ess",type:"mc",kind:"why",inv:["m6-ess.c2","m6-ess.c3"],
 stem:"Why can the body make non-essential amino acids on demand but not essential ones?",
-opts:["Non-essential pathways are simple, often a single enzyme; essential pathways take 5 to 10 enzymes","Essential amino acids contain no nitrogen","Non-essential amino acids are stored, essential ones are not","Essential amino acids are only made in the liver"],ans:0,
+opts:["Non-essential pathways are simple, often one enzyme; essential ones take 5 to 10","Essential amino acids contain no nitrogen, so the body has nothing to add","Non-essential amino acids are stored for later, while essential ones are not","Essential amino acids are only made in the liver, and only after a meal"],ans:0,
 exp:"Non-essential amino acids have simple pathways, often one enzyme. Essential ones need 5 to 10 enzymes and can't be made at the rate of demand."},
 {id:"m6b08",lo:"6.2",src:"L2",ref:"m6-nfix",type:"mc",kind:"ex",inv:["m6-nfix.c1","m6-nfix.c4"],t:["chk"],k:["m6-assim.k1","m6-assim.k2"],
 stem:"Nitrogen is what makes amino acids. Nitrogen gas is abundant in the atmosphere, but we can't use it in that form. What is the first step that happens, which is not done by humans?",
@@ -833,7 +835,7 @@ opts:["2","3","4","5"],ans:1,
 exp:"Glutamine, proline and arginine come from glutamate and α-ketoglutarate. Asparagine comes from oxaloacetate, alanine from pyruvate and cysteine from 3-phosphoglycerate."},
 {id:"m6b32",lo:"6.2",src:"L2",ref:"m6-skel",type:"mc",kind:"why",inv:["m6-skel.c1"],
 stem:"Why do most non-essential amino acids form in a single step once glutamate is available?",
-opts:["Their carbon skeletons already exist in the citric acid cycle or glycolysis, so only an amine group has to be added","Glutamate contains every carbon they need","They are made directly from nitrogen gas","Each one has its own 5 to 10 enzyme pathway"],ans:0,
+opts:["Their skeletons already exist in the citric acid cycle or glycolysis, so only an amine is added","Glutamate already contains every carbon atom they need, so nothing else is added","They are made directly from nitrogen gas, which supplies both the carbon and the amine","Each one is a direct breakdown product of protein, so one enzyme just releases it"],ans:0,
 exp:"The skeletons come from citric acid cycle or glycolysis molecules, so very often an amine group from glutamate or glutamine is simply added."},
 {id:"m6b33",lo:"6.2",src:"L2",ref:"m6-aareg",type:"mc",kind:"ex",inv:["m6-aareg.c1"],t:["main"],k:["m6-aareg.m1"],
 stem:"Amino acid synthesis is controlled by feedback inhibition. What controls the amounts of the biosynthetic enzymes generated and their activity levels?",
@@ -845,19 +847,19 @@ opts:["Less of the serine-making enzymes is made and their activity drops","The 
 exp:"Amino acid levels feed back on their own biosynthetic enzymes at the transcription level, so high serine means less enzyme and less activity."},
 {id:"m6b35",lo:"6.2",src:"L2",ref:"m6-aareg",type:"mc",kind:"scn",inv:["m6-aareg.c2"],t:["link"],
 stem:"An 18th-century sailor, months at sea with no fresh fruit, has bleeding gums and wounds that won't heal. What has gone wrong?",
-opts:["No vitamin C, so proline and lysine aren't hydroxylated and collagen doesn't mature","No folic acid, so tetrahydrofolate isn't made","Too much tryptophan, so serotonin builds up","No glutamine, so nitrogen can't move in the blood"],ans:0,
+opts:["No vitamin C, so proline and lysine aren't hydroxylated and collagen doesn't mature","No folic acid, so tetrahydrofolate isn't made and new tissue can't form","Too much tryptophan, so serotonin builds up and blood vessels leak","No glutamine, so nitrogen can't move in the blood to heal the wounds"],ans:0,
 exp:"Scurvy is a lack of vitamin C. Peptidyl proline and lysine are not hydroxylated, so mature collagen isn't made, which shows up as bleeding gums and poor wound healing."},
 {id:"m6b36",lo:"6.2",src:"L2",ref:"m6-aareg",type:"mc",kind:"why",inv:["m6-aareg.c2"],
 stem:"Why does a lack of vitamin C weaken collagen?",
-opts:["Peptidyl proline and lysine are not hydroxylated, and both are vital for mature collagen","Collagen is made from vitamin C","Vitamin C supplies collagen's amine groups","Without vitamin C, glycine can't be made"],ans:0,
+opts:["Peptidyl proline and lysine are not hydroxylated, and both are vital for mature collagen","Collagen is built from vitamin C itself, so without it no new collagen forms","Vitamin C supplies the amine groups that link collagen's three chains together","Without vitamin C, glycine can't be made, and glycine is most of collagen"],ans:0,
 exp:"Vitamin C is needed to hydroxylate peptidyl proline and lysine, which are vital for generating mature collagen."},
 {id:"m6b37",lo:"6.2",src:"L2",ref:"m6-aareg",type:"mc",kind:"scn",inv:["m6-aareg.c3"],t:["link","alt"],
 stem:"A woman planning a pregnancy is told to start a prenatal vitamin high in vitamin B9. What does this support?",
-opts:["Tetrahydrofolate for amino acid synthesis in fetal nerve development, lowering the risk of spina bifida","Collagen maturation in the fetus's skin","Nitrogen fixation in the fetus","Storage of amino acids for the third trimester"],ans:0,
+opts:["Tetrahydrofolate for amino acid synthesis in fetal nerve development, lowering spina bifida risk","Collagen maturation in the fetus's skin and blood vessels, through hydroxylation of proline","Nitrogen fixation in the fetus, so it can make its own non-essential amino acids","Storage of extra amino acids in the fetal liver for growth in the third trimester"],ans:0,
 exp:"Vitamin B9 is folic acid, the source of tetrahydrofolate. Tetrahydrofolate is essential for amino acid synthesis during fetal nerve development, and a deficiency can lead to spina bifida."},
 {id:"m6b38",lo:"6.2",src:"L2",ref:"m6-aareg",type:"mc",kind:"why",inv:["m6-aareg.c3"],
 stem:"Why is a folic acid deficiency during pregnancy linked to spina bifida?",
-opts:["Folic acid is the source of tetrahydrofolate, a coenzyme essential for amino acid synthesis in fetal nerve development","Folic acid hydroxylates proline in the spinal cord","Folic acid is an essential amino acid","Folic acid fixes nitrogen for the fetus"],ans:0,
+opts:["Folic acid gives tetrahydrofolate, a coenzyme essential for amino acid synthesis in fetal nerve development","Folic acid hydroxylates proline in the spinal cord, so the collagen around the cord stays weak","Folic acid is an essential amino acid, so the fetal nervous system runs short of protein","Folic acid fixes nitrogen for the fetus, so without it no new amino acids can form"],ans:0,
 exp:"Tetrahydrofolate is derived from folic acid and is essential for amino acid synthesis, especially during fetal nerve development."},
 {id:"m6b39",lo:"6.2",src:"L2",ref:"m6-aareg",type:"tf",kind:"ex",inv:["m6-aareg.c3"],
 stem:"Leafy greens such as spinach and broccoli are natural sources of folic acid.",ans:true,
@@ -869,7 +871,7 @@ opts:["100 to 200 kcal","300 to 400 kcal","900 to 1,000 kcal","1,800 kcal"],ans:
 exp:"About 15 to 20% of an adult's energy needs come from protein, and 15 to 20% of 2,000 kcal is 300 to 400 kcal."},
 {id:"m6c02",lo:"6.3",src:"L3",ref:"m6-turnover",type:"mc",kind:"scn",inv:["m6-turnover.c1"],
 stem:"Right after a large steak dinner, amino acids can cover up to 90% of energy needs. Why so much?",
-opts:["Amino acids beyond what protein synthesis needs can't be stored, so they are broken down for energy","Steak protein is stored as glycogen first","Muscle protein is broken down to make room for the new protein","The liver stops using glucose after a meal"],ans:0,
+opts:["Amino acids beyond what protein synthesis needs can't be stored, so they are burned","Steak protein is stored as glycogen first and then broken down for energy","Muscle protein is broken down to make room for the protein from the meal","The liver stops using glucose after a meal and switches to amino acids"],ans:0,
 exp:"The body cannot store amino acids, so dietary amino acids that exceed protein synthesis needs are broken down, and right after a meal that surplus is large."},
 {id:"m6c03",lo:"6.3",src:"L3",ref:"m6-turnover",type:"mc",kind:"calc",inv:["m6-turnover.c2"],fixed:true,
 stem:"A man has about 10 kg of total body protein. Using the lecture's turnover rate, how much of it is broken down and replaced each day?",
@@ -884,15 +886,15 @@ opts:["B → D → A → C","D → B → A → C","B → A → D → C","B → D
 exp:"Digestion starts with acid and pepsin in the stomach, then pancreatic trypsin and chymotrypsin in the small intestine, then peptidases on the intestinal cells, which hand the amino acids to transporters."},
 {id:"m6c06",lo:"6.3",src:"L3",ref:"m6-digest",type:"mc",kind:"why",inv:["m6-digest.c1"],
 stem:"Why does stomach acid make dietary protein easier to digest?",
-opts:["It denatures the proteins, so the peptide bonds are easier to reach","It breaks every peptide bond on its own","It turns protein into oligopeptides","It inactivates pepsin"],ans:0,
+opts:["It denatures the proteins, so the peptide bonds are easier to reach","It breaks every peptide bond on its own, so no enzymes are needed","It turns protein straight into oligopeptides of 2 to 10 amino acids","It inactivates pepsin so the small intestine can do the work"],ans:0,
 exp:"The acid denatures the proteins, making it easier to access the peptide bonds for cleavage."},
 {id:"m6c07",lo:"6.3",src:"L3",ref:"m6-digest",type:"mc",kind:"scn",inv:["m6-digest.c2"],t:["link"],
 stem:"A patient takes a strong antacid that raises the pH of the stomach. What happens to the stomach's protein-digesting enzyme?",
-opts:["More of it stays as pepsinogen, the inactive zymogen, so protein digestion in the stomach slows","It is converted to trypsin","It becomes more active","It moves to the small intestine and works there instead"],ans:0,
+opts:["More of it stays as pepsinogen, the inactive zymogen, so stomach protein digestion slows","It is converted to trypsin, which digests protein better at a higher pH","It becomes more active, because pepsin works best at a neutral pH","It moves on to the small intestine and digests protein there instead"],ans:0,
 exp:"The acid is what activates pepsin. At higher pH it stays in its inactive form, pepsinogen, a zymogen."},
 {id:"m6c08",lo:"6.3",src:"L3",ref:"m6-digest",type:"mc",kind:"why",inv:["m6-digest.c2"],
 stem:"Why is pepsin inactive (pepsinogen) at higher pH?",
-opts:["So an active protein-digesting enzyme isn't breaking down the body's own proteins everywhere","Pepsinogen digests protein faster","So it can denature proteins first","Higher pH is where pepsin is made into oligopeptides"],ans:0,
+opts:["So an active protein-digesting enzyme isn't breaking down the body's own proteins","Because pepsinogen digests protein faster than pepsin does at a higher pH","So it can denature the dietary proteins first, before cutting them","Because higher pH is where pepsin itself gets cut into oligopeptides"],ans:0,
 exp:"An active protein-digesting enzyme running around everywhere would constantly break down our own proteins, so it is only activated in the acidic stomach."},
 {id:"m6c09",lo:"6.3",src:"L3",ref:"m6-digest",type:"mc",kind:"calc",inv:["m6-digest.c3","m6-digest.c4"],
 stem:"In the small intestine, a 60-amino-acid fragment is cut into oligopeptides, each at the largest size the lecture gives for an oligopeptide. How many oligopeptides form, and how many single amino acids do the peptidases finally release?",
@@ -900,15 +902,15 @@ opts:["6 oligopeptides, 60 amino acids","10 oligopeptides, 60 amino acids","6 ol
 exp:"Oligopeptides are 2 to 10 amino acids, so 60 amino acids make 6 pieces of 10. Peptidases then cleave every piece into individual amino acids, all 60 of them."},
 {id:"m6c10",lo:"6.3",src:"L3",ref:"m6-digest",type:"mc",kind:"scn",inv:["m6-digest.c3"],
 stem:"A patient's pancreas releases very little pancreatic juice. Which step of protein digestion suffers most directly?",
-opts:["Breaking polypeptides into oligopeptides by trypsin and chymotrypsin","Denaturing protein with acid","Activating pepsinogen to pepsin","Moving amino acids into transporters"],ans:0,
+opts:["Breaking polypeptides into oligopeptides by trypsin and chymotrypsin","Denaturing the protein with acid so its peptide bonds are exposed","Activating pepsinogen to pepsin in the acid of the stomach","Moving single amino acids into transporters on the cell surface"],ans:0,
 exp:"Trypsin and chymotrypsin come in with the pancreatic juices and break polypeptides into oligopeptides in the small intestine. The stomach steps don't depend on the pancreas."},
 {id:"m6c11",lo:"6.3",src:"L3",ref:"m6-digest",type:"mc",kind:"scn",inv:["m6-digest.c5"],
 stem:"A patient with celiac disease eats a sandwich on wheat bread. Why does the gluten cause trouble?",
-opts:["It is rich in proline and glutamine, which resist complete digestion by pepsin and the pancreatic proteases","It contains no amino acids","It blocks stomach acid","It is digested too quickly and floods the blood with amino acids"],ans:0,
+opts:["It is rich in proline and glutamine, which resist complete digestion by proteases","It contains no amino acids, so the proteases have nothing to cut","It blocks stomach acid, so pepsinogen is never activated to pepsin","It is digested too quickly and floods the blood with amino acids"],ans:0,
 exp:"Gluten's proline and glutamine resist complete digestion, and the inflammatory response that follows damages the intestinal lining."},
 {id:"m6c12",lo:"6.3",src:"L3",ref:"m6-digest",type:"mc",kind:"scn",inv:["m6-digest.c5"],
 stem:"A patient with untreated celiac disease eats plenty of food but keeps losing weight. What explains it?",
-opts:["Inflammation damages the intestinal epithelial cells and impairs nutrient absorption","Gluten is converted directly to fat","Pepsin can't be activated in celiac disease","The pancreas stops making trypsin"],ans:0,
+opts:["Inflammation damages the intestinal lining and impairs nutrient absorption","Gluten is converted directly to fat, which is stored instead of used","Pepsin can't be activated in celiac disease, so no protein is digested","The pancreas stops making trypsin, so proteins leave the gut undigested"],ans:0,
 exp:"The inflammatory response to undigested gluten damages the intestinal epithelial cells, which impairs nutrient absorption."},
 {id:"m6c13",lo:"6.3",src:"L3",ref:"m6-ubq",type:"mc",kind:"ex",inv:["m6-ubq.c1"],t:["chk"],k:["m6-ubq.k1"],
 stem:"Under which of the following circumstances would you expect the protein to undergo ATP-independent degradation?",
@@ -932,7 +934,7 @@ opts:["No, soluble proteins are polyubiquitinated with 4 or more ubiquitin","Yes
 exp:"A single tag is the rule for transmembrane proteins. Soluble proteins need 4 or more ubiquitin before they are degraded."},
 {id:"m6c18",lo:"6.3",src:"L3",ref:"m6-ubq",type:"mc",kind:"why",inv:["m6-ubq.c3"],
 stem:"Why does a single ubiquitin tag lead to a transmembrane protein's degradation?",
-opts:["It alters the protein's subcellular location and targets it for degradation","It breaks the protein's peptide bonds directly","It activates pepsin","It makes the protein soluble"],ans:0,
+opts:["It alters the protein's subcellular location and targets it for degradation","It breaks the protein's peptide bonds directly where it attaches","It activates pepsin inside the cell, which then digests the protein","It makes the protein soluble, so it leaves the membrane and floats away"],ans:0,
 exp:"For transmembrane proteins, a single ubiquitin alters their subcellular location and targets them for degradation."},
 {id:"m6c19",lo:"6.3",src:"L3",ref:"m6-ubq",type:"mc",kind:"calc",inv:["m6-ubq.c4"],t:["chk","ord"],k:["m6-ubq.k2","m6-ubq.k3","m6-ubq.k4","m6-ubq.k5"],fixed:true,
 stem:"Put the steps of ubiquitin-dependent degradation in order.<br>A. E3 ligates the ubiquitin onto the protein.<br>B. E1 binds to ubiquitin to activate it.<br>C. The proteasome digests the tagged protein.<br>D. E2, a transferase enzyme, takes the activated ubiquitin.",
@@ -940,7 +942,7 @@ opts:["B → D → A → C","B → A → D → C","D → B → A → C","B → D
 exp:"E1 activates ubiquitin, the E2 transferase carries it to E3, E3 ligates it onto the protein, and the proteasome digests the tagged protein."},
 {id:"m6c20",lo:"6.3",src:"L3",ref:"m6-ubq",type:"mc",kind:"scn",inv:["m6-ubq.c4"],t:["alt"],
 stem:"A research drug blocks E3, the ubiquitin ligase. What happens to the misfolded proteins in the cell?",
-opts:["They aren't tagged, so the proteasome doesn't degrade them and they build up","They are tagged faster by E1","They go to the proteasome without ubiquitin","They are degraded by pepsin instead"],ans:0,
+opts:["They aren't tagged, so the proteasome doesn't degrade them and they build up","E1 tags them faster to make up for it, so they are degraded sooner","They go to the proteasome without ubiquitin and are degraded as usual","They are sent to the stomach and degraded by pepsin instead"],ans:0,
 exp:"E3 is the enzyme that ligates ubiquitin onto the protein. Without it, ubiquitin is activated and carried but never attached, so the protein isn't sent to the proteasome."},
 {id:"m6c21",lo:"6.3",src:"L3",ref:"m6-ubq",type:"tf",kind:"ex",inv:["m6-ubq.c5"],
 stem:"Angelman syndrome and autosomal recessive juvenile Parkinson disease come from defects in ATP-independent lysosomal degradation.",ans:false,
@@ -964,7 +966,7 @@ opts:["Transamination, because aminotransferase needs pyridoxal phosphate","Oxid
 exp:"Aminotransferase requires the coenzyme pyridoxal phosphate (PLP), the active form of vitamin B6."},
 {id:"m6d05",lo:"6.4",src:"L4",ref:"m6-transam",type:"mc",kind:"why",inv:["m6-transam.c1"],
 stem:"Why can the same kind of reaction that brought nitrogen into amino acids also start their breakdown?",
-opts:["Transamination is reversible, so the amine group can move back to α-ketoglutarate","Transamination only runs in the liver","Breakdown uses different nitrogen than synthesis","Transamination releases ammonia directly"],ans:0,
+opts:["Transamination is reversible, so the amine group can move back to α-ketoglutarate","Transamination only runs in the liver, which is also where breakdown happens","Breakdown uses a different nitrogen than synthesis, so it can reuse the enzyme","Transamination releases ammonia directly, which starts the urea cycle"],ans:0,
 exp:"The transamination reaction is reversible, so the amine group can move right back from glutamate to α-ketoglutarate."},
 {id:"m6d06",lo:"6.4",src:"L4",ref:"m6-transam",type:"tf",kind:"ex",inv:["m6-transam.c3"],t:["link"],
 stem:"Pyridoxal phosphate, required by aminotransferases, is a form of vitamin B6.",ans:true,
@@ -979,11 +981,11 @@ opts:["No net change in α-ketoglutarate; the amine group has left as ammonia","
 exp:"Step 1 turns α-ketoglutarate into glutamate, and step 2 turns glutamate back into α-ketoglutarate while removing the amine group as ammonia."},
 {id:"m6d09",lo:"6.4",src:"L4",ref:"m6-deam",type:"mc",kind:"why",inv:["m6-deam.c1"],t:["chk"],k:["m6-deam.k1","m6-deam.k3"],
 stem:"Why is the second step of nitrogen removal called oxidative deamination rather than transamination?",
-opts:["The amine group is removed as ammonia instead of being moved onto a keto acid, and the product is oxidized","The amine group is moved onto α-ketoglutarate using PLP","It needs oxygen gas to remove the amine group","It adds a second amine group to glutamate"],ans:0,
+opts:["The amine is removed as ammonia instead of moved onto a keto acid, and the product is oxidized","The amine group is moved onto α-ketoglutarate using PLP, as in the first step","It needs oxygen gas to remove the amine group, which is where the name comes from","It adds a second amine group to glutamate, and the extra amine is then oxidized"],ans:0,
 exp:"Instead of merely moving the amine group, glutamate dehydrogenase removes it as ammonia (deamination), and the product is oxidized."},
 {id:"m6d10",lo:"6.4",src:"L4",ref:"m6-deam",type:"mc",kind:"scn",inv:["m6-deam.c1","m6-deam.c2"],t:["chk"],k:["m6-deam.k4"],
 stem:"In liver cells in a dish, glutamate dehydrogenase is inhibited while transamination keeps running. What happens?",
-opts:["Glutamate builds up, less ammonia is released, and α-ketoglutarate is not regenerated","More ammonia is released","Glutamate is converted straight to urea","Transamination stops needing α-ketoglutarate"],ans:0,
+opts:["Glutamate builds up, less ammonia is released, and α-ketoglutarate is not regenerated","More ammonia is released, because transamination now hands its amines to water","Glutamate is converted straight to urea, so blood ammonia stays normal","Transamination stops needing α-ketoglutarate, so glutamate levels stay flat"],ans:0,
 exp:"Glutamate dehydrogenase runs the second reaction, turning glutamate back into α-ketoglutarate and releasing ammonia. Block it and glutamate piles up while α-ketoglutarate is used up by transamination."},
 {id:"m6d11",lo:"6.4",src:"L4",ref:"m6-deam",type:"mc",kind:"calc",inv:["m6-transam.c2","m6-transam.c3","m6-deam.c1"],
 stem:"Which pairing correctly matches step 1 (transamination) with step 2 (oxidative deamination)?",
@@ -995,7 +997,7 @@ opts:["Ammonia is toxic, and it is neutralized or excreted in the liver","Only t
 exp:"Ammonia is toxic to cells and must be neutralized or excreted immediately, which happens in the liver."},
 {id:"m6d13",lo:"6.4",src:"L4",ref:"m6-nh3",type:"mc",kind:"scn",inv:["m6-nh3.c2"],t:["link"],
 stem:"A patient with advanced liver cirrhosis develops tremors, slurred speech and blurred vision. What is the most likely cause?",
-opts:["Ammonia intoxication, because the damaged liver can't clear ammonia","Too much urea in the urine","A lack of essential amino acids","Too much glutamate dehydrogenase"],ans:0,
+opts:["Ammonia intoxication, because the damaged liver can't clear ammonia","Too much urea in the blood, because the liver makes urea faster","A lack of essential amino acids, because the liver stores them","Too much glutamate dehydrogenase, which releases extra glutamate"],ans:0,
 exp:"With impaired liver function, blood ammonia can reach toxic levels. Ammonia intoxication causes tremors, slurred speech, blurred vision, coma and death."},
 {id:"m6d14",lo:"6.4",src:"L4",ref:"m6-nh3",type:"mc",kind:"why",inv:["m6-nh3.c2"],
 stem:"Why is high blood ammonia thought to impair energy production?",
@@ -1007,7 +1009,7 @@ opts:["Fewer amino acids are broken down, so less ammonia has to be cleared","It
 exp:"Breaking down amino acids releases their amine groups as ammonia. A failing liver can't clear it well, so less protein means less ammonia to handle."},
 {id:"m6d16",lo:"6.4",src:"L4",ref:"m6-nh3",type:"mc",kind:"scn",inv:["m6-nh3.c3"],
 stem:"A newborn has neonatal glutamine synthetase deficiency. Why is this so dangerous?",
-opts:["Excess ammonia normally travels in the blood as glutamine; without it ammonia builds up, causing brain damage and organ failure","Glutamine is the only source of urea","The newborn can't digest milk protein","Glutamine synthetase makes arginine"],ans:0,
+opts:["Ammonia travels in the blood as glutamine; without it, free ammonia builds up and damages the brain","Glutamine is the only source of the nitrogen in urea, so no nitrogen can leave the body","The newborn can't digest milk protein, so its essential amino acids run out within days","Glutamine synthetase makes arginine, so the urea cycle stalls without its immediate precursor"],ans:0,
 exp:"Excess ammonia is carried in the blood as glutamine. The deficiency results in brain damage, organ failure and death."},
 {id:"m6d17",lo:"6.4",src:"L4",ref:"m6-nh3",type:"mc",kind:"scn",inv:["m6-nh3.c3"],
 stem:"During a long workout, muscle breaks down amino acids. In what form does the extra ammonia travel through the blood, and which enzyme releases it in the kidney or liver?",
@@ -1051,7 +1053,7 @@ opts:["Carbamoyl phosphate","Arginine","Urea","Fumarate"],ans:0,
 exp:"OTC combines ornithine with carbamoyl phosphate to form citrulline. Without it, carbamoyl phosphate (and the ammonia behind it) accumulates."},
 {id:"m6d27",lo:"6.4",src:"L4",ref:"m6-urea",type:"mc",kind:"scn",inv:["m6-urea.c5"],
 stem:"On day 3 of a fast, the body is breaking down a lot of amino acids. How does the urea cycle help the liver make glucose?",
-opts:["Fumarate leaving the cycle forms malate, then oxaloacetate for gluconeogenesis","Urea is converted into glucose","Ornithine is converted into pyruvate","Arginine is stored as glycogen"],ans:0,
+opts:["Fumarate leaving the cycle forms malate, then oxaloacetate for gluconeogenesis","Urea is converted back into glucose in the liver before it reaches the kidney","Ornithine leaving the cycle is converted into pyruvate for gluconeogenesis","Arginine leaving the cycle is stored as glycogen until glucose is needed"],ans:0,
 exp:"Fumarate made at steps 3 and 4 forms malate, which becomes oxaloacetate that goes into gluconeogenesis in the liver."},
 {id:"m6d28",lo:"6.4",src:"L4",ref:"m6-urea",type:"mc",kind:"calc",inv:["m6-urea.c2","m6-urea.c3","m6-urea.c4","m6-urea.c6"],t:["ord","chk"],k:["m6-urea.k3","m6-urea.k4"],fixed:true,
 stem:"Put these urea cycle molecules in the order they are made, starting from CO₂ and NH₄⁺.<br>A. Arginine<br>B. Citrulline<br>C. Urea and ornithine<br>D. Carbamoyl phosphate",
@@ -1109,15 +1111,15 @@ stem:"Mark the amino acid as either glucogenic, ketogenic, or both: Methionine",
 opts:["Glucogenic", "Both", "Ketogenic"],ans:0,
 exp:"Methionine is strictly glucogenic."},{id:"m6e11",lo:"6.5",src:"L5",ref:"m6-skelfate",type:"mc",kind:"why",inv:["m6-skelfate.c1"],
 stem:"Why can all or part of every amino acid's carbon skeleton end up as carbohydrate, fat or both?",
-opts:["Every carbon skeleton is catabolized into citric acid cycle intermediates, which are used for carbohydrate and lipid synthesis","Every skeleton is converted to urea first","Every skeleton is stored as glycogen","Every skeleton is converted directly to glucose in muscle"],ans:0,
+opts:["Every skeleton is catabolized into citric acid cycle intermediates, used for carbohydrate and lipid synthesis","Every skeleton is converted to urea first, and urea can be used to make either glucose or fat","Every skeleton is stored as glycogen in the liver, which can later be turned into glucose or fat","Every skeleton is converted directly to glucose in muscle, and extra glucose is turned into fat"],ans:0,
 exp:"All carbon skeletons are catabolized into citric acid cycle intermediates, and those are used for carbohydrate and/or lipid biosynthesis."},
 {id:"m6e12",lo:"6.5",src:"L5",ref:"m6-skelfate",type:"mc",kind:"scn",inv:["m6-skelfate.c2","m6-skelfate.c3"],t:["alt"],
 stem:"On day 3 of a fast, the liver uses amino acids from muscle protein to keep blood glucose up. Which amino acids' skeletons can it use for this?",
-opts:["The glycogenic ones, whose skeletons form citric acid cycle intermediates or pyruvate","Only leucine and lysine","Only the ones that form acetyl CoA","None; amino acid skeletons only make fat"],ans:0,
+opts:["The glycogenic ones, whose skeletons form citric acid cycle intermediates or pyruvate","Only leucine and lysine, because their skeletons form acetyl CoA for the cycle","Only the ketogenic ones, whose skeletons form acetyl CoA or acetoacetyl CoA","None of them, since amino acid skeletons can only be made into fatty acids"],ans:0,
 exp:"Glycogenic (glucogenic) skeletons end as new oxaloacetate, either as a citric acid cycle intermediate or as pyruvate through pyruvate carboxylase, and in the liver excess oxaloacetate feeds gluconeogenesis."},
 {id:"m6e13",lo:"6.5",src:"L5",ref:"m6-skelfate",type:"mc",kind:"why",inv:["m6-skelfate.c3"],
 stem:"Isoleucine's skeleton can form succinyl CoA. Why can that part be used to make glucose?",
-opts:["Succinyl CoA is a citric acid cycle intermediate, so it ends as a new oxaloacetate, and in the liver excess oxaloacetate feeds gluconeogenesis","Succinyl CoA is converted directly to glucose by pyruvate carboxylase","Succinyl CoA is a ketone body","Succinyl CoA binds oxaloacetate and uses it up"],ans:0,
+opts:["Succinyl CoA is a cycle intermediate, so it ends as new oxaloacetate, which feeds gluconeogenesis in the liver","Succinyl CoA is converted directly to glucose by pyruvate carboxylase, without entering the cycle","Succinyl CoA is a ketone body, and the liver turns ketone bodies into glucose during a fast","Succinyl CoA binds oxaloacetate and uses it up, which signals the liver to make more glucose"],ans:0,
 exp:"Any skeleton that forms a citric acid cycle intermediate ends as a new oxaloacetate when the cycle completes, and the liver sends excess oxaloacetate to gluconeogenesis."},
 {id:"m6e14",lo:"6.5",src:"L5",ref:"m6-skelfate",type:"mc",kind:"calc",inv:["m6-skelfate.c3"],t:["ord"],fixed:true,
 stem:"During a fast, the liver turns alanine's carbon skeleton into glucose. Put the steps in order.<br>A. Pyruvate carboxylase makes oxaloacetate.<br>B. Transamination turns alanine into its keto acid, pyruvate.<br>C. Gluconeogenesis forms glucose.<br>D. Alanine arrives at the liver.",
@@ -1153,12 +1155,56 @@ opts:["Phenylalanine hydroxylase; tyrosine","Phenylalanine hydroxylase; phenylal
 exp:"In PKU, phenylalanine hydroxylase is deficient, so phenylalanine can't be converted to tyrosine. Phenylalanine builds up and tyrosine becomes essential."},
 {id:"m6e22",lo:"6.5",src:"L5",ref:"m6-pku",type:"mc",kind:"scn",inv:["m6-gk.c4"],tag:"beyond",
 stem:"A teenager with PKU is choosing a drink. Why should he skip the diet soda sweetened with aspartame?",
-opts:["Aspartame contains phenylalanine, and PKU is treated with a low-phenylalanine diet","Aspartame contains tyrosine, which he can't make","Aspartame blocks the urea cycle","Aspartame is strictly ketogenic"],ans:0,
+opts:["Aspartame contains phenylalanine, and PKU is treated with a low-phenylalanine diet","Aspartame contains tyrosine, which he can't make and can't break down either","Aspartame blocks the urea cycle, which PKU has already slowed down","Aspartame is strictly ketogenic, so it raises his ketone bodies"],ans:0,
 exp:"PKU is treated with a low-phenylalanine diet, and aspartame contains phenylalanine."}
 ],
 
 // Drills: les = lessons whose missed questions link to the drill; every text a tool shows carries inv (build-time only).
-drills:[]
+drills:[
+{id:"m6d1",lo:"6.4",kind:"tool",tool:"ladder",title:"The urea cycle, step by step",les:["m6-urea"],
+intro:"Step through with Next.",
+cx:230,pitch:70,line:true,
+rows:[{n:"CO₂ + NH₄⁺"},{n:"Carbamoyl phosphate"},{n:"Citrulline"},{n:"Arginine"},{n:"Urea + ornithine"}],
+enz:{0:"carbamoyl phosphate|synthetase I",1:"ornithine|transcarbamoylase",3:"arginase"},
+side:{1:[{t:"Ornithine",dir:"in",inv:"m6-urea.c3"}],2:[{t:"Aspartate",dir:"in",inv:"m6-urea.c4"},{t:"Fumarate",dir:"out",inv:["m6-urea.c4","m6-urea.c5"]}]},
+back:{row:4,arrow:1},
+comp:[{n:"Matrix",a:0,b:1},{n:"Cytosol",a:2,b:3}],
+stages:[{n:"Carbamoyl phosphate",a:0,b:0},{n:"Citrulline",a:1,b:1},{n:"Arginine and fumarate",l:"3–4",a:2,b:2},{n:"Urea and ornithine",l:"5",a:3,b:3}],
+tally:[{k:"atp",n:"ATP used"},{k:"n",n:"Nitrogen in"}],
+start:{t:"The urea cycle removes ammonia from circulation in the liver and converts it to urea, which leaves in the urine. Five reactions: the first two in the mitochondria, the last three in the cytosol.",inv:"m6-urea.c1"},
+steps:[
+{t:"CO₂ + NH₄⁺ + 2 ATP form carbamoyl phosphate, by carbamoyl phosphate synthetase I. This is the rate limiting step of the cycle; the enzyme is regulated by an allosteric activator, N-acetylglutamate.",inv:"m6-urea.c2",use:{atp:"2 ATP",n:"NH₄⁺"}},
+{t:"Ornithine combines with the ammonia, now in the form of carbamoyl phosphate, to form citrulline, by ornithine transcarbamoylase.",inv:"m6-urea.c3"},
+{t:"In the cytosol, aspartate transfers a second amino group to citrulline, forming arginine and fumarate. This takes a third ATP. Fumarate forms malate, which becomes oxaloacetate for gluconeogenesis.",inv:["m6-urea.c4","m6-urea.c5"],use:{atp:"1 ATP",n:"Aspartate"}},
+{t:"Arginase hydrolyzes arginine into urea and ornithine. Ornithine is regenerated, so the cycle continues. Per turn: 3 ATP, and two nitrogens into urea, one from NH₄⁺ and one from aspartate.",inv:["m6-urea.c6","m6-urea.c7"]}
+]},
+{id:"m6d2",lo:"6.5",kind:"tool",tool:"gk",title:"Where the carbon skeletons go",les:["m6-gk","m6-skelfate"],
+intro:"Tap an amino acid.",
+lab:{pyr:"Pyruvate",pc:"pyruvate carboxylase",cac:"CITRIC ACID CYCLE",oaa:"Oxaloacetate",suc:"Succinyl CoA",fum:"Fumarate",acoa:"Acetyl CoA",aacoa:"Acetoacetyl CoA",gng:"gluconeogenesis (liver)",glc:"Glucose",ket:"Fatty acids,|ketone bodies",keto:"fatty acid|synthesis or|ketogenesis"},
+start:{t:"Every carbon skeleton is catabolized into intermediates of the citric acid cycle. 18 of the 20 amino acids are glucogenic and 6 are ketogenic.",inv:["m6-skelfate.c1","m6-gk.c1","m6-gk.c2"]},
+aa:[
+{n:"Alanine",ent:["pyr","cac"],t:"Strictly glucogenic. Its skeleton forms pyruvate or a citric acid cycle intermediate, which ends as a new oxaloacetate; in the liver, excess oxaloacetate feeds gluconeogenesis.",inv:["m6-gk.c1","m6-skelfate.c3"]},
+{n:"Arginine",ent:["pyr","cac"],t:"Strictly glucogenic. Its skeleton forms pyruvate or a citric acid cycle intermediate, which ends as a new oxaloacetate; in the liver, excess oxaloacetate feeds gluconeogenesis.",inv:["m6-gk.c1","m6-skelfate.c3"]},
+{n:"Asparagine",ent:["pyr","cac"],t:"Strictly glucogenic. Its skeleton forms pyruvate or a citric acid cycle intermediate, which ends as a new oxaloacetate; in the liver, excess oxaloacetate feeds gluconeogenesis.",inv:["m6-gk.c1","m6-skelfate.c3"]},
+{n:"Aspartate",ent:["pyr","cac"],t:"Strictly glucogenic. Its skeleton forms pyruvate or a citric acid cycle intermediate, which ends as a new oxaloacetate; in the liver, excess oxaloacetate feeds gluconeogenesis.",inv:["m6-gk.c1","m6-skelfate.c3"]},
+{n:"Cysteine",ent:["pyr","cac"],t:"Strictly glucogenic. Its skeleton forms pyruvate or a citric acid cycle intermediate, which ends as a new oxaloacetate; in the liver, excess oxaloacetate feeds gluconeogenesis.",inv:["m6-gk.c1","m6-skelfate.c3"]},
+{n:"Glutamate",ent:["pyr","cac"],t:"Strictly glucogenic. Its skeleton forms pyruvate or a citric acid cycle intermediate, which ends as a new oxaloacetate; in the liver, excess oxaloacetate feeds gluconeogenesis.",inv:["m6-gk.c1","m6-skelfate.c3"]},
+{n:"Glutamine",ent:["pyr","cac"],t:"Strictly glucogenic. Its skeleton forms pyruvate or a citric acid cycle intermediate, which ends as a new oxaloacetate; in the liver, excess oxaloacetate feeds gluconeogenesis.",inv:["m6-gk.c1","m6-skelfate.c3"]},
+{n:"Glycine",ent:["pyr","cac"],t:"Strictly glucogenic. Its skeleton forms pyruvate or a citric acid cycle intermediate, which ends as a new oxaloacetate; in the liver, excess oxaloacetate feeds gluconeogenesis.",inv:["m6-gk.c1","m6-skelfate.c3"]},
+{n:"Histidine",ent:["pyr","cac"],t:"Strictly glucogenic. Its skeleton forms pyruvate or a citric acid cycle intermediate, which ends as a new oxaloacetate; in the liver, excess oxaloacetate feeds gluconeogenesis.",inv:["m6-gk.c1","m6-skelfate.c3"]},
+{n:"Isoleucine",ent:["suc","acoa"],t:"Both. Ketogenic if its skeleton forms acetyl CoA, glucogenic if it forms succinyl CoA.",inv:"m6-gk.c3"},
+{n:"Leucine",ent:["acoa","aacoa"],t:"Strictly ketogenic, one of only two. Its skeleton forms acetyl CoA or acetoacetyl CoA, which go to fatty acid synthesis or ketogenesis. Acetyl CoA entering the cycle first binds oxaloacetate, so there is no net oxaloacetate and no added glucose.",inv:["m6-gk.c2","m6-skelfate.c4"]},
+{n:"Lysine",ent:["acoa","aacoa"],t:"Strictly ketogenic, one of only two. Its skeleton forms acetyl CoA or acetoacetyl CoA, which go to fatty acid synthesis or ketogenesis. Acetyl CoA entering the cycle first binds oxaloacetate, so there is no net oxaloacetate and no added glucose.",inv:["m6-gk.c2","m6-skelfate.c4"]},
+{n:"Methionine",ent:["pyr","cac"],t:"Strictly glucogenic. Its skeleton forms pyruvate or a citric acid cycle intermediate, which ends as a new oxaloacetate; in the liver, excess oxaloacetate feeds gluconeogenesis.",inv:["m6-gk.c1","m6-skelfate.c3"]},
+{n:"Phenylalanine",ent:["fum","aacoa"],t:"Both. Ketogenic if its skeleton forms acetoacetyl CoA, glucogenic if it forms fumarate.",inv:"m6-gk.c3"},
+{n:"Proline",ent:["pyr","cac"],t:"Strictly glucogenic. Its skeleton forms pyruvate or a citric acid cycle intermediate, which ends as a new oxaloacetate; in the liver, excess oxaloacetate feeds gluconeogenesis.",inv:["m6-gk.c1","m6-skelfate.c3"]},
+{n:"Serine",ent:["pyr","cac"],t:"Strictly glucogenic. Its skeleton forms pyruvate or a citric acid cycle intermediate, which ends as a new oxaloacetate; in the liver, excess oxaloacetate feeds gluconeogenesis.",inv:["m6-gk.c1","m6-skelfate.c3"]},
+{n:"Threonine",ent:["pyr","cac"],t:"Strictly glucogenic. Its skeleton forms pyruvate or a citric acid cycle intermediate, which ends as a new oxaloacetate; in the liver, excess oxaloacetate feeds gluconeogenesis.",inv:["m6-gk.c1","m6-skelfate.c3"]},
+{n:"Tryptophan",ent:["pyr","acoa","aacoa"],t:"Both. Ketogenic if its skeleton forms acetyl CoA or acetoacetyl CoA, glucogenic if it forms pyruvate.",inv:"m6-gk.c3"},
+{n:"Tyrosine",ent:["fum","aacoa"],t:"Both. Ketogenic if its skeleton forms acetoacetyl CoA, glucogenic if it forms fumarate.",inv:"m6-gk.c3"},
+{n:"Valine",ent:["pyr","cac"],t:"Strictly glucogenic. Its skeleton forms pyruvate or a citric acid cycle intermediate, which ends as a new oxaloacetate; in the liver, excess oxaloacetate feeds gluconeogenesis.",inv:["m6-gk.c1","m6-skelfate.c3"]}
+]}
+]
 });
 
 // Study-guide highlight: must appear verbatim (tags stripped) inside one p, li or tr of the question's ref lesson.
@@ -1598,7 +1644,8 @@ b:`<p>The non-oxidative phase is a series of reversible reactions that rearrange
 <tr><td>Dividing cells, such as bone marrow</td><td>Fat-making cells, such as liver and adipose</td></tr>
 <tr><td>R5P goes to nucleotide synthesis</td><td>R5P and X5P become F6P and G3P</td></tr></table>
 <p><b>High fructose corn syrup.</b> Fructose from high fructose corn syrup reaches the liver through the hepatic portal vein. There it undergoes rapid glycolysis, because it bypasses the regulatory steps glucose goes through. The result is more fatty acid synthesis, more VLDL secretion, and fatty liver disease.</p>`,
-so:"Ribose-5-phosphate for nucleotides, or, when NADPH is the need, transketolase, transaldolase and transketolase turn 3 pentoses into 2 F6P and a G3P."}
+so:"Ribose-5-phosphate for nucleotides, or, when NADPH is the need, transketolase, transaldolase and transketolase turn 3 pentoses into 2 F6P and a G3P."},
+{drill:"m7d1"}
 ],
 "7.3":[
 // ---------------- L3 Biosynthesis of Purine Nucleotides ----------------
@@ -1664,7 +1711,8 @@ b:`<table><tr><th></th><th>Purines</th><th>Pyrimidines</th></tr>
 <tr><td>Location</td><td>Mitochondria</td><td>Cytosol</td></tr>
 <tr><td>Nitrogen source</td><td>Ammonia (NH₄⁺)</td><td>Glutamine</td></tr>
 <tr><td>Pathway</td><td>Urea cycle</td><td>Pyrimidine synthesis</td></tr></table>`,
-so:"Same ribose source. Glycine vs aspartate, ring on the ribose vs ring first, IMP vs UMP, and CPS II only for pyrimidines."}
+so:"Same ribose source. Glycine vs aspartate, ring on the ribose vs ring first, IMP vs UMP, and CPS II only for pyrimidines."},
+{drill:"m7d2"}
 ]
 },
 
@@ -1676,7 +1724,7 @@ opts:["Phosphodiester linkages","Peptide bonds","Glycosidic bonds","Hydrogen bon
 exp:"Nucleotides are linked together by phosphodiester linkages. Hydrogen bonds link the two strands of DNA, not the nucleotides within a strand."},
 {id:"m7a02",lo:"7.1",src:"L1",ref:"m7-na",type:"mc",kind:"why",inv:["m7-na.c1"],
 stem:"Why does every nucleic acid strand have a 5' end and a 3' end?",
-opts:["Each linkage joins the 5' hydroxyl of one sugar to the 3' hydroxyl of the next, so the two ends are left with different free groups","The 5' end is always DNA and the 3' end is always RNA","Each strand has five bases at one end and three at the other","The two ends always carry different bases"],ans:0,
+opts:["Each linkage joins the 5' hydroxyl of one sugar to the 3' hydroxyl of the next, so the ends differ","The 5' end is always made of DNA and the 3' end is always made of RNA, so the ends differ","Each strand has five bases at its first end and three bases at its last end, so the ends differ","The two ends always carry different bases, a purine at one end and a pyrimidine at the other"],ans:0,
 exp:"The phosphodiester linkages always run from the 5' hydroxyl of one sugar to the 3' hydroxyl of the next. Each end is named for the carbon with the free hydroxyl, or phosphate, on that end."},
 {id:"m7a03",lo:"7.1",src:"L1",ref:"m7-na",type:"mc",kind:"calc",inv:["m7-na.c1"],fixed:true,
 stem:"A short RNA strand has 12 nucleotides. How many phosphodiester linkages join them?",
@@ -1707,7 +1755,7 @@ opts:["mRNA","tRNA","rRNA","The DNA itself, which leaves the nucleus"],ans:0,
 exp:"DNA is confined to the nucleus, so it is transcribed into messenger RNA, which exits the nucleus and carries the information to the ribosomes."},
 {id:"m7a10",lo:"7.1",src:"L1",ref:"m7-rna",type:"mc",kind:"scn",inv:["m7-rna.c4"],
 stem:"In a lab, a toxin stops tRNA from interacting with the ribosome. Which part of making a protein fails?",
-opts:["Amino acids are no longer brought to the ribosome and added to the growing chain","DNA can no longer be transcribed into mRNA","mRNA can no longer leave the nucleus","The ribosome loses its main structural component"],ans:0,
+opts:["Amino acids are no longer brought to the ribosome and added to the chain","DNA can no longer be transcribed, so no new mRNA is made in the nucleus","mRNA can no longer leave the nucleus to carry DNA's information out","The ribosome loses its main structural component and falls apart"],ans:0,
 exp:"tRNA interacts with the rRNA and brings the appropriate amino acids to the ribosome, adding them onto the growing polypeptide chain."},
 {id:"m7a11",lo:"7.1",src:"L1",ref:"m7-rna",type:"mc",kind:"scn",inv:["m7-rna.c3"],t:["best"],
 stem:"An antibiotic damages the rRNA in bacterial ribosomes. Which job of rRNA does that interfere with?",
@@ -1766,11 +1814,11 @@ opts:["Two of the three phosphates form the leaving group as each nucleotide is 
 exp:"Two of the three phosphate groups come off as the leaving group, and the remaining phosphate joins the nucleotide into the chain."},
 {id:"m7a25",lo:"7.1",src:"L1",ref:"m7-nt",type:"mc",kind:"why",inv:["m7-nt.c5"],
 stem:"Why does making the nucleotides for DNA use NADPH?",
-opts:["Ribonucleotide reductase uses 2 H from NADPH to remove the oxygen at the 2' carbon of ribose","NADPH supplies the phosphate groups","NADPH forms the nitrogenous base","NADPH joins the nucleotides with phosphodiester bonds"],ans:0,
+opts:["Ribonucleotide reductase uses 2 H from NADPH to remove the oxygen at the 2' carbon","NADPH supplies the phosphate groups that are added to the 5' carbon of the sugar","NADPH forms the nitrogenous base before it is attached to the deoxyribose","NADPH joins the nucleotides together with phosphodiester bonds as DNA is built"],ans:0,
 exp:"Ribonucleotide reductase removes the oxygen from the ribose and combines it with 2 H from NADPH, forming deoxyribose and water."},
 {id:"m7a26",lo:"7.1",src:"L1",ref:"m7-nt",type:"mc",kind:"scn",inv:["m7-nt.c6"],
 stem:"A lifeguard skips sunscreen all summer. Why is the sun a risk to the DNA in her skin cells?",
-opts:["The bases absorb UV light around 250 to 270 nm, which chemically modifies the nucleotides","UV light removes the phosphate groups from DNA","UV light turns every thymine into uracil","The sugar absorbs visible light and loses its 2' oxygen"],ans:0,
+opts:["The bases absorb UV light around 250 to 270 nm, which chemically modifies them","UV light removes the phosphate groups from DNA, breaking the strand","UV light turns every thymine in the DNA into uracil, as in RNA","The sugar absorbs visible light and loses the oxygen at its 2' carbon"],ans:0,
 exp:"All bases absorb UV light around 250 to 270 nm, and that can chemically modify the nucleotides in DNA, a mutagenic effect."},
 {id:"m7a27",lo:"7.1",src:"L1",ref:"m7-nt",type:"mc",kind:"scn",inv:["m7-nt.c6"],fixed:true,
 stem:"A lab checks a purified DNA sample by shining light of different wavelengths through it. At about which wavelength will the bases absorb?",
@@ -1882,11 +1930,11 @@ opts:["Ribulose 5-phosphate","Fructose 6-phosphate","Glyceraldehyde 3-phosphate"
 exp:"6-Phosphogluconate dehydrogenase releases CO₂ and makes ribulose-5-phosphate, the end of the oxidative phase. Ribose-5-phosphate ketoisomerase then turns it into ribose-5-phosphate."},
 {id:"m7b12",lo:"7.2",src:"L2",ref:"m7-ox",type:"mc",kind:"why",inv:["m7-ox.c3"],
 stem:"Why is the glucose-6-phosphate dehydrogenase reaction counted as an oxidation?",
-opts:["Removing the hydrogen lowers the electron density of the molecule, and dehydrogenation = oxidation","It adds an oxygen from O₂","It releases CO₂","It adds a phosphate group"],ans:0,
+opts:["Removing the hydrogen lowers the molecule's electron density, and dehydrogenation = oxidation","It adds an oxygen from O₂ to glucose-6-phosphate, and adding oxygen = oxidation","It releases CO₂ from glucose-6-phosphate, and losing a carbon = oxidation","It adds a phosphate group to the sugar, which counts as oxidizing it"],ans:0,
 exp:"During the dehydrogenation the oxygen that loses the hydrogen double bonds to the carbon, a loss of electron density. Dehydrogenation = oxidation."},
 {id:"m7b13",lo:"7.2",src:"L2",ref:"m7-ox",type:"mc",kind:"why",inv:["m7-ox.c4"],
 stem:"Why is the third step of the oxidative phase called an oxidative decarboxylation?",
-opts:["It removes hydrogen (making NADPH) and releases a carbon as CO₂ in the same reaction","It uses O₂ and adds a carboxyl group","It splits the sugar into two 3-carbon pieces","It moves two carbons from a ketose to an aldose"],ans:0,
+opts:["It removes hydrogen (making NADPH) and releases a carbon as CO₂ in the same reaction","It uses O₂ to oxidize the sugar and then adds a carboxyl group to the product","It splits the six-carbon sugar into two 3-carbon pieces, releasing one as CO₂","It moves two carbons from a ketose to an aldose, oxidizing the ketose donor"],ans:0,
 exp:"6-Phosphogluconate dehydrogenase dehydrogenates again, forming NADPH, and decarboxylates, releasing a carbon as CO₂."},
 {id:"m7b14",lo:"7.2",src:"L2",ref:"m7-ox",type:"mc",kind:"calc",inv:["m7-ox.c1"],
 stem:"Fat cells send 15 glucose-6-phosphate through the oxidative phase. How many NADPH are made, and how many CO₂ are released?",
@@ -1906,7 +1954,7 @@ opts:["G6P dehydrogenase slows down","Transketolase stops working","Ribulose-5-p
 exp:"NADPH feeds back on G6P dehydrogenase: as NADPH builds up, NADP⁺ runs low and there is nothing to accept the hydrogen."},
 {id:"m7b18",lo:"7.2",src:"L2",ref:"m7-g6pd",type:"mc",kind:"scn",inv:["m7-g6pd.c2"],t:["link"],
 stem:"A college student with G6PD deficiency eats a plate of fava beans. Two days later she has dark urine, fatigue and yellowing skin. What happened?",
-opts:["Her red blood cells couldn't make enough NADPH to handle the oxidative stress, so they burst","Her liver stopped making urea","Her red blood cells made too much ribose","The beans blocked her urea cycle"],ans:0,
+opts:["Her red cells couldn't make enough NADPH to handle the oxidative stress, so they burst","Her liver stopped making urea, and the ammonia that built up damaged her red cells","Her red blood cells made too much ribose, and the extra sugar made them swell and burst","The beans blocked her urea cycle, so bilirubin built up in her skin and urine"],ans:0,
 exp:"The PPP is the only source of NADPH for red blood cells. With G6P dehydrogenase deficiency, oxidative stress such as fava beans causes acute hemolysis and hemolytic anemia."},
 {id:"m7b19",lo:"7.2",src:"L2",ref:"m7-g6pd",type:"mc",kind:"why",inv:["m7-g6pd.c2"],
 stem:"Why does G6P dehydrogenase deficiency hit red blood cells harder than other cells?",
@@ -1937,7 +1985,7 @@ opts:["4 F6P and 2 G3P","2 F6P and 4 G3P","6 F6P and no G3P","3 F6P and 3 G3P"],
 exp:"Each round turns 3 C₅ into 2 C₆ (F6P) and 1 C₃ (G3P). Two rounds give 4 F6P and 2 G3P."},
 {id:"m7b26",lo:"7.2",src:"L2",ref:"m7-nonox",type:"mc",kind:"scn",inv:["m7-nonox.c2"],t:["chk"],k:["m7-nonox.k3"],
 stem:"A fat cell is busy making fatty acids but isn't dividing. What happens to most of its ribose-5-phosphate and xylulose-5-phosphate?",
-opts:["They become glyceraldehyde-3-phosphate and fructose-6-phosphate, which recycle to make more NADPH","They are all used to build nucleotides","They are oxidized to CO₂ in the mitochondria","They are stored as glycogen"],ans:0,
+opts:["They become G3P and F6P, which recycle to make more NADPH","They are all used to build nucleotides for the cell's DNA","They are oxidized to CO₂ in the mitochondria for ATP","They are stored as glycogen until the cell starts dividing"],ans:0,
 exp:"Many cells need NADPH far more than nucleotides. They convert R5P and X5P into G3P and F6P with transketolase and transaldolase."},
 {id:"m7b27",lo:"7.2",src:"L2",ref:"m7-nonox",type:"mc",kind:"calc",inv:["m7-nonox.c2","m7-nonox.c1"],
 stem:"Which pairing correctly matches each cell to what happens after ribulose-5-phosphate is made?",
@@ -1945,11 +1993,11 @@ opts:["Dividing cell: ribose-5-phosphate goes to nucleotides. Fat-making cell: p
 exp:"Dividing cells need ribose, so R5P goes to nucleotide synthesis. Cells that need NADPH more than nucleotides turn R5P and X5P into F6P and G3P."},
 {id:"m7b28",lo:"7.2",src:"L2",ref:"m7-nonox",type:"mc",kind:"why",inv:["m7-nonox.c4"],
 stem:"How do transketolase and transaldolase link the PPP to glycolysis?",
-opts:["They turn excess ribose-5-phosphate into glycolytic intermediates (F6P and G3P)","They make NADPH for glycolysis","They turn pyruvate into ribose","They make ATP from ribose"],ans:0,
+opts:["They turn excess ribose-5-phosphate into glycolytic intermediates, F6P and G3P","They make extra NADPH, which glycolysis uses to oxidize glyceraldehyde-3-phosphate","They turn pyruvate from glycolysis into ribose-5-phosphate for nucleotides","They make ATP from ribose, which glycolysis then uses at its first step"],ans:0,
 exp:"These two enzymes convert any excess R5P into glycolytic intermediates as needed."},
 {id:"m7b29",lo:"7.2",src:"L2",ref:"m7-nonox",type:"mc",kind:"scn",inv:["m7-nonox.c5"],
 stem:"A teenager drinks several sodas sweetened with high fructose corn syrup every day. Why does this push his liver toward fatty liver disease?",
-opts:["Fructose goes through rapid glycolysis in the liver, bypassing glucose's regulatory steps, so fatty acid synthesis and VLDL secretion rise","Fructose blocks the pentose phosphate pathway","Fructose is stored as triglyceride in the gut","Fructose stops the urea cycle"],ans:0,
+opts:["Fructose goes through rapid glycolysis in the liver, bypassing glucose's regulatory steps, so fat synthesis rises","Fructose blocks the pentose phosphate pathway, so the liver has no NADPH left to burn its stored fat","Fructose is stored as triglyceride in the gut wall, and that fat is carried straight to the liver","Fructose stops the urea cycle, and the ammonia that builds up makes the liver store fat instead"],ans:0,
 exp:"Fructose reaches the liver through the hepatic portal vein and undergoes rapid glycolysis, bypassing the regulatory steps glucose undergoes. More fatty acid synthesis leads to VLDL secretion and fatty liver disease."},
 {id:"m7b30",lo:"7.2",src:"L2",ref:"m7-nonox",type:"tf",kind:"ex",inv:["m7-nonox.c1"],t:["chk"],k:["m7-nonox.k1"],
 stem:"The second phase of the PPP, a series of reversible reactions that rearrange the pentose, is the oxidative phase.",ans:false,
@@ -2005,7 +2053,7 @@ opts:["B → D → A → E → C","D → B → A → E → C","B → D → E →
 exp:"R5P is activated to PRPP, the ring is built on it to make IMP, aspartate turns IMP into AMP, and AMP is phosphorylated to ADP and then ATP."},
 {id:"m7c12",lo:"7.3",src:"L3",ref:"m7-pur",type:"mc",kind:"scn",inv:["m7-pur.c1"],
 stem:"A new antiparasitic drug blocks the purine salvage pathway. Why can it kill the parasite while sparing the patient's cells?",
-opts:["Many parasites rely only on salvage, while humans depend mainly on de novo synthesis","Human cells have no salvage pathway at all","The drug also speeds up human de novo synthesis","Parasites make purines from uric acid"],ans:0,
+opts:["Many parasites rely only on salvage, while humans depend mainly on de novo synthesis","Human cells have no salvage pathway at all, so the drug has nothing to block in them","The drug also speeds up human de novo synthesis, which makes up for what is lost","Parasites make their purines from uric acid, which the salvage pathway supplies"],ans:0,
 exp:"Humans depend primarily on de novo synthesis, whereas many parasites lack it and rely only on salvage."},
 {id:"m7c13",lo:"7.3",src:"L3",ref:"m7-pur",type:"mc",kind:"scn",inv:["m7-pur.c1"],
 stem:"A parasite that lacks de novo purine synthesis is grown in a dish with plenty of glucose and amino acids but no free purine bases. What happens?",
@@ -2017,7 +2065,7 @@ opts:["From the salvage pathway, which runs mainly in the liver","From their own
 exp:"The salvage pathway runs primarily in the liver for tissues that can't synthesize nucleotides directly, including the brain and red and white blood cells."},
 {id:"m7c15",lo:"7.3",src:"L3",ref:"m7-pursalv",type:"mc",kind:"why",inv:["m7-pursalv.c1"],
 stem:"Why does salvaging a purine save energy compared with making it de novo?",
-opts:["Salvage skips most of the energy-consuming steps of building the ring","Salvage makes ATP as a by-product","Salvage doesn't need any ribose","Salvage happens in the mitochondria"],ans:0,
+opts:["Salvage skips most of the energy-consuming steps of building the ring","Salvage makes ATP as a by-product when the base is attached","Salvage doesn't need any ribose, so no ATP goes into making PRPP","Salvage happens in the mitochondria, where ATP is made"],ans:0,
 exp:"Salvage recycles intact purines and skips most of the energy-consuming steps of de novo synthesis, saving substantial ATP."},
 {id:"m7c16",lo:"7.3",src:"L3",ref:"m7-pursalv",type:"mc",kind:"calc",inv:["m7-pursalv.c2"],
 stem:"In the main salvage process, each free base reacts with PRPP. Which set of products is right for adenine, guanine and hypoxanthine?",
@@ -2045,7 +2093,7 @@ opts:["Blocking nucleotide formation stops cancer cells from growing and spreadi
 exp:"Being able to block the formation of nucleotides in a targeted manner stops the growth and spread of cancerous cells."},
 {id:"m7c22",lo:"7.3",src:"L3",ref:"m7-pursalv",type:"mc",kind:"scn",inv:["m7-pursalv.c4"],t:["link"],
 stem:"A patient's anticancer drug blocks the formation of tetrahydrofolates. She asks whether that has anything to do with the folic acid in the prenatal vitamins her sister takes. What's the connection?",
-opts:["Tetrahydrofolate is made from folate (vitamin B9), so both involve the same coenzyme","There is none; tetrahydrofolate is made from niacin","Folic acid is a purine","Tetrahydrofolate is made from vitamin C"],ans:0,
+opts:["Tetrahydrofolate is made from folate (vitamin B9), so both involve the same coenzyme","There is none, because tetrahydrofolate is made from niacin, not folic acid","Folic acid is a purine, and the drug stops purines from being made","Tetrahydrofolate is made from vitamin C, which prenatal vitamins also contain"],ans:0,
 exp:"Tetrahydrofolate comes from folate (vitamin B9). It contributes the carbons to the purine ring, which is why blocking its formation blocks purine synthesis."},
 {id:"m7c23",lo:"7.3",src:"L3",ref:"m7-gout",type:"mc",kind:"scn",inv:["m7-pursalv.c5"],tag:"beyond",
 stem:"A man wakes up with a hot, swollen big toe after a weekend of steak and beer. His blood uric acid is high. What is forming in his joint, and where did it come from?",
@@ -2053,11 +2101,11 @@ opts:["Uric acid crystals, from the breakdown of purines","Urea crystals, from t
 exp:"Purines are broken down to uric acid. Too much uric acid forms crystals in the joints (gout), and red meat and alcohol raise it."},
 {id:"m7c24",lo:"7.3",src:"L3",ref:"m7-gout",type:"mc",kind:"scn",inv:["m7-pursalv.c5"],tag:"beyond",
 stem:"The man with gout is prescribed allopurinol. How does it lower his uric acid?",
-opts:["It blocks xanthine oxidase, the enzyme that makes uric acid from purines","It blocks PRPP synthetase","It speeds up the urea cycle","It blocks the salvage pathway"],ans:0,
+opts:["It blocks xanthine oxidase, the enzyme that makes uric acid from purines","It blocks PRPP synthetase, so the liver stops making new purines","It speeds up the urea cycle, so the extra nitrogen leaves as urea","It blocks the salvage pathway, so free purines are not recycled"],ans:0,
 exp:"Allopurinol blocks xanthine oxidase, so less of the purine breakdown ends as uric acid."},
 {id:"m7c25",lo:"7.3",src:"L3",ref:"m7-gout",type:"mc",kind:"scn",inv:["m7-pursalv.c6"],tag:"beyond",
 stem:"A boy has Lesch-Nyhan syndrome, a defect in the purine salvage enzyme HGPRT. Why is his uric acid high?",
-opts:["Purines that would have been salvaged are broken down to uric acid instead","He can't make PRPP","His kidneys make extra purines","His urea cycle is blocked"],ans:0,
+opts:["Purines that would have been salvaged are broken down to uric acid instead","He can't make PRPP, so all purines he eats are broken down at once","His kidneys make extra purines and release them into the blood","His urea cycle is blocked, so purine nitrogen leaves as uric acid"],ans:0,
 exp:"Lesch-Nyhan syndrome is a defect in a purine salvage enzyme, so purines are broken down instead of salvaged and uric acid rises."},
 // ---------------- L4 ----------------
 {id:"m7d01",lo:"7.4",src:"L4",ref:"m7-pyr",type:"mc",kind:"calc",inv:["m7-pyr.c3","m7-pvp.c1"],t:["chk"],k:["m7-pyr.k1"],
@@ -2077,7 +2125,7 @@ stem:"Like purine rings, pyrimidine rings are built directly on the ribose of PR
 exp:"The pyrimidine ring is built first and then added to the ribose (PRPP). Purines are the ones built on the ribose."},
 {id:"m7d05",lo:"7.4",src:"L4",ref:"m7-pyr",type:"mc",kind:"scn",inv:["m7-pyr.c2","m7-pvp.c2"],t:["alt"],
 stem:"An infant has carbamoyl phosphate synthetase I deficiency and high blood ammonia. Can her cells still make pyrimidines?",
-opts:["Yes, because pyrimidine synthesis uses CPS II in the cytosol, with its own pool of carbamoyl phosphate","No, because all carbamoyl phosphate comes from CPS I","No, because pyrimidines are made from urea","Yes, because pyrimidines don't need carbamoyl phosphate"],ans:0,
+opts:["Yes, because pyrimidine synthesis uses CPS II in the cytosol, with its own carbamoyl phosphate","No, because all carbamoyl phosphate comes from CPS I in the mitochondria","No, because pyrimidines are made from the urea that CPS I starts to build","Yes, because pyrimidine synthesis doesn't need carbamoyl phosphate at all"],ans:0,
 exp:"CPS II, in the cytosol, is a different enzyme from mitochondrial CPS I. The separate compartments give each process its own pool of carbamoyl phosphate."},
 {id:"m7d06",lo:"7.4",src:"L4",ref:"m7-pyr",type:"mc",kind:"calc",inv:["m7-pyr.c2"],fixed:true,
 stem:"How many ATP does carbamoyl phosphate synthetase II use to make 8 carbamoyl phosphate for pyrimidine synthesis?",
@@ -2137,7 +2185,7 @@ opts:["I: mitochondria, ammonia, urea cycle. II: cytosol, glutamine, pyrimidine 
 exp:"CPS I is the mitochondrial urea cycle enzyme, using ammonia. CPS II works in the cytosol with glutamine to start pyrimidine synthesis."},
 {id:"m7d20",lo:"7.4",src:"L4",ref:"m7-pvp",type:"mc",kind:"why",inv:["m7-pvp.c1","m7-pyr.c7"],
 stem:"Purine and pyrimidine rings are built in a different order. Why does a shortage of PRPP still slow both?",
-opts:["Purines are built on PRPP, and the pyrimidine ring has to bind PRPP to become UMP","PRPP is the precursor amino acid for both","Both rings are made from PRPP's phosphates","PRPP is only used for salvage"],ans:0,
+opts:["Purines are built on PRPP, and the pyrimidine ring has to bind PRPP to become UMP","PRPP is the precursor amino acid for both, attached at step 2 of each pathway","Both rings are made from PRPP's phosphates, which are released as the ring closes","PRPP carries the carbons from tetrahydrofolate into both kinds of rings"],ans:0,
 exp:"Both get their ribose from PRPP. Purines are built on it, and orotate binds it to form UMP, so PRPP control affects both."},
 {id:"m7d21",lo:"7.4",src:"L4",ref:"m7-pyr",type:"mc",kind:"ex",inv:["m7-pyr.c2"],t:["best"],
 stem:"Which of these best describes where carbamoyl phosphate synthetase II works?",
@@ -2146,7 +2194,47 @@ exp:"CPS II works in the cytosol. CPS I is the one in the mitochondria."}
 ],
 
 // Drills: les = lessons whose missed questions link to the drill; every text a tool shows carries inv (build-time only).
-drills:[]
+drills:[
+{id:"m7d1",lo:"7.2",kind:"tool",tool:"ppp",title:"What the pentose phosphate pathway makes",les:["m7-ppp","m7-ox","m7-nonox"],
+intro:"Pick what the cell needs.",
+lab:{g6p:"3 Glucose-6-phosphate",pg:"3 6-Phosphogluconate",ru:"3 Ribulose-5-phosphate",r5p:"3 Ribose-|5-phosphate",f6p:"2 F6P + 1 G3P",nuc:"Nucleotides",gly:"Glycolysis",
+  enz:["G6P dehydrogenase","6-phosphogluconate|dehydrogenase","ribose-5-phosphate|ketoisomerase","transketolase,|transaldolase"],nadp:"3 NADP⁺",nadph:"3 NADPH",co2:"3 CO₂",ox:"OXIDATIVE",nonox:"NON-OXIDATIVE"},
+tally:[{k:"nadph",n:"NADPH made"},{k:"co2",n:"CO₂ released"},{k:"r5p",n:"R5P kept"}],
+start:{t:"Three glucose-6-phosphate give rise to three CO₂ and three pentoses. The pentoses go on to nucleotide synthesis or are rearranged into intermediates of glycolysis.",inv:"m7-ppp.c4"},
+modes:[
+{n:"Cell needs ribose",br:"r5p",use:{nadph:"6",co2:"3",r5p:"3"},t:"Dividing cells, such as bone marrow, copy their DNA, which takes ribose. The oxidative phase makes 2 NADPH and 1 CO₂ per glucose-6-phosphate, and ribose-5-phosphate ketoisomerase turns the pentoses into ribose-5-phosphate for nucleotide synthesis.",inv:["m7-ppp.c3","m7-ox.c1","m7-nonox.c1"]},
+{n:"Cell needs NADPH",br:"f6p",use:{nadph:"6",co2:"3",r5p:"0"},t:"Fat-making cells, such as liver and adipose, need NADPH far more than nucleotides. The oxidative phase runs the same way; then transketolase, transaldolase and transketolase turn 3 C₅ into 2 C₆ + C₃, two fructose-6-phosphate and one glyceraldehyde-3-phosphate, for glycolysis.",inv:["m7-ppp.c3","m7-ox.c1","m7-nonox.c2","m7-nonox.c3","m7-nonox.c4"]}
+]},
+{id:"m7d2",lo:"7.4",kind:"tool",tool:"pick2",title:"Building purines and pyrimidines",les:["m7-pur","m7-pyr","m7-pvp"],
+intro:"Pick one, then step through with Next.",
+views:[
+{n:"Purine",cx:250,pitch:96,vcomp:true,
+rows:[{n:"Ribose-5-phosphate"},{n:"PRPP"},{n:"IMP"},{n:"AMP and GMP"}],
+enz:{0:"PRPP synthetase",1:"10 steps"},
+side:{0:[{t:"ATP",dir:"in",inv:"m7-pur.c3"}],1:[{t:"Glutamine",dir:"in",inv:"m7-pur.c2"},{t:"Glycine",dir:"in",inv:"m7-pur.c4"},{t:"Tetrahydrofolate",dir:"in",inv:"m7-pur.c4"}],2:[{t:"Aspartate (AMP)",dir:"in",inv:"m7-pur.c5"},{t:"Glutamine (GMP)",dir:"in",inv:"m7-pur.c5"}]},
+comp:[{n:"Ring built on the ribose",a:0,b:2}],
+stages:[{n:"Activate the ribose",a:0,b:0},{n:"Build the ring",a:1,b:1},{n:"AMP and GMP",a:2,b:2}],
+tally:[],
+start:{t:"Purines are built right on the ribose. De novo synthesis needs amino acids, ribose, CO₂ and NH₃.",inv:["m7-pvp.c1","m7-pur.c2"]},
+steps:[
+{t:"PRPP synthetase transfers two phosphoryl groups from ATP to ribose-5-phosphate, forming PRPP. This starts the de novo pathway.",inv:"m7-pur.c3"},
+{t:"Ten steps later a purine ring is formed on the ribose: inosinate (IMP), the precursor of the other purines. Glutamine provides the amino groups, glycine is the precursor for all purines, and tetrahydrofolate contributes the carbons.",inv:["m7-pur.c4","m7-pur.c2"]},
+{t:"IMP + aspartate, using GTP, forms AMP. IMP + glutamine, using ATP, forms GMP.",inv:"m7-pur.c5"}]},
+{n:"Pyrimidine",cx:250,pitch:80,vcomp:true,
+rows:[{n:"Glutamine + HCO₃⁻"},{n:"Carbamoyl phosphate"},{n:"Orotate"},{n:"UMP"},{n:"CTP"}],
+enz:{0:"carbamoyl phosphate|synthetase II",1:"5 steps",3:"via UDP, UTP"},
+side:{0:[{t:"2 ATP",dir:"in",inv:"m7-pyr.c2"}],1:[{t:"Aspartate",dir:"in",inv:"m7-pyr.c3"}],2:[{t:"PRPP",dir:"in",inv:["m7-pyr.c1","m7-pyr.c3"]}],3:[{t:"Glutamine",dir:"in",inv:"m7-pyr.c4"}]},
+comp:[{n:"Ring first",a:0,b:1},{n:"Then onto PRPP",a:2,b:3}],
+stages:[{n:"Carbamoyl phosphate",a:0,b:0},{n:"Build the ring",a:1,b:1},{n:"Onto the ribose",a:2,b:2},{n:"CTP",a:3,b:3}],
+tally:[],
+start:{t:"Pyrimidines build the ring first and then add it to the ribose (PRPP).",inv:"m7-pyr.c1"},
+steps:[
+{t:"Carbamoyl phosphate synthetase II, in the cytosol, makes carbamoyl phosphate from glutamine, bicarbonate and 2 ATP. It is a different enzyme from carbamoyl phosphate synthetase I of the urea cycle.",inv:"m7-pyr.c2"},
+{t:"Aspartate, the precursor for all pyrimidines, is added, and five steps later the ring, orotate, is formed.",inv:"m7-pyr.c3"},
+{t:"Orotate binds PRPP to form uridine monophosphate (UMP), the precursor of the other pyrimidines.",inv:"m7-pyr.c3"},
+{t:"UMP becomes UDP and then UTP. CTP is formed from UTP by adding glutamine, with ATP.",inv:["m7-pyr.c3","m7-pyr.c4"]}]}
+]}
+]
 });
 
 // Study-guide highlight: must appear verbatim (tags stripped) inside one p, li or tr of the question's ref lesson.
@@ -3169,7 +3257,7 @@ TOOLS.etc=function(){
   upd();return w;
 };
 
-// ===== M4/M5 drill tools =====
+// ===== drill tools (Exam 2's, kept; Exam 3 uses ladder and the tools after it) =====
 // A tool takes its drill entry d. Every line of text it shows comes from d with an inv ref (tests/validate_inv.js checks them).
 // gsrc: the lecture's glucose-source graph (same drawing as q_gsrc in gen_figs.py) with a time cursor.
 // d.curves=[{t,inv}] x3, d.phases=[{to,state,t,inv}] (to in hours, last null), d.gauge={t,inv} (full to 2 h, empty at 24 h).
@@ -3369,43 +3457,146 @@ TOOLS.fats=function(d){
   pick(0);return w;
 };
 
-// chol: q_chol's ladder (2 acetyl CoA to cholesterol). Next/Back move one arrow at a time; the compartment bracket, the
-// lecture's step bracket and the ATP / CO2 / NADPH cells follow the current arrow. Carbon counts appear only where d gives one.
-// d.rows=[{n,c?}] x8, d.enz={arrow:name}, d.comp/d.stages=[{n,a,b}] (first/last arrow), d.tally=[{k,n}],
-// d.start={t,inv}, d.steps=[{t,inv,use?:{k:label}}] x7.
-TOOLS.chol=function(d){
-  const p=56,cx=250,n=d.rows.length-1,H=30+n*p+26,A=C3.acc,F=C3.fg,M=C3.mut;
+// ladder: a step-through pathway (Exam 2's chol drill, generalized). Next/Back move one arrow at a time; the compartment
+// bracket, the step bracket and the tally cells follow the current arrow. Cells light only on the arrow that uses them
+// (they are not running totals). Carbon/other pills appear only where d gives one.
+// d.rows=[{n,c?}], d.enz={arrow:name} ("|" breaks a line), d.comp/d.stages=[{n,a,b,l?}] (first/last arrow; l = bracket
+// label, default the stage number), d.tally=[{k,n}], d.start={t,inv}, d.steps=[{t,inv,use?:{k:label}}] (one per arrow).
+// Options: d.cx, d.pitch; d.side={arrow:[{t,dir:"in"|"out"}]} (in comes from the left, out leaves to the right);
+// d.back={row,arrow,t?} a dashed return from a row's left edge to that arrow's "in" label (lit with the last arrow);
+// d.line=true draws a dashed line where one compartment ends and the next begins.
+TOOLS.ladder=function(d){
+  const p=d.pitch||56,cx=d.cx||250,n=d.rows.length-1,H=30+n*p+26,A=C3.acc,F=C3.fg,M=C3.mut,G=C3.gry;
+  const BL=d.vcomp?40:d.side||d.back?72:128;   // left bracket x: further out when side labels need the room; vcomp writes its labels upright
   let g=`<svg viewBox="0 0 480 ${H}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="16"><rect width="480" height="${H}" fill="#fff"/>`;
-  g+=`<defs>${[["f",F,7],["a",A,4.4]].map(([i,c,z])=>`<marker id="chm${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${z}" markerHeight="${z}" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("")}</defs>`;
-  d.rows.forEach((r,i)=>{const y=30+i*p;g+=`<g class="chr" data-i="${i}">`+svgT(cx,y,r.n,` text-anchor="middle" font-weight="600" fill="${F}"`);
+  g+=`<defs>${[["f",F,7],["a",A,4.4],["s",M,6],["t",A,6]].map(([i,c,z])=>`<marker id="chm${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${z}" markerHeight="${z}" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("")}</defs>`;
+  const ay=i=>{const y1=30+i*p+9,y2=30+i*p+p-20;return [y1,y2,(y1+y2)/2];};
+  if(d.line)d.comp.slice(1).forEach(c=>{const y=30+c.a*p+9;g+=`<line x1="${BL+(d.back?26:14)}" y1="${y}" x2="436" y2="${y}" stroke="${G}" stroke-width="1.3" stroke-dasharray="6 5"/>`;});
+  d.rows.forEach((r,i)=>{const y=30+i*p;g+=`<g class="chr" data-i="${i}"><rect x="${cx-78}" y="${y-18}" width="156" height="25" fill="#fff"/>`+svgT(cx,y,r.n,` text-anchor="middle" font-weight="600" fill="${F}"`);
     if(r.c)g+=`<g class="chc" style="display:none"><rect x="${cx+(r.n.length>12?100:52)}" y="${y-15}" width="44" height="21" rx="10" fill="${C3.soft}" stroke="${A}"/>`+svgT(cx+(r.n.length>12?122:74),y,r.c,` text-anchor="middle" fill="${A}" font-size="13" font-weight="700"`)+`</g>`;
     g+=`</g>`;
-    if(i<n){const y1=y+9,y2=y+p-20;g+=`<g class="cha" data-i="${i}"><line x1="${cx}" y1="${y1}" x2="${cx}" y2="${y2}" stroke="${F}" stroke-width="2" marker-end="url(#chmf)"/>`;
-      if(d.enz[i])g+=svgT(cx+16,(y1+y2)/2+5,d.enz[i],` fill="${A}" font-size="15"`);g+=`</g>`;}});
+    if(i<n){const [y1,y2,ym]=ay(i);g+=`<g class="cha" data-i="${i}"><line x1="${cx}" y1="${y1}" x2="${cx}" y2="${y2}" stroke="${F}" stroke-width="2" marker-end="url(#chmf)"/>`;
+      if(d.enz[i]){const ls=d.enz[i].split("|");ls.forEach((l,j)=>{g+=svgT(cx+16,ym+5+(j-(ls.length-1)/2)*17,l,` class="che" fill="${A}" font-size="15"`);});}
+      // several labels on one side stack 20 apart around the arrow's middle
+      const sds=(d.side||{})[i]||[],cnt={in:sds.filter(x=>x.dir==="in").length,out:sds.filter(x=>x.dir!=="in").length},seen={in:0,out:0};
+      sds.forEach(sd=>{const dr=sd.dir==="in"?"in":"out",o=(seen[dr]++-(cnt[dr]-1)/2)*20,y=ym+o;
+        if(dr==="in")g+=`<path class="chsd" d="M${cx-44} ${y+4} Q${cx-8} ${y+4} ${cx-3} ${ym-9+o*.35}" fill="none" stroke="${M}" stroke-width="1.6" marker-end="url(#chms)"/>`+svgT(cx-49,y+9,sd.t,` class="chst" text-anchor="end" fill="${M}" font-size="15"`);
+        else g+=`<path class="chsd" d="M${cx+3} ${ym-6+o*.35} Q${cx+8} ${y+8} ${cx+44} ${y+8}" fill="none" stroke="${M}" stroke-width="1.6" marker-end="url(#chms)"/>`+svgT(cx+49,y+13,sd.t,` class="chst" fill="${M}" font-size="15"`);});
+      g+=`</g>`;}});
+  if(d.back){const yr=30+d.back.row*p-5,ym=ay(d.back.arrow)[2]+4,xr=cx-78-4,xv=BL+16;
+    g+=`<g class="chb"><path d="M${xr} ${yr} H${xv} V${ym} H${xv+8}" fill="none" stroke="${M}" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#chms)"/></g>`;}
   const br=(a,b,x,dir,cls,lab,anc)=>{const y1=30+a*p+6,y2=30+b*p+p-17,ym=(y1+y2)/2;
     return `<g class="${cls}"><path d="M${x+8*dir} ${y1} H${x} V${y2} H${x+8*dir}" fill="none" stroke="${M}" stroke-width="1.5"/>`+svgT(x-8*dir,ym+5,lab,` text-anchor="${anc}" fill="${M}" font-weight="700" font-size="14"`)+`</g>`;};
-  d.comp.forEach(c=>{g+=br(c.a,c.b,128,1,"chk",c.n,"end");});
-  d.stages.forEach((s,i)=>{g+=br(s.a,s.b,446,-1,"chs",String(i+1),"start");});
+  d.comp.forEach(c=>{if(!d.vcomp){g+=br(c.a,c.b,BL,1,"chk",c.n,"end");return;}
+    const y1=30+c.a*p+6,y2=30+c.b*p+p-17,ym=(y1+y2)/2;
+    g+=`<g class="chk"><path d="M${BL+8} ${y1} H${BL} V${y2} H${BL+8}" fill="none" stroke="${M}" stroke-width="1.5"/><text x="${BL-10}" y="${ym}" transform="rotate(-90 ${BL-10} ${ym})" text-anchor="middle" fill="${M}" font-weight="700" font-size="14">${c.n}</text></g>`;});
+  d.stages.forEach((s,i)=>{g+=br(s.a,s.b,446,-1,"chs",s.l||String(i+1),"start");});
   g+=`</svg>`;
   const w=h("div",{class:"hh chl"}),pic=h("div",{class:"fig",html:g}),svg=pic.querySelector("svg");
-  const head=h("div",{class:"sm"}),out=h("div",{class:"out"}),tal=h("div",{class:"tal"});
+  const head=h("div",{class:"sm"}),out=h("div",{class:"out"}),tal=h("div",{class:"tal",style:`grid-template-columns:repeat(${d.tally.length},1fr)`});
   const cells=d.tally.map(t=>{const v=h("b",null,"–"),c=h("div",null,v,t.n);tal.append(c);return [t.k,c,v];});
   const back=h("button",{class:"btn",type:"button",onclick:()=>show(k-1)},"Back"),next=h("button",{class:"btn pri",type:"button",onclick:()=>show(k<n?k+1:0)},"Next");
-  w.append(pic,h("div",{class:"row"},back,next),head,tal,out);
+  w.append(pic,h("div",{class:"row"},back,next),head,d.tally.length?tal:"",out);
   let k=0;
   const inR=(o,i)=>i>=o.a&&i<=o.b;
   function show(j){k=j;const a=k-1,st=a>=0?d.steps[a]:null,use=st&&st.use||{};
     svg.querySelectorAll(".chr").forEach(e=>{const i=+e.dataset.i;e.style.opacity=i<=k?1:.25;const t=e.querySelector("text");t.setAttribute("fill",i===k&&k>0?A:F);
       const c=e.querySelector(".chc");if(c)c.style.display=i<=k?"":"none";});
     svg.querySelectorAll(".cha").forEach(e=>{const i=+e.dataset.i,on=i===a,l=e.querySelector("line");e.style.opacity=i<k?1:.25;
-      l.setAttribute("stroke",on?A:F);l.setAttribute("stroke-width",on?3.2:2);l.setAttribute("marker-end",`url(#chm${on?"a":"f"})`);});
+      l.setAttribute("stroke",on?A:F);l.setAttribute("stroke-width",on?3.2:2);l.setAttribute("marker-end",`url(#chm${on?"a":"f"})`);
+      e.querySelectorAll(".chst").forEach(t=>{t.setAttribute("fill",on?A:M);t.setAttribute("font-weight",on?"700":"400");});
+      e.querySelectorAll(".chsd").forEach(x=>{x.setAttribute("stroke",on?A:M);x.setAttribute("marker-end",`url(#chm${on?"t":"s"})`);});});
+    const bk=svg.querySelector(".chb");if(bk){const on=a===n-1;bk.style.opacity=on?1:.25;bk.querySelector("path").setAttribute("stroke",on?A:M);bk.querySelector("path").setAttribute("marker-end",`url(#chm${on?"t":"s"})`);
+      if(on)svg.querySelectorAll(`.cha[data-i="${d.back.arrow}"]`).forEach(e=>{e.style.opacity=1;e.querySelectorAll(".chst").forEach(t=>{t.setAttribute("fill",A);t.setAttribute("font-weight","700");});});}
     const ci=a<0?0:d.comp.findIndex(c=>inR(c,a)),si=a<0?-1:d.stages.findIndex(s=>inR(s,a));
     const hi=(sel,idx)=>svg.querySelectorAll(sel).forEach((e,i)=>{const on=i===idx;e.querySelector("path").setAttribute("stroke",on?A:C3.gry);e.querySelector("path").setAttribute("stroke-width",on?2.6:1.5);e.querySelector("text").setAttribute("fill",on?A:C3.gry);});
     hi(".chk",ci);hi(".chs",si);
-    head.innerHTML="";if(si>=0)head.append(h("b",null,(si+1)+". "+d.stages[si].n),h("span",{class:"mut"}," · "+d.comp[ci].n));else head.append(h("b",null,d.comp[0].n));
+    head.innerHTML="";if(si>=0)head.append(h("b",null,(d.stages[si].l||si+1)+". "+d.stages[si].n),h("span",{class:"mut"}," · "+d.comp[ci].n));else head.append(h("b",null,d.comp[0].n));
     cells.forEach(([key,c,v])=>{const on=key in use;c.classList.toggle("full",on);v.textContent=on?use[key]:"–";});
     out.textContent=st?st.t:d.start.t;back.disabled=k===0;next.textContent=k<n?"Next":"Start over";}
   show(0);return w;
+};
+
+// pick2: one toggle over two ladders (d.views=[{n, ...ladder fields}]); switching starts the chosen one from the top.
+TOOLS.pick2=function(d){
+  const w=h("div"),seg=h("div",{class:"seg",role:"group",style:"margin:4px 0 0"}),slot=h("div");
+  const btn=d.views.map((v,i)=>{const b=h("button",{class:"btn",type:"button","aria-pressed":"false",onclick:()=>pick(i)},v.n);seg.append(b);return b;});
+  w.append(seg,slot);
+  function pick(i){btn.forEach((b,j)=>{b.classList.toggle("pri",j===i);b.setAttribute("aria-pressed",j===i);});slot.innerHTML="";slot.append(TOOLS.ladder(d.views[i]));}
+  pick(0);return w;
+};
+
+// gk: where each amino acid's carbon skeleton enters. Tap an amino acid (Exam 2's regs pattern): the entry points
+// its skeleton forms light up, with the glucose route in blue and the fatty acid / ketone body route in amber.
+// d.lab={pyr,pc,cac,oaa,suc,fum,acoa,aacoa,gng,glc,ket,keto} ("|" breaks a line), d.aa=[{n,ent:[...],t,inv}],
+// ent from pyr, cac (the cycle as a whole), suc, fum, acoa, aacoa.
+TOOLS.gk=function(d){
+  const L=d.lab,F=C3.fg,M=C3.mut,G=C3.acc,K="#a15c07",GL=["pyr","cac","suc","fum"];
+  const t=(x,y,s,a)=>s.split("|").map((l,j,all)=>svgT(x,y+(j-(all.length-1)/2)*18,l,a)).join("");
+  const mk=[["f",F],["g",G],["k",K]].map(([i,c])=>`<marker id="gk${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("");
+  const nd=(k,x,y,s)=>t(x,y,s,` class="gk-n" data-k="${k}" text-anchor="middle" font-weight="600" fill="${F}"`);
+  const ar=(k,x1,y1,x2,y2)=>`<line class="gk-a" data-r="${k}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${F}" stroke-width="2" marker-end="url(#gkf)"/>`;
+  let g=`<svg viewBox="0 0 480 350" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="16"><rect width="480" height="350" fill="#fff"/><defs>${mk}</defs>`;
+  g+=`<rect class="gk-b" data-k="cac" x="24" y="82" width="230" height="180" rx="14" fill="#fff" stroke="${C3.gry}" stroke-width="1.6"/>`;
+  g+=`<rect class="gk-b" data-k="ket" x="296" y="82" width="168" height="112" rx="14" fill="#fff" stroke="${C3.gry}" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+  g+=nd("pyr",139,36,L.pyr)+ar("p",139,46,139,102)+svgT(150,70,L.pc,` fill="${M}" font-size="13"`);
+  g+=nd("oaa",139,124,L.oaa)+nd("suc",139,170,L.suc)+nd("fum",139,212,L.fum)+svgT(139,250,L.cac,` text-anchor="middle" fill="${M}" font-size="13" font-weight="700"`);
+  g+=nd("acoa",380,122,L.acoa)+nd("aacoa",380,164,L.aacoa);
+  g+=ar("g",139,264,139,302)+svgT(154,288,L.gng,` fill="${M}" font-size="13"`)+nd("glc",139,326,L.glc);
+  g+=ar("k",380,196,380,272)+t(370,234,L.keto,` text-anchor="end" fill="${M}" font-size="13"`)+nd("ket",380,304,L.ket)+`</svg>`;
+  const w=h("div",{class:"hh gk"}),pic=h("div",{class:"fig",html:g}),svg=pic.querySelector("svg"),out=h("div",{class:"out"}),seg=h("div",{class:"row pills",role:"group"});
+  const btn=d.aa.map((a,i)=>{const b=h("button",{class:"btn sm",type:"button","aria-pressed":"false",onclick:()=>pick(i)},a.n);seg.append(b);return b;});
+  w.append(pic,seg,out);
+  function pick(i){const a=d.aa[i],en=new Set(a.ent),gl=a.ent.some(k=>GL.includes(k)),kt=a.ent.some(k=>!GL.includes(k));
+    btn.forEach((b,j)=>{b.classList.toggle("pri",j===i);b.setAttribute("aria-pressed",j===i);});
+    svg.querySelectorAll(".gk-n").forEach(n=>{const k=n.dataset.k,on=en.has(k)||(k==="glc"&&gl)||(k==="ket"&&kt)||(k==="oaa"&&gl);
+      n.setAttribute("fill",on?(GL.includes(k)||k==="glc"||k==="oaa"?G:K):F);n.setAttribute("font-weight",on?"800":"600");n.style.opacity=on?1:.45;});
+    svg.querySelectorAll(".gk-b").forEach(b=>{const on=b.dataset.k==="cac"?gl:kt,c=b.dataset.k==="cac"?G:K;b.setAttribute("stroke",on?c:C3.gry);b.setAttribute("stroke-width",on?2.6:1.6);});
+    svg.querySelectorAll(".gk-a").forEach(l=>{const r=l.dataset.r,on=r==="p"?en.has("pyr"):r==="g"?gl:kt,c=r==="k"?"k":"g";
+      l.setAttribute("stroke",on?(c==="g"?G:K):C3.gry);l.setAttribute("stroke-width",on?3:2);l.setAttribute("marker-end",`url(#gk${on?c:"f"})`);});
+    out.innerHTML="";out.append(h("b",null,a.n+". "),a.t);}
+  out.textContent=d.start.t;return w;
+};
+
+// ppp: q_ppp's oxidative ladder (G6P -> 6-phosphogluconate -> ribulose 5-P) with the two non-oxidative branches under it.
+// One toggle (Exam 2's bypass pattern): the chosen branch lights, the other fades, and the cells show what 3 G6P give.
+// d.lab={g6p,pg,ru,r5p,f6p,nuc,gly,enz:[ox1,ox2,iso,shuf],nadp,nadph,co2,ox,nonox} ("|" breaks a line),
+// d.tally=[{k,n}], d.start={t,inv}, d.modes=[{n,br:"r5p"|"f6p",use:{k:v},t,inv}].
+TOOLS.ppp=function(d){
+  const L=d.lab,F=C3.fg,M=C3.mut,A=C3.acc,x=230,ys=[40,140,250],XL=105,XR=360,YT=362,YE=440;
+  const t=(x,y,s,a)=>s.split("|").map((l,j,all)=>svgT(x,y+(j-(all.length-1)/2)*16,l,a)).join("");
+  const mk=[["f",F,7],["s",M,6],["a",A,7]].map(([i,c,z])=>`<marker id="pp${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${z}" markerHeight="${z}" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("");
+  const ar=(x1,y1,x2,y2,cls="pp-a")=>`<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${F}" stroke-width="2" marker-end="url(#ppf)"/>`;
+  const cv=(dd)=>`<path class="pp-s" d="${dd}" fill="none" stroke="${M}" stroke-width="1.5" marker-end="url(#pps)"/>`;
+  const nd=(x,y,s,cls="")=>t(x,y,s,` class="pp-n${cls}" text-anchor="middle" font-weight="600" fill="${F}"`);
+  let g=`<svg viewBox="0 0 480 460" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="16"><rect width="480" height="460" fill="#fff"/><defs>${mk}</defs>`;
+  // oxidative phase
+  let ox=`<g class="pp-g" data-g="ox">`+nd(x,ys[0],L.g6p)+nd(x,ys[1],L.pg)+nd(x,ys[2],L.ru);
+  [0,1].forEach(i=>{const y0=ys[i]+12,y1=ys[i+1]-26,ym=(y0+y1)/2;ox+=ar(x,y0,x,y1)+t(x+16,ym+5-(i?10:0),L.enz[i],` class="pp-e" fill="${A}" font-size="15"`);
+    ox+=cv(`M${x-56} ${y0+10} Q${x-14} ${y0+16} ${x-4} ${ym-2}`)+svgT(x-60,y0+16,L.nadp,` class="pp-t" text-anchor="end" fill="${M}" font-size="15"`);
+    ox+=cv(`M${x-4} ${ym+4} Q${x-14} ${y1-14} ${x-56} ${y1-8}`)+svgT(x-60,y1-4,L.nadph,` class="pp-t" text-anchor="end" fill="${M}" font-size="15"`);
+    if(i===1)ox+=cv(`M${x+4} ${ym+10} Q${x+12} ${y1-2} ${x+50} ${y1-2}`)+svgT(x+55,y1+3,L.co2,` class="pp-t" fill="${M}" font-size="15"`);});
+  ox+=`</g>`;
+  const yl=ys[2]+16;
+  g+=`<line x1="8" y1="${yl}" x2="472" y2="${yl}" stroke="${C3.gry}" stroke-width="1.3" stroke-dasharray="6 5"/>`+svgT(472,yl-8,L.ox,` text-anchor="end" fill="${M}" font-size="12" font-weight="700"`)+svgT(472,yl+18,L.nonox,` text-anchor="end" fill="${M}" font-size="12" font-weight="700"`);
+  // the two branches
+  const br=(k,xe,lab,end,enz,anc,ex)=>`<g class="pp-g" data-g="${k}">`+ar(x+(xe<x?-14:14),yl+6,xe+(xe<x?14:-14),YT-24)+t(ex,yl+40,enz,` class="pp-e" text-anchor="${anc}" fill="${A}" font-size="13"`)+
+    nd(xe,YT,lab)+ar(xe,YT+(lab.includes("|")?22:12),xe,YE-24)+nd(xe,YE,end)+`</g>`;
+  g+=ox+br("r5p",XL,L.r5p,L.nuc,L.enz[2],"end",XL+43)+br("f6p",XR,L.f6p,L.gly,L.enz[3],"start",XR-42)+`</svg>`;
+  const w=h("div",{class:"hh pp"}),pic=h("div",{class:"fig",html:g}),svg=pic.querySelector("svg"),out=h("div",{class:"out"});
+  const seg=h("div",{class:"seg",role:"group"}),tal=h("div",{class:"tal",style:`grid-template-columns:repeat(${d.tally.length},1fr)`});
+  const cells=d.tally.map(c=>{const v=h("b",null,"–"),e=h("div",null,v,c.n);tal.append(e);return [c.k,e,v];});
+  const btn=d.modes.map((m,i)=>{const b=h("button",{class:"btn",type:"button","aria-pressed":"false",onclick:()=>pick(i)},m.n);seg.append(b);return b;});
+  w.append(pic,h("div",{class:"row"},seg),tal,out);
+  function pick(i){const m=i<0?null:d.modes[i];
+    btn.forEach((b,j)=>{b.classList.toggle("pri",j===i);b.setAttribute("aria-pressed",j===i);});
+    svg.querySelectorAll(".pp-g").forEach(gr=>{const k=gr.dataset.g,on=m&&(k==="ox"||k===m.br),off=m&&!on;gr.style.opacity=off?.2:1;
+      gr.querySelectorAll(".pp-a").forEach(l=>{l.setAttribute("stroke",on?A:F);l.setAttribute("stroke-width",on?2.6:2);l.setAttribute("marker-end",`url(#pp${on?"a":"f"})`);});
+      gr.querySelectorAll(".pp-n").forEach(n=>n.setAttribute("fill",on&&k!=="ox"?A:F));
+      gr.querySelectorAll(".pp-t").forEach(n=>{n.setAttribute("fill",on?A:M);n.setAttribute("font-weight",on?"700":"400");});});
+    cells.forEach(([k,e,v])=>{const on=!!(m&&k in m.use);e.classList.toggle("full",on&&m.use[k]!=="0");v.textContent=on?m.use[k]:"–";});
+    out.innerHTML="";if(m)out.append(h("b",null,m.n+". "),m.t);else out.textContent=d.start.t;}
+  pick(-1);return w;
 };
 
 // lpc: q_lpc's circuit (intestine, liver, tissues). Step lights one lipoprotein's route and draws it in; Play steps on its own.
@@ -3475,10 +3666,18 @@ tabs.mock={cleanup(){if(timerId){clearInterval(timerId);timerId=null;}},render()
   if(hist.length){const ch=h("button",{class:"btn link sm",type:"button",onclick(){if(!ch.dataset.arm){ch.dataset.arm="1";ch.textContent="Tap again to clear history";setTimeout(()=>{if(ch.isConnected){delete ch.dataset.arm;ch.textContent="Clear mock history";}},3000);return;}S.hist=[];S.mocks=0;save();go("mock");}},"Clear mock history");main.append(h("p",{class:"sm"},ch,h("span",{class:"mut"}," Question answers stay.")));}
   main.append(hist.length?h("div",{class:"tw"},h("table",null,h("tr",null,h("th",null,"#"),h("th",null,"Date"),h("th",null,"Score")),hist.slice().reverse().map(x=>h("tr",null,h("td",null,x.n),h("td",null,new Date(x.d).toLocaleDateString()),h("td",null,x.s+" / "+x.of))))):h("p",{class:"mut sm"},"None yet."));
 }};
-// Mix per mock: 40% figure, 40% example/application, 20% why (25 -> 10/10/5, 10 -> 4/4/2), each kind split evenly
-// across the chosen modules. Within a module and kind: unseen first (spread across LOs), then oldest answered.
-// Short pools spill to the other module, then to the other kinds.
-const KINDS=["fig","ex","why"];
+// Mix per mock, from the bank's planned shares (35/27/18/12/8): 25 -> 9 ex / 7 scn / 4 calc / 3 why / 2 fig,
+// 10 -> 3/3/2/1/1 (largest remainder, ties in KINDS order). Each kind is split across the chosen modules; the odd
+// question goes to M6 on odd-numbered mocks and to M7 on even ones (25 -> 13/12, then 12/13).
+// Within a module and kind: unseen first (spread across LOs), then oldest answered. Beyond-lecture questions count
+// like any other. Short pools spill to the other module, then to the other kinds.
+const KINDS=["ex","scn","calc","why","fig"],KSHARE={ex:35,scn:27,calc:18,why:12,fig:8};
+function mockMix(n){
+  const raw=KINDS.map(k=>n*KSHARE[k]/100),want=Object.fromEntries(KINDS.map((k,i)=>[k,Math.floor(raw[i])]));
+  let left=n-KINDS.reduce((a,k)=>a+want[k],0);
+  KINDS.map((k,i)=>[k,raw[i]-want[k],i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).forEach(([k])=>{if(left>0){want[k]++;left--;}});
+  return want;
+}
 function buildMock(mods,len){
   const age=q=>{const r=S.q[q.id];return r?r.t:0;};
   const all=Q.filter(q=>mods.includes(q.mod));const n=Math.min(len,all.length);
@@ -3489,9 +3688,9 @@ function buildMock(mods,len){
     return out.concat(seen);
   }
   const pool=new Map(mods.map(m=>[m,Object.fromEntries(KINDS.map(k=>[k,ordered(m.questions.filter(q=>q.kind===k))]))]));
-  const fig=Math.round(n*0.4),ex=Math.round(n*0.4),want={fig,ex,why:n-fig-ex};
-  // module targets: even split, the odd one to a random module
-  const target=new Map(),order=shuffle(mods);order.forEach((m,i)=>target.set(m,Math.floor(n/mods.length)+(i<n%mods.length?1:0)));
+  const want=mockMix(n);
+  // module targets: even split; the extra rotates through the modules in MODS order, one mock to the next
+  const target=new Map(),rot=S.mocks%mods.length,order=mods.slice(rot).concat(mods.slice(0,rot));order.forEach((m,i)=>target.set(m,Math.floor(n/mods.length)+(i<n%mods.length?1:0)));
   const got=new Map(mods.map(m=>[m,0])),picked=[];
   const take=(m,k)=>{const a=pool.get(m)[k];if(!a.length)return false;picked.push(a.shift());got.set(m,got.get(m)+1);return true;};
   const need=m=>target.get(m)-got.get(m);

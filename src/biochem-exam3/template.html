@@ -123,7 +123,7 @@ details.mod>summary{cursor:pointer;font-size:17px;font-weight:600;padding:8px 0}
 .hh .out{font-size:15px;margin:8px 0}
 .gs .gsrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.gs .gsrow>b{min-width:132px}
 .bp .seg{display:flex;gap:6px;flex-wrap:wrap}.bp .row{gap:8px}
-.rg .pills,.fa .pills{margin:6px 0}.rg .pills .btn{min-width:64px}.rg .out{min-height:44px}.fa .out{min-height:66px}.chl .tal{grid-template-columns:repeat(3,1fr)}.chl .out{min-height:66px}.chl .row{margin:6px 0}.lp .row{margin:6px 0}.lp .out{min-height:66px}
+.rg .pills,.fa .pills{margin:6px 0}.rg .pills .btn{min-width:64px}.rg .out{min-height:44px}.fa .out{min-height:66px}.chl .tal{grid-template-columns:repeat(3,1fr)}.pp .out{min-height:88px}.gk .pills{margin:6px 0;gap:6px}.gk .pills .btn{padding:4px 10px;font-size:14px;min-height:0}.gk .out{min-height:88px}.pp .row{margin:6px 0}.chl .out{min-height:66px}.chl .row{margin:6px 0}.lp .row{margin:6px 0}.lp .out{min-height:66px}
 .gs .src{display:flex;flex-wrap:wrap;gap:6px}.gs .src span{border:1px solid var(--line);border-radius:12px;padding:2px 9px;font-size:13px;color:var(--mut)}.gs .src span.on{color:#fff}
 .gs .gauge{flex:1;min-width:120px;max-width:260px;height:10px;border:1px solid var(--line);border-radius:5px;overflow:hidden}.gs .gauge i{display:block;height:100%;background:var(--acc)}
 .split{display:flex;height:26px;border-radius:5px;overflow:hidden;border:1px solid var(--line);font-size:13px}
@@ -1091,7 +1091,7 @@ TOOLS.etc=function(){
   upd();return w;
 };
 
-// ===== M4/M5 drill tools =====
+// ===== drill tools (Exam 2's, kept; Exam 3 uses ladder and the tools after it) =====
 // A tool takes its drill entry d. Every line of text it shows comes from d with an inv ref (tests/validate_inv.js checks them).
 // gsrc: the lecture's glucose-source graph (same drawing as q_gsrc in gen_figs.py) with a time cursor.
 // d.curves=[{t,inv}] x3, d.phases=[{to,state,t,inv}] (to in hours, last null), d.gauge={t,inv} (full to 2 h, empty at 24 h).
@@ -1291,43 +1291,146 @@ TOOLS.fats=function(d){
   pick(0);return w;
 };
 
-// chol: q_chol's ladder (2 acetyl CoA to cholesterol). Next/Back move one arrow at a time; the compartment bracket, the
-// lecture's step bracket and the ATP / CO2 / NADPH cells follow the current arrow. Carbon counts appear only where d gives one.
-// d.rows=[{n,c?}] x8, d.enz={arrow:name}, d.comp/d.stages=[{n,a,b}] (first/last arrow), d.tally=[{k,n}],
-// d.start={t,inv}, d.steps=[{t,inv,use?:{k:label}}] x7.
-TOOLS.chol=function(d){
-  const p=56,cx=250,n=d.rows.length-1,H=30+n*p+26,A=C3.acc,F=C3.fg,M=C3.mut;
+// ladder: a step-through pathway (Exam 2's chol drill, generalized). Next/Back move one arrow at a time; the compartment
+// bracket, the step bracket and the tally cells follow the current arrow. Cells light only on the arrow that uses them
+// (they are not running totals). Carbon/other pills appear only where d gives one.
+// d.rows=[{n,c?}], d.enz={arrow:name} ("|" breaks a line), d.comp/d.stages=[{n,a,b,l?}] (first/last arrow; l = bracket
+// label, default the stage number), d.tally=[{k,n}], d.start={t,inv}, d.steps=[{t,inv,use?:{k:label}}] (one per arrow).
+// Options: d.cx, d.pitch; d.side={arrow:[{t,dir:"in"|"out"}]} (in comes from the left, out leaves to the right);
+// d.back={row,arrow,t?} a dashed return from a row's left edge to that arrow's "in" label (lit with the last arrow);
+// d.line=true draws a dashed line where one compartment ends and the next begins.
+TOOLS.ladder=function(d){
+  const p=d.pitch||56,cx=d.cx||250,n=d.rows.length-1,H=30+n*p+26,A=C3.acc,F=C3.fg,M=C3.mut,G=C3.gry;
+  const BL=d.vcomp?40:d.side||d.back?72:128;   // left bracket x: further out when side labels need the room; vcomp writes its labels upright
   let g=`<svg viewBox="0 0 480 ${H}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="16"><rect width="480" height="${H}" fill="#fff"/>`;
-  g+=`<defs>${[["f",F,7],["a",A,4.4]].map(([i,c,z])=>`<marker id="chm${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${z}" markerHeight="${z}" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("")}</defs>`;
-  d.rows.forEach((r,i)=>{const y=30+i*p;g+=`<g class="chr" data-i="${i}">`+svgT(cx,y,r.n,` text-anchor="middle" font-weight="600" fill="${F}"`);
+  g+=`<defs>${[["f",F,7],["a",A,4.4],["s",M,6],["t",A,6]].map(([i,c,z])=>`<marker id="chm${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${z}" markerHeight="${z}" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("")}</defs>`;
+  const ay=i=>{const y1=30+i*p+9,y2=30+i*p+p-20;return [y1,y2,(y1+y2)/2];};
+  if(d.line)d.comp.slice(1).forEach(c=>{const y=30+c.a*p+9;g+=`<line x1="${BL+(d.back?26:14)}" y1="${y}" x2="436" y2="${y}" stroke="${G}" stroke-width="1.3" stroke-dasharray="6 5"/>`;});
+  d.rows.forEach((r,i)=>{const y=30+i*p;g+=`<g class="chr" data-i="${i}"><rect x="${cx-78}" y="${y-18}" width="156" height="25" fill="#fff"/>`+svgT(cx,y,r.n,` text-anchor="middle" font-weight="600" fill="${F}"`);
     if(r.c)g+=`<g class="chc" style="display:none"><rect x="${cx+(r.n.length>12?100:52)}" y="${y-15}" width="44" height="21" rx="10" fill="${C3.soft}" stroke="${A}"/>`+svgT(cx+(r.n.length>12?122:74),y,r.c,` text-anchor="middle" fill="${A}" font-size="13" font-weight="700"`)+`</g>`;
     g+=`</g>`;
-    if(i<n){const y1=y+9,y2=y+p-20;g+=`<g class="cha" data-i="${i}"><line x1="${cx}" y1="${y1}" x2="${cx}" y2="${y2}" stroke="${F}" stroke-width="2" marker-end="url(#chmf)"/>`;
-      if(d.enz[i])g+=svgT(cx+16,(y1+y2)/2+5,d.enz[i],` fill="${A}" font-size="15"`);g+=`</g>`;}});
+    if(i<n){const [y1,y2,ym]=ay(i);g+=`<g class="cha" data-i="${i}"><line x1="${cx}" y1="${y1}" x2="${cx}" y2="${y2}" stroke="${F}" stroke-width="2" marker-end="url(#chmf)"/>`;
+      if(d.enz[i]){const ls=d.enz[i].split("|");ls.forEach((l,j)=>{g+=svgT(cx+16,ym+5+(j-(ls.length-1)/2)*17,l,` class="che" fill="${A}" font-size="15"`);});}
+      // several labels on one side stack 20 apart around the arrow's middle
+      const sds=(d.side||{})[i]||[],cnt={in:sds.filter(x=>x.dir==="in").length,out:sds.filter(x=>x.dir!=="in").length},seen={in:0,out:0};
+      sds.forEach(sd=>{const dr=sd.dir==="in"?"in":"out",o=(seen[dr]++-(cnt[dr]-1)/2)*20,y=ym+o;
+        if(dr==="in")g+=`<path class="chsd" d="M${cx-44} ${y+4} Q${cx-8} ${y+4} ${cx-3} ${ym-9+o*.35}" fill="none" stroke="${M}" stroke-width="1.6" marker-end="url(#chms)"/>`+svgT(cx-49,y+9,sd.t,` class="chst" text-anchor="end" fill="${M}" font-size="15"`);
+        else g+=`<path class="chsd" d="M${cx+3} ${ym-6+o*.35} Q${cx+8} ${y+8} ${cx+44} ${y+8}" fill="none" stroke="${M}" stroke-width="1.6" marker-end="url(#chms)"/>`+svgT(cx+49,y+13,sd.t,` class="chst" fill="${M}" font-size="15"`);});
+      g+=`</g>`;}});
+  if(d.back){const yr=30+d.back.row*p-5,ym=ay(d.back.arrow)[2]+4,xr=cx-78-4,xv=BL+16;
+    g+=`<g class="chb"><path d="M${xr} ${yr} H${xv} V${ym} H${xv+8}" fill="none" stroke="${M}" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#chms)"/></g>`;}
   const br=(a,b,x,dir,cls,lab,anc)=>{const y1=30+a*p+6,y2=30+b*p+p-17,ym=(y1+y2)/2;
     return `<g class="${cls}"><path d="M${x+8*dir} ${y1} H${x} V${y2} H${x+8*dir}" fill="none" stroke="${M}" stroke-width="1.5"/>`+svgT(x-8*dir,ym+5,lab,` text-anchor="${anc}" fill="${M}" font-weight="700" font-size="14"`)+`</g>`;};
-  d.comp.forEach(c=>{g+=br(c.a,c.b,128,1,"chk",c.n,"end");});
-  d.stages.forEach((s,i)=>{g+=br(s.a,s.b,446,-1,"chs",String(i+1),"start");});
+  d.comp.forEach(c=>{if(!d.vcomp){g+=br(c.a,c.b,BL,1,"chk",c.n,"end");return;}
+    const y1=30+c.a*p+6,y2=30+c.b*p+p-17,ym=(y1+y2)/2;
+    g+=`<g class="chk"><path d="M${BL+8} ${y1} H${BL} V${y2} H${BL+8}" fill="none" stroke="${M}" stroke-width="1.5"/><text x="${BL-10}" y="${ym}" transform="rotate(-90 ${BL-10} ${ym})" text-anchor="middle" fill="${M}" font-weight="700" font-size="14">${c.n}</text></g>`;});
+  d.stages.forEach((s,i)=>{g+=br(s.a,s.b,446,-1,"chs",s.l||String(i+1),"start");});
   g+=`</svg>`;
   const w=h("div",{class:"hh chl"}),pic=h("div",{class:"fig",html:g}),svg=pic.querySelector("svg");
-  const head=h("div",{class:"sm"}),out=h("div",{class:"out"}),tal=h("div",{class:"tal"});
+  const head=h("div",{class:"sm"}),out=h("div",{class:"out"}),tal=h("div",{class:"tal",style:`grid-template-columns:repeat(${d.tally.length},1fr)`});
   const cells=d.tally.map(t=>{const v=h("b",null,"–"),c=h("div",null,v,t.n);tal.append(c);return [t.k,c,v];});
   const back=h("button",{class:"btn",type:"button",onclick:()=>show(k-1)},"Back"),next=h("button",{class:"btn pri",type:"button",onclick:()=>show(k<n?k+1:0)},"Next");
-  w.append(pic,h("div",{class:"row"},back,next),head,tal,out);
+  w.append(pic,h("div",{class:"row"},back,next),head,d.tally.length?tal:"",out);
   let k=0;
   const inR=(o,i)=>i>=o.a&&i<=o.b;
   function show(j){k=j;const a=k-1,st=a>=0?d.steps[a]:null,use=st&&st.use||{};
     svg.querySelectorAll(".chr").forEach(e=>{const i=+e.dataset.i;e.style.opacity=i<=k?1:.25;const t=e.querySelector("text");t.setAttribute("fill",i===k&&k>0?A:F);
       const c=e.querySelector(".chc");if(c)c.style.display=i<=k?"":"none";});
     svg.querySelectorAll(".cha").forEach(e=>{const i=+e.dataset.i,on=i===a,l=e.querySelector("line");e.style.opacity=i<k?1:.25;
-      l.setAttribute("stroke",on?A:F);l.setAttribute("stroke-width",on?3.2:2);l.setAttribute("marker-end",`url(#chm${on?"a":"f"})`);});
+      l.setAttribute("stroke",on?A:F);l.setAttribute("stroke-width",on?3.2:2);l.setAttribute("marker-end",`url(#chm${on?"a":"f"})`);
+      e.querySelectorAll(".chst").forEach(t=>{t.setAttribute("fill",on?A:M);t.setAttribute("font-weight",on?"700":"400");});
+      e.querySelectorAll(".chsd").forEach(x=>{x.setAttribute("stroke",on?A:M);x.setAttribute("marker-end",`url(#chm${on?"t":"s"})`);});});
+    const bk=svg.querySelector(".chb");if(bk){const on=a===n-1;bk.style.opacity=on?1:.25;bk.querySelector("path").setAttribute("stroke",on?A:M);bk.querySelector("path").setAttribute("marker-end",`url(#chm${on?"t":"s"})`);
+      if(on)svg.querySelectorAll(`.cha[data-i="${d.back.arrow}"]`).forEach(e=>{e.style.opacity=1;e.querySelectorAll(".chst").forEach(t=>{t.setAttribute("fill",A);t.setAttribute("font-weight","700");});});}
     const ci=a<0?0:d.comp.findIndex(c=>inR(c,a)),si=a<0?-1:d.stages.findIndex(s=>inR(s,a));
     const hi=(sel,idx)=>svg.querySelectorAll(sel).forEach((e,i)=>{const on=i===idx;e.querySelector("path").setAttribute("stroke",on?A:C3.gry);e.querySelector("path").setAttribute("stroke-width",on?2.6:1.5);e.querySelector("text").setAttribute("fill",on?A:C3.gry);});
     hi(".chk",ci);hi(".chs",si);
-    head.innerHTML="";if(si>=0)head.append(h("b",null,(si+1)+". "+d.stages[si].n),h("span",{class:"mut"}," · "+d.comp[ci].n));else head.append(h("b",null,d.comp[0].n));
+    head.innerHTML="";if(si>=0)head.append(h("b",null,(d.stages[si].l||si+1)+". "+d.stages[si].n),h("span",{class:"mut"}," · "+d.comp[ci].n));else head.append(h("b",null,d.comp[0].n));
     cells.forEach(([key,c,v])=>{const on=key in use;c.classList.toggle("full",on);v.textContent=on?use[key]:"–";});
     out.textContent=st?st.t:d.start.t;back.disabled=k===0;next.textContent=k<n?"Next":"Start over";}
   show(0);return w;
+};
+
+// pick2: one toggle over two ladders (d.views=[{n, ...ladder fields}]); switching starts the chosen one from the top.
+TOOLS.pick2=function(d){
+  const w=h("div"),seg=h("div",{class:"seg",role:"group",style:"margin:4px 0 0"}),slot=h("div");
+  const btn=d.views.map((v,i)=>{const b=h("button",{class:"btn",type:"button","aria-pressed":"false",onclick:()=>pick(i)},v.n);seg.append(b);return b;});
+  w.append(seg,slot);
+  function pick(i){btn.forEach((b,j)=>{b.classList.toggle("pri",j===i);b.setAttribute("aria-pressed",j===i);});slot.innerHTML="";slot.append(TOOLS.ladder(d.views[i]));}
+  pick(0);return w;
+};
+
+// gk: where each amino acid's carbon skeleton enters. Tap an amino acid (Exam 2's regs pattern): the entry points
+// its skeleton forms light up, with the glucose route in blue and the fatty acid / ketone body route in amber.
+// d.lab={pyr,pc,cac,oaa,suc,fum,acoa,aacoa,gng,glc,ket,keto} ("|" breaks a line), d.aa=[{n,ent:[...],t,inv}],
+// ent from pyr, cac (the cycle as a whole), suc, fum, acoa, aacoa.
+TOOLS.gk=function(d){
+  const L=d.lab,F=C3.fg,M=C3.mut,G=C3.acc,K="#a15c07",GL=["pyr","cac","suc","fum"];
+  const t=(x,y,s,a)=>s.split("|").map((l,j,all)=>svgT(x,y+(j-(all.length-1)/2)*18,l,a)).join("");
+  const mk=[["f",F],["g",G],["k",K]].map(([i,c])=>`<marker id="gk${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("");
+  const nd=(k,x,y,s)=>t(x,y,s,` class="gk-n" data-k="${k}" text-anchor="middle" font-weight="600" fill="${F}"`);
+  const ar=(k,x1,y1,x2,y2)=>`<line class="gk-a" data-r="${k}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${F}" stroke-width="2" marker-end="url(#gkf)"/>`;
+  let g=`<svg viewBox="0 0 480 350" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="16"><rect width="480" height="350" fill="#fff"/><defs>${mk}</defs>`;
+  g+=`<rect class="gk-b" data-k="cac" x="24" y="82" width="230" height="180" rx="14" fill="#fff" stroke="${C3.gry}" stroke-width="1.6"/>`;
+  g+=`<rect class="gk-b" data-k="ket" x="296" y="82" width="168" height="112" rx="14" fill="#fff" stroke="${C3.gry}" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+  g+=nd("pyr",139,36,L.pyr)+ar("p",139,46,139,102)+svgT(150,70,L.pc,` fill="${M}" font-size="13"`);
+  g+=nd("oaa",139,124,L.oaa)+nd("suc",139,170,L.suc)+nd("fum",139,212,L.fum)+svgT(139,250,L.cac,` text-anchor="middle" fill="${M}" font-size="13" font-weight="700"`);
+  g+=nd("acoa",380,122,L.acoa)+nd("aacoa",380,164,L.aacoa);
+  g+=ar("g",139,264,139,302)+svgT(154,288,L.gng,` fill="${M}" font-size="13"`)+nd("glc",139,326,L.glc);
+  g+=ar("k",380,196,380,272)+t(370,234,L.keto,` text-anchor="end" fill="${M}" font-size="13"`)+nd("ket",380,304,L.ket)+`</svg>`;
+  const w=h("div",{class:"hh gk"}),pic=h("div",{class:"fig",html:g}),svg=pic.querySelector("svg"),out=h("div",{class:"out"}),seg=h("div",{class:"row pills",role:"group"});
+  const btn=d.aa.map((a,i)=>{const b=h("button",{class:"btn sm",type:"button","aria-pressed":"false",onclick:()=>pick(i)},a.n);seg.append(b);return b;});
+  w.append(pic,seg,out);
+  function pick(i){const a=d.aa[i],en=new Set(a.ent),gl=a.ent.some(k=>GL.includes(k)),kt=a.ent.some(k=>!GL.includes(k));
+    btn.forEach((b,j)=>{b.classList.toggle("pri",j===i);b.setAttribute("aria-pressed",j===i);});
+    svg.querySelectorAll(".gk-n").forEach(n=>{const k=n.dataset.k,on=en.has(k)||(k==="glc"&&gl)||(k==="ket"&&kt)||(k==="oaa"&&gl);
+      n.setAttribute("fill",on?(GL.includes(k)||k==="glc"||k==="oaa"?G:K):F);n.setAttribute("font-weight",on?"800":"600");n.style.opacity=on?1:.45;});
+    svg.querySelectorAll(".gk-b").forEach(b=>{const on=b.dataset.k==="cac"?gl:kt,c=b.dataset.k==="cac"?G:K;b.setAttribute("stroke",on?c:C3.gry);b.setAttribute("stroke-width",on?2.6:1.6);});
+    svg.querySelectorAll(".gk-a").forEach(l=>{const r=l.dataset.r,on=r==="p"?en.has("pyr"):r==="g"?gl:kt,c=r==="k"?"k":"g";
+      l.setAttribute("stroke",on?(c==="g"?G:K):C3.gry);l.setAttribute("stroke-width",on?3:2);l.setAttribute("marker-end",`url(#gk${on?c:"f"})`);});
+    out.innerHTML="";out.append(h("b",null,a.n+". "),a.t);}
+  out.textContent=d.start.t;return w;
+};
+
+// ppp: q_ppp's oxidative ladder (G6P -> 6-phosphogluconate -> ribulose 5-P) with the two non-oxidative branches under it.
+// One toggle (Exam 2's bypass pattern): the chosen branch lights, the other fades, and the cells show what 3 G6P give.
+// d.lab={g6p,pg,ru,r5p,f6p,nuc,gly,enz:[ox1,ox2,iso,shuf],nadp,nadph,co2,ox,nonox} ("|" breaks a line),
+// d.tally=[{k,n}], d.start={t,inv}, d.modes=[{n,br:"r5p"|"f6p",use:{k:v},t,inv}].
+TOOLS.ppp=function(d){
+  const L=d.lab,F=C3.fg,M=C3.mut,A=C3.acc,x=230,ys=[40,140,250],XL=105,XR=360,YT=362,YE=440;
+  const t=(x,y,s,a)=>s.split("|").map((l,j,all)=>svgT(x,y+(j-(all.length-1)/2)*16,l,a)).join("");
+  const mk=[["f",F,7],["s",M,6],["a",A,7]].map(([i,c,z])=>`<marker id="pp${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${z}" markerHeight="${z}" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("");
+  const ar=(x1,y1,x2,y2,cls="pp-a")=>`<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${F}" stroke-width="2" marker-end="url(#ppf)"/>`;
+  const cv=(dd)=>`<path class="pp-s" d="${dd}" fill="none" stroke="${M}" stroke-width="1.5" marker-end="url(#pps)"/>`;
+  const nd=(x,y,s,cls="")=>t(x,y,s,` class="pp-n${cls}" text-anchor="middle" font-weight="600" fill="${F}"`);
+  let g=`<svg viewBox="0 0 480 460" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="16"><rect width="480" height="460" fill="#fff"/><defs>${mk}</defs>`;
+  // oxidative phase
+  let ox=`<g class="pp-g" data-g="ox">`+nd(x,ys[0],L.g6p)+nd(x,ys[1],L.pg)+nd(x,ys[2],L.ru);
+  [0,1].forEach(i=>{const y0=ys[i]+12,y1=ys[i+1]-26,ym=(y0+y1)/2;ox+=ar(x,y0,x,y1)+t(x+16,ym+5-(i?10:0),L.enz[i],` class="pp-e" fill="${A}" font-size="15"`);
+    ox+=cv(`M${x-56} ${y0+10} Q${x-14} ${y0+16} ${x-4} ${ym-2}`)+svgT(x-60,y0+16,L.nadp,` class="pp-t" text-anchor="end" fill="${M}" font-size="15"`);
+    ox+=cv(`M${x-4} ${ym+4} Q${x-14} ${y1-14} ${x-56} ${y1-8}`)+svgT(x-60,y1-4,L.nadph,` class="pp-t" text-anchor="end" fill="${M}" font-size="15"`);
+    if(i===1)ox+=cv(`M${x+4} ${ym+10} Q${x+12} ${y1-2} ${x+50} ${y1-2}`)+svgT(x+55,y1+3,L.co2,` class="pp-t" fill="${M}" font-size="15"`);});
+  ox+=`</g>`;
+  const yl=ys[2]+16;
+  g+=`<line x1="8" y1="${yl}" x2="472" y2="${yl}" stroke="${C3.gry}" stroke-width="1.3" stroke-dasharray="6 5"/>`+svgT(472,yl-8,L.ox,` text-anchor="end" fill="${M}" font-size="12" font-weight="700"`)+svgT(472,yl+18,L.nonox,` text-anchor="end" fill="${M}" font-size="12" font-weight="700"`);
+  // the two branches
+  const br=(k,xe,lab,end,enz,anc,ex)=>`<g class="pp-g" data-g="${k}">`+ar(x+(xe<x?-14:14),yl+6,xe+(xe<x?14:-14),YT-24)+t(ex,yl+40,enz,` class="pp-e" text-anchor="${anc}" fill="${A}" font-size="13"`)+
+    nd(xe,YT,lab)+ar(xe,YT+(lab.includes("|")?22:12),xe,YE-24)+nd(xe,YE,end)+`</g>`;
+  g+=ox+br("r5p",XL,L.r5p,L.nuc,L.enz[2],"end",XL+43)+br("f6p",XR,L.f6p,L.gly,L.enz[3],"start",XR-42)+`</svg>`;
+  const w=h("div",{class:"hh pp"}),pic=h("div",{class:"fig",html:g}),svg=pic.querySelector("svg"),out=h("div",{class:"out"});
+  const seg=h("div",{class:"seg",role:"group"}),tal=h("div",{class:"tal",style:`grid-template-columns:repeat(${d.tally.length},1fr)`});
+  const cells=d.tally.map(c=>{const v=h("b",null,"–"),e=h("div",null,v,c.n);tal.append(e);return [c.k,e,v];});
+  const btn=d.modes.map((m,i)=>{const b=h("button",{class:"btn",type:"button","aria-pressed":"false",onclick:()=>pick(i)},m.n);seg.append(b);return b;});
+  w.append(pic,h("div",{class:"row"},seg),tal,out);
+  function pick(i){const m=i<0?null:d.modes[i];
+    btn.forEach((b,j)=>{b.classList.toggle("pri",j===i);b.setAttribute("aria-pressed",j===i);});
+    svg.querySelectorAll(".pp-g").forEach(gr=>{const k=gr.dataset.g,on=m&&(k==="ox"||k===m.br),off=m&&!on;gr.style.opacity=off?.2:1;
+      gr.querySelectorAll(".pp-a").forEach(l=>{l.setAttribute("stroke",on?A:F);l.setAttribute("stroke-width",on?2.6:2);l.setAttribute("marker-end",`url(#pp${on?"a":"f"})`);});
+      gr.querySelectorAll(".pp-n").forEach(n=>n.setAttribute("fill",on&&k!=="ox"?A:F));
+      gr.querySelectorAll(".pp-t").forEach(n=>{n.setAttribute("fill",on?A:M);n.setAttribute("font-weight",on?"700":"400");});});
+    cells.forEach(([k,e,v])=>{const on=!!(m&&k in m.use);e.classList.toggle("full",on&&m.use[k]!=="0");v.textContent=on?m.use[k]:"–";});
+    out.innerHTML="";if(m)out.append(h("b",null,m.n+". "),m.t);else out.textContent=d.start.t;}
+  pick(-1);return w;
 };
 
 // lpc: q_lpc's circuit (intestine, liver, tissues). Step lights one lipoprotein's route and draws it in; Play steps on its own.
@@ -1397,10 +1500,18 @@ tabs.mock={cleanup(){if(timerId){clearInterval(timerId);timerId=null;}},render()
   if(hist.length){const ch=h("button",{class:"btn link sm",type:"button",onclick(){if(!ch.dataset.arm){ch.dataset.arm="1";ch.textContent="Tap again to clear history";setTimeout(()=>{if(ch.isConnected){delete ch.dataset.arm;ch.textContent="Clear mock history";}},3000);return;}S.hist=[];S.mocks=0;save();go("mock");}},"Clear mock history");main.append(h("p",{class:"sm"},ch,h("span",{class:"mut"}," Question answers stay.")));}
   main.append(hist.length?h("div",{class:"tw"},h("table",null,h("tr",null,h("th",null,"#"),h("th",null,"Date"),h("th",null,"Score")),hist.slice().reverse().map(x=>h("tr",null,h("td",null,x.n),h("td",null,new Date(x.d).toLocaleDateString()),h("td",null,x.s+" / "+x.of))))):h("p",{class:"mut sm"},"None yet."));
 }};
-// Mix per mock: 40% figure, 40% example/application, 20% why (25 -> 10/10/5, 10 -> 4/4/2), each kind split evenly
-// across the chosen modules. Within a module and kind: unseen first (spread across LOs), then oldest answered.
-// Short pools spill to the other module, then to the other kinds.
-const KINDS=["fig","ex","why"];
+// Mix per mock, from the bank's planned shares (35/27/18/12/8): 25 -> 9 ex / 7 scn / 4 calc / 3 why / 2 fig,
+// 10 -> 3/3/2/1/1 (largest remainder, ties in KINDS order). Each kind is split across the chosen modules; the odd
+// question goes to M6 on odd-numbered mocks and to M7 on even ones (25 -> 13/12, then 12/13).
+// Within a module and kind: unseen first (spread across LOs), then oldest answered. Beyond-lecture questions count
+// like any other. Short pools spill to the other module, then to the other kinds.
+const KINDS=["ex","scn","calc","why","fig"],KSHARE={ex:35,scn:27,calc:18,why:12,fig:8};
+function mockMix(n){
+  const raw=KINDS.map(k=>n*KSHARE[k]/100),want=Object.fromEntries(KINDS.map((k,i)=>[k,Math.floor(raw[i])]));
+  let left=n-KINDS.reduce((a,k)=>a+want[k],0);
+  KINDS.map((k,i)=>[k,raw[i]-want[k],i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).forEach(([k])=>{if(left>0){want[k]++;left--;}});
+  return want;
+}
 function buildMock(mods,len){
   const age=q=>{const r=S.q[q.id];return r?r.t:0;};
   const all=Q.filter(q=>mods.includes(q.mod));const n=Math.min(len,all.length);
@@ -1411,9 +1522,9 @@ function buildMock(mods,len){
     return out.concat(seen);
   }
   const pool=new Map(mods.map(m=>[m,Object.fromEntries(KINDS.map(k=>[k,ordered(m.questions.filter(q=>q.kind===k))]))]));
-  const fig=Math.round(n*0.4),ex=Math.round(n*0.4),want={fig,ex,why:n-fig-ex};
-  // module targets: even split, the odd one to a random module
-  const target=new Map(),order=shuffle(mods);order.forEach((m,i)=>target.set(m,Math.floor(n/mods.length)+(i<n%mods.length?1:0)));
+  const want=mockMix(n);
+  // module targets: even split; the extra rotates through the modules in MODS order, one mock to the next
+  const target=new Map(),rot=S.mocks%mods.length,order=mods.slice(rot).concat(mods.slice(0,rot));order.forEach((m,i)=>target.set(m,Math.floor(n/mods.length)+(i<n%mods.length?1:0)));
   const got=new Map(mods.map(m=>[m,0])),picked=[];
   const take=(m,k)=>{const a=pool.get(m)[k];if(!a.length)return false;picked.push(a.shift());got.set(m,got.get(m)+1);return true;};
   const need=m=>target.get(m)-got.get(m);

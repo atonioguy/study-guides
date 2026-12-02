@@ -126,7 +126,8 @@ b:`<p>The non-oxidative phase is a series of reversible reactions that rearrange
 <tr><td>Dividing cells, such as bone marrow</td><td>Fat-making cells, such as liver and adipose</td></tr>
 <tr><td>R5P goes to nucleotide synthesis</td><td>R5P and X5P become F6P and G3P</td></tr></table>
 <p><b>High fructose corn syrup.</b> Fructose from high fructose corn syrup reaches the liver through the hepatic portal vein. There it undergoes rapid glycolysis, because it bypasses the regulatory steps glucose goes through. The result is more fatty acid synthesis, more VLDL secretion, and fatty liver disease.</p>`,
-so:"Ribose-5-phosphate for nucleotides, or, when NADPH is the need, transketolase, transaldolase and transketolase turn 3 pentoses into 2 F6P and a G3P."}
+so:"Ribose-5-phosphate for nucleotides, or, when NADPH is the need, transketolase, transaldolase and transketolase turn 3 pentoses into 2 F6P and a G3P."},
+{drill:"m7d1"}
 ],
 "7.3":[
 // ---------------- L3 Biosynthesis of Purine Nucleotides ----------------
@@ -192,7 +193,8 @@ b:`<table><tr><th></th><th>Purines</th><th>Pyrimidines</th></tr>
 <tr><td>Location</td><td>Mitochondria</td><td>Cytosol</td></tr>
 <tr><td>Nitrogen source</td><td>Ammonia (NH₄⁺)</td><td>Glutamine</td></tr>
 <tr><td>Pathway</td><td>Urea cycle</td><td>Pyrimidine synthesis</td></tr></table>`,
-so:"Same ribose source. Glycine vs aspartate, ring on the ribose vs ring first, IMP vs UMP, and CPS II only for pyrimidines."}
+so:"Same ribose source. Glycine vs aspartate, ring on the ribose vs ring first, IMP vs UMP, and CPS II only for pyrimidines."},
+{drill:"m7d2"}
 ]
 },
 
@@ -204,7 +206,7 @@ opts:["Phosphodiester linkages","Peptide bonds","Glycosidic bonds","Hydrogen bon
 exp:"Nucleotides are linked together by phosphodiester linkages. Hydrogen bonds link the two strands of DNA, not the nucleotides within a strand."},
 {id:"m7a02",lo:"7.1",src:"L1",ref:"m7-na",type:"mc",kind:"why",inv:["m7-na.c1"],
 stem:"Why does every nucleic acid strand have a 5' end and a 3' end?",
-opts:["Each linkage joins the 5' hydroxyl of one sugar to the 3' hydroxyl of the next, so the two ends are left with different free groups","The 5' end is always DNA and the 3' end is always RNA","Each strand has five bases at one end and three at the other","The two ends always carry different bases"],ans:0,
+opts:["Each linkage joins the 5' hydroxyl of one sugar to the 3' hydroxyl of the next, so the ends differ","The 5' end is always made of DNA and the 3' end is always made of RNA, so the ends differ","Each strand has five bases at its first end and three bases at its last end, so the ends differ","The two ends always carry different bases, a purine at one end and a pyrimidine at the other"],ans:0,
 exp:"The phosphodiester linkages always run from the 5' hydroxyl of one sugar to the 3' hydroxyl of the next. Each end is named for the carbon with the free hydroxyl, or phosphate, on that end."},
 {id:"m7a03",lo:"7.1",src:"L1",ref:"m7-na",type:"mc",kind:"calc",inv:["m7-na.c1"],fixed:true,
 stem:"A short RNA strand has 12 nucleotides. How many phosphodiester linkages join them?",
@@ -235,7 +237,7 @@ opts:["mRNA","tRNA","rRNA","The DNA itself, which leaves the nucleus"],ans:0,
 exp:"DNA is confined to the nucleus, so it is transcribed into messenger RNA, which exits the nucleus and carries the information to the ribosomes."},
 {id:"m7a10",lo:"7.1",src:"L1",ref:"m7-rna",type:"mc",kind:"scn",inv:["m7-rna.c4"],
 stem:"In a lab, a toxin stops tRNA from interacting with the ribosome. Which part of making a protein fails?",
-opts:["Amino acids are no longer brought to the ribosome and added to the growing chain","DNA can no longer be transcribed into mRNA","mRNA can no longer leave the nucleus","The ribosome loses its main structural component"],ans:0,
+opts:["Amino acids are no longer brought to the ribosome and added to the chain","DNA can no longer be transcribed, so no new mRNA is made in the nucleus","mRNA can no longer leave the nucleus to carry DNA's information out","The ribosome loses its main structural component and falls apart"],ans:0,
 exp:"tRNA interacts with the rRNA and brings the appropriate amino acids to the ribosome, adding them onto the growing polypeptide chain."},
 {id:"m7a11",lo:"7.1",src:"L1",ref:"m7-rna",type:"mc",kind:"scn",inv:["m7-rna.c3"],t:["best"],
 stem:"An antibiotic damages the rRNA in bacterial ribosomes. Which job of rRNA does that interfere with?",
@@ -294,11 +296,11 @@ opts:["Two of the three phosphates form the leaving group as each nucleotide is 
 exp:"Two of the three phosphate groups come off as the leaving group, and the remaining phosphate joins the nucleotide into the chain."},
 {id:"m7a25",lo:"7.1",src:"L1",ref:"m7-nt",type:"mc",kind:"why",inv:["m7-nt.c5"],
 stem:"Why does making the nucleotides for DNA use NADPH?",
-opts:["Ribonucleotide reductase uses 2 H from NADPH to remove the oxygen at the 2' carbon of ribose","NADPH supplies the phosphate groups","NADPH forms the nitrogenous base","NADPH joins the nucleotides with phosphodiester bonds"],ans:0,
+opts:["Ribonucleotide reductase uses 2 H from NADPH to remove the oxygen at the 2' carbon","NADPH supplies the phosphate groups that are added to the 5' carbon of the sugar","NADPH forms the nitrogenous base before it is attached to the deoxyribose","NADPH joins the nucleotides together with phosphodiester bonds as DNA is built"],ans:0,
 exp:"Ribonucleotide reductase removes the oxygen from the ribose and combines it with 2 H from NADPH, forming deoxyribose and water."},
 {id:"m7a26",lo:"7.1",src:"L1",ref:"m7-nt",type:"mc",kind:"scn",inv:["m7-nt.c6"],
 stem:"A lifeguard skips sunscreen all summer. Why is the sun a risk to the DNA in her skin cells?",
-opts:["The bases absorb UV light around 250 to 270 nm, which chemically modifies the nucleotides","UV light removes the phosphate groups from DNA","UV light turns every thymine into uracil","The sugar absorbs visible light and loses its 2' oxygen"],ans:0,
+opts:["The bases absorb UV light around 250 to 270 nm, which chemically modifies them","UV light removes the phosphate groups from DNA, breaking the strand","UV light turns every thymine in the DNA into uracil, as in RNA","The sugar absorbs visible light and loses the oxygen at its 2' carbon"],ans:0,
 exp:"All bases absorb UV light around 250 to 270 nm, and that can chemically modify the nucleotides in DNA, a mutagenic effect."},
 {id:"m7a27",lo:"7.1",src:"L1",ref:"m7-nt",type:"mc",kind:"scn",inv:["m7-nt.c6"],fixed:true,
 stem:"A lab checks a purified DNA sample by shining light of different wavelengths through it. At about which wavelength will the bases absorb?",
@@ -410,11 +412,11 @@ opts:["Ribulose 5-phosphate","Fructose 6-phosphate","Glyceraldehyde 3-phosphate"
 exp:"6-Phosphogluconate dehydrogenase releases CO₂ and makes ribulose-5-phosphate, the end of the oxidative phase. Ribose-5-phosphate ketoisomerase then turns it into ribose-5-phosphate."},
 {id:"m7b12",lo:"7.2",src:"L2",ref:"m7-ox",type:"mc",kind:"why",inv:["m7-ox.c3"],
 stem:"Why is the glucose-6-phosphate dehydrogenase reaction counted as an oxidation?",
-opts:["Removing the hydrogen lowers the electron density of the molecule, and dehydrogenation = oxidation","It adds an oxygen from O₂","It releases CO₂","It adds a phosphate group"],ans:0,
+opts:["Removing the hydrogen lowers the molecule's electron density, and dehydrogenation = oxidation","It adds an oxygen from O₂ to glucose-6-phosphate, and adding oxygen = oxidation","It releases CO₂ from glucose-6-phosphate, and losing a carbon = oxidation","It adds a phosphate group to the sugar, which counts as oxidizing it"],ans:0,
 exp:"During the dehydrogenation the oxygen that loses the hydrogen double bonds to the carbon, a loss of electron density. Dehydrogenation = oxidation."},
 {id:"m7b13",lo:"7.2",src:"L2",ref:"m7-ox",type:"mc",kind:"why",inv:["m7-ox.c4"],
 stem:"Why is the third step of the oxidative phase called an oxidative decarboxylation?",
-opts:["It removes hydrogen (making NADPH) and releases a carbon as CO₂ in the same reaction","It uses O₂ and adds a carboxyl group","It splits the sugar into two 3-carbon pieces","It moves two carbons from a ketose to an aldose"],ans:0,
+opts:["It removes hydrogen (making NADPH) and releases a carbon as CO₂ in the same reaction","It uses O₂ to oxidize the sugar and then adds a carboxyl group to the product","It splits the six-carbon sugar into two 3-carbon pieces, releasing one as CO₂","It moves two carbons from a ketose to an aldose, oxidizing the ketose donor"],ans:0,
 exp:"6-Phosphogluconate dehydrogenase dehydrogenates again, forming NADPH, and decarboxylates, releasing a carbon as CO₂."},
 {id:"m7b14",lo:"7.2",src:"L2",ref:"m7-ox",type:"mc",kind:"calc",inv:["m7-ox.c1"],
 stem:"Fat cells send 15 glucose-6-phosphate through the oxidative phase. How many NADPH are made, and how many CO₂ are released?",
@@ -434,7 +436,7 @@ opts:["G6P dehydrogenase slows down","Transketolase stops working","Ribulose-5-p
 exp:"NADPH feeds back on G6P dehydrogenase: as NADPH builds up, NADP⁺ runs low and there is nothing to accept the hydrogen."},
 {id:"m7b18",lo:"7.2",src:"L2",ref:"m7-g6pd",type:"mc",kind:"scn",inv:["m7-g6pd.c2"],t:["link"],
 stem:"A college student with G6PD deficiency eats a plate of fava beans. Two days later she has dark urine, fatigue and yellowing skin. What happened?",
-opts:["Her red blood cells couldn't make enough NADPH to handle the oxidative stress, so they burst","Her liver stopped making urea","Her red blood cells made too much ribose","The beans blocked her urea cycle"],ans:0,
+opts:["Her red cells couldn't make enough NADPH to handle the oxidative stress, so they burst","Her liver stopped making urea, and the ammonia that built up damaged her red cells","Her red blood cells made too much ribose, and the extra sugar made them swell and burst","The beans blocked her urea cycle, so bilirubin built up in her skin and urine"],ans:0,
 exp:"The PPP is the only source of NADPH for red blood cells. With G6P dehydrogenase deficiency, oxidative stress such as fava beans causes acute hemolysis and hemolytic anemia."},
 {id:"m7b19",lo:"7.2",src:"L2",ref:"m7-g6pd",type:"mc",kind:"why",inv:["m7-g6pd.c2"],
 stem:"Why does G6P dehydrogenase deficiency hit red blood cells harder than other cells?",
@@ -465,7 +467,7 @@ opts:["4 F6P and 2 G3P","2 F6P and 4 G3P","6 F6P and no G3P","3 F6P and 3 G3P"],
 exp:"Each round turns 3 C₅ into 2 C₆ (F6P) and 1 C₃ (G3P). Two rounds give 4 F6P and 2 G3P."},
 {id:"m7b26",lo:"7.2",src:"L2",ref:"m7-nonox",type:"mc",kind:"scn",inv:["m7-nonox.c2"],t:["chk"],k:["m7-nonox.k3"],
 stem:"A fat cell is busy making fatty acids but isn't dividing. What happens to most of its ribose-5-phosphate and xylulose-5-phosphate?",
-opts:["They become glyceraldehyde-3-phosphate and fructose-6-phosphate, which recycle to make more NADPH","They are all used to build nucleotides","They are oxidized to CO₂ in the mitochondria","They are stored as glycogen"],ans:0,
+opts:["They become G3P and F6P, which recycle to make more NADPH","They are all used to build nucleotides for the cell's DNA","They are oxidized to CO₂ in the mitochondria for ATP","They are stored as glycogen until the cell starts dividing"],ans:0,
 exp:"Many cells need NADPH far more than nucleotides. They convert R5P and X5P into G3P and F6P with transketolase and transaldolase."},
 {id:"m7b27",lo:"7.2",src:"L2",ref:"m7-nonox",type:"mc",kind:"calc",inv:["m7-nonox.c2","m7-nonox.c1"],
 stem:"Which pairing correctly matches each cell to what happens after ribulose-5-phosphate is made?",
@@ -473,11 +475,11 @@ opts:["Dividing cell: ribose-5-phosphate goes to nucleotides. Fat-making cell: p
 exp:"Dividing cells need ribose, so R5P goes to nucleotide synthesis. Cells that need NADPH more than nucleotides turn R5P and X5P into F6P and G3P."},
 {id:"m7b28",lo:"7.2",src:"L2",ref:"m7-nonox",type:"mc",kind:"why",inv:["m7-nonox.c4"],
 stem:"How do transketolase and transaldolase link the PPP to glycolysis?",
-opts:["They turn excess ribose-5-phosphate into glycolytic intermediates (F6P and G3P)","They make NADPH for glycolysis","They turn pyruvate into ribose","They make ATP from ribose"],ans:0,
+opts:["They turn excess ribose-5-phosphate into glycolytic intermediates, F6P and G3P","They make extra NADPH, which glycolysis uses to oxidize glyceraldehyde-3-phosphate","They turn pyruvate from glycolysis into ribose-5-phosphate for nucleotides","They make ATP from ribose, which glycolysis then uses at its first step"],ans:0,
 exp:"These two enzymes convert any excess R5P into glycolytic intermediates as needed."},
 {id:"m7b29",lo:"7.2",src:"L2",ref:"m7-nonox",type:"mc",kind:"scn",inv:["m7-nonox.c5"],
 stem:"A teenager drinks several sodas sweetened with high fructose corn syrup every day. Why does this push his liver toward fatty liver disease?",
-opts:["Fructose goes through rapid glycolysis in the liver, bypassing glucose's regulatory steps, so fatty acid synthesis and VLDL secretion rise","Fructose blocks the pentose phosphate pathway","Fructose is stored as triglyceride in the gut","Fructose stops the urea cycle"],ans:0,
+opts:["Fructose goes through rapid glycolysis in the liver, bypassing glucose's regulatory steps, so fat synthesis rises","Fructose blocks the pentose phosphate pathway, so the liver has no NADPH left to burn its stored fat","Fructose is stored as triglyceride in the gut wall, and that fat is carried straight to the liver","Fructose stops the urea cycle, and the ammonia that builds up makes the liver store fat instead"],ans:0,
 exp:"Fructose reaches the liver through the hepatic portal vein and undergoes rapid glycolysis, bypassing the regulatory steps glucose undergoes. More fatty acid synthesis leads to VLDL secretion and fatty liver disease."},
 {id:"m7b30",lo:"7.2",src:"L2",ref:"m7-nonox",type:"tf",kind:"ex",inv:["m7-nonox.c1"],t:["chk"],k:["m7-nonox.k1"],
 stem:"The second phase of the PPP, a series of reversible reactions that rearrange the pentose, is the oxidative phase.",ans:false,
@@ -533,7 +535,7 @@ opts:["B → D → A → E → C","D → B → A → E → C","B → D → E →
 exp:"R5P is activated to PRPP, the ring is built on it to make IMP, aspartate turns IMP into AMP, and AMP is phosphorylated to ADP and then ATP."},
 {id:"m7c12",lo:"7.3",src:"L3",ref:"m7-pur",type:"mc",kind:"scn",inv:["m7-pur.c1"],
 stem:"A new antiparasitic drug blocks the purine salvage pathway. Why can it kill the parasite while sparing the patient's cells?",
-opts:["Many parasites rely only on salvage, while humans depend mainly on de novo synthesis","Human cells have no salvage pathway at all","The drug also speeds up human de novo synthesis","Parasites make purines from uric acid"],ans:0,
+opts:["Many parasites rely only on salvage, while humans depend mainly on de novo synthesis","Human cells have no salvage pathway at all, so the drug has nothing to block in them","The drug also speeds up human de novo synthesis, which makes up for what is lost","Parasites make their purines from uric acid, which the salvage pathway supplies"],ans:0,
 exp:"Humans depend primarily on de novo synthesis, whereas many parasites lack it and rely only on salvage."},
 {id:"m7c13",lo:"7.3",src:"L3",ref:"m7-pur",type:"mc",kind:"scn",inv:["m7-pur.c1"],
 stem:"A parasite that lacks de novo purine synthesis is grown in a dish with plenty of glucose and amino acids but no free purine bases. What happens?",
@@ -545,7 +547,7 @@ opts:["From the salvage pathway, which runs mainly in the liver","From their own
 exp:"The salvage pathway runs primarily in the liver for tissues that can't synthesize nucleotides directly, including the brain and red and white blood cells."},
 {id:"m7c15",lo:"7.3",src:"L3",ref:"m7-pursalv",type:"mc",kind:"why",inv:["m7-pursalv.c1"],
 stem:"Why does salvaging a purine save energy compared with making it de novo?",
-opts:["Salvage skips most of the energy-consuming steps of building the ring","Salvage makes ATP as a by-product","Salvage doesn't need any ribose","Salvage happens in the mitochondria"],ans:0,
+opts:["Salvage skips most of the energy-consuming steps of building the ring","Salvage makes ATP as a by-product when the base is attached","Salvage doesn't need any ribose, so no ATP goes into making PRPP","Salvage happens in the mitochondria, where ATP is made"],ans:0,
 exp:"Salvage recycles intact purines and skips most of the energy-consuming steps of de novo synthesis, saving substantial ATP."},
 {id:"m7c16",lo:"7.3",src:"L3",ref:"m7-pursalv",type:"mc",kind:"calc",inv:["m7-pursalv.c2"],
 stem:"In the main salvage process, each free base reacts with PRPP. Which set of products is right for adenine, guanine and hypoxanthine?",
@@ -573,7 +575,7 @@ opts:["Blocking nucleotide formation stops cancer cells from growing and spreadi
 exp:"Being able to block the formation of nucleotides in a targeted manner stops the growth and spread of cancerous cells."},
 {id:"m7c22",lo:"7.3",src:"L3",ref:"m7-pursalv",type:"mc",kind:"scn",inv:["m7-pursalv.c4"],t:["link"],
 stem:"A patient's anticancer drug blocks the formation of tetrahydrofolates. She asks whether that has anything to do with the folic acid in the prenatal vitamins her sister takes. What's the connection?",
-opts:["Tetrahydrofolate is made from folate (vitamin B9), so both involve the same coenzyme","There is none; tetrahydrofolate is made from niacin","Folic acid is a purine","Tetrahydrofolate is made from vitamin C"],ans:0,
+opts:["Tetrahydrofolate is made from folate (vitamin B9), so both involve the same coenzyme","There is none, because tetrahydrofolate is made from niacin, not folic acid","Folic acid is a purine, and the drug stops purines from being made","Tetrahydrofolate is made from vitamin C, which prenatal vitamins also contain"],ans:0,
 exp:"Tetrahydrofolate comes from folate (vitamin B9). It contributes the carbons to the purine ring, which is why blocking its formation blocks purine synthesis."},
 {id:"m7c23",lo:"7.3",src:"L3",ref:"m7-gout",type:"mc",kind:"scn",inv:["m7-pursalv.c5"],tag:"beyond",
 stem:"A man wakes up with a hot, swollen big toe after a weekend of steak and beer. His blood uric acid is high. What is forming in his joint, and where did it come from?",
@@ -581,11 +583,11 @@ opts:["Uric acid crystals, from the breakdown of purines","Urea crystals, from t
 exp:"Purines are broken down to uric acid. Too much uric acid forms crystals in the joints (gout), and red meat and alcohol raise it."},
 {id:"m7c24",lo:"7.3",src:"L3",ref:"m7-gout",type:"mc",kind:"scn",inv:["m7-pursalv.c5"],tag:"beyond",
 stem:"The man with gout is prescribed allopurinol. How does it lower his uric acid?",
-opts:["It blocks xanthine oxidase, the enzyme that makes uric acid from purines","It blocks PRPP synthetase","It speeds up the urea cycle","It blocks the salvage pathway"],ans:0,
+opts:["It blocks xanthine oxidase, the enzyme that makes uric acid from purines","It blocks PRPP synthetase, so the liver stops making new purines","It speeds up the urea cycle, so the extra nitrogen leaves as urea","It blocks the salvage pathway, so free purines are not recycled"],ans:0,
 exp:"Allopurinol blocks xanthine oxidase, so less of the purine breakdown ends as uric acid."},
 {id:"m7c25",lo:"7.3",src:"L3",ref:"m7-gout",type:"mc",kind:"scn",inv:["m7-pursalv.c6"],tag:"beyond",
 stem:"A boy has Lesch-Nyhan syndrome, a defect in the purine salvage enzyme HGPRT. Why is his uric acid high?",
-opts:["Purines that would have been salvaged are broken down to uric acid instead","He can't make PRPP","His kidneys make extra purines","His urea cycle is blocked"],ans:0,
+opts:["Purines that would have been salvaged are broken down to uric acid instead","He can't make PRPP, so all purines he eats are broken down at once","His kidneys make extra purines and release them into the blood","His urea cycle is blocked, so purine nitrogen leaves as uric acid"],ans:0,
 exp:"Lesch-Nyhan syndrome is a defect in a purine salvage enzyme, so purines are broken down instead of salvaged and uric acid rises."},
 // ---------------- L4 ----------------
 {id:"m7d01",lo:"7.4",src:"L4",ref:"m7-pyr",type:"mc",kind:"calc",inv:["m7-pyr.c3","m7-pvp.c1"],t:["chk"],k:["m7-pyr.k1"],
@@ -605,7 +607,7 @@ stem:"Like purine rings, pyrimidine rings are built directly on the ribose of PR
 exp:"The pyrimidine ring is built first and then added to the ribose (PRPP). Purines are the ones built on the ribose."},
 {id:"m7d05",lo:"7.4",src:"L4",ref:"m7-pyr",type:"mc",kind:"scn",inv:["m7-pyr.c2","m7-pvp.c2"],t:["alt"],
 stem:"An infant has carbamoyl phosphate synthetase I deficiency and high blood ammonia. Can her cells still make pyrimidines?",
-opts:["Yes, because pyrimidine synthesis uses CPS II in the cytosol, with its own pool of carbamoyl phosphate","No, because all carbamoyl phosphate comes from CPS I","No, because pyrimidines are made from urea","Yes, because pyrimidines don't need carbamoyl phosphate"],ans:0,
+opts:["Yes, because pyrimidine synthesis uses CPS II in the cytosol, with its own carbamoyl phosphate","No, because all carbamoyl phosphate comes from CPS I in the mitochondria","No, because pyrimidines are made from the urea that CPS I starts to build","Yes, because pyrimidine synthesis doesn't need carbamoyl phosphate at all"],ans:0,
 exp:"CPS II, in the cytosol, is a different enzyme from mitochondrial CPS I. The separate compartments give each process its own pool of carbamoyl phosphate."},
 {id:"m7d06",lo:"7.4",src:"L4",ref:"m7-pyr",type:"mc",kind:"calc",inv:["m7-pyr.c2"],fixed:true,
 stem:"How many ATP does carbamoyl phosphate synthetase II use to make 8 carbamoyl phosphate for pyrimidine synthesis?",
@@ -665,7 +667,7 @@ opts:["I: mitochondria, ammonia, urea cycle. II: cytosol, glutamine, pyrimidine 
 exp:"CPS I is the mitochondrial urea cycle enzyme, using ammonia. CPS II works in the cytosol with glutamine to start pyrimidine synthesis."},
 {id:"m7d20",lo:"7.4",src:"L4",ref:"m7-pvp",type:"mc",kind:"why",inv:["m7-pvp.c1","m7-pyr.c7"],
 stem:"Purine and pyrimidine rings are built in a different order. Why does a shortage of PRPP still slow both?",
-opts:["Purines are built on PRPP, and the pyrimidine ring has to bind PRPP to become UMP","PRPP is the precursor amino acid for both","Both rings are made from PRPP's phosphates","PRPP is only used for salvage"],ans:0,
+opts:["Purines are built on PRPP, and the pyrimidine ring has to bind PRPP to become UMP","PRPP is the precursor amino acid for both, attached at step 2 of each pathway","Both rings are made from PRPP's phosphates, which are released as the ring closes","PRPP carries the carbons from tetrahydrofolate into both kinds of rings"],ans:0,
 exp:"Both get their ribose from PRPP. Purines are built on it, and orotate binds it to form UMP, so PRPP control affects both."},
 {id:"m7d21",lo:"7.4",src:"L4",ref:"m7-pyr",type:"mc",kind:"ex",inv:["m7-pyr.c2"],t:["best"],
 stem:"Which of these best describes where carbamoyl phosphate synthetase II works?",
@@ -674,7 +676,47 @@ exp:"CPS II works in the cytosol. CPS I is the one in the mitochondria."}
 ],
 
 // Drills: les = lessons whose missed questions link to the drill; every text a tool shows carries inv (build-time only).
-drills:[]
+drills:[
+{id:"m7d1",lo:"7.2",kind:"tool",tool:"ppp",title:"What the pentose phosphate pathway makes",les:["m7-ppp","m7-ox","m7-nonox"],
+intro:"Pick what the cell needs.",
+lab:{g6p:"3 Glucose-6-phosphate",pg:"3 6-Phosphogluconate",ru:"3 Ribulose-5-phosphate",r5p:"3 Ribose-|5-phosphate",f6p:"2 F6P + 1 G3P",nuc:"Nucleotides",gly:"Glycolysis",
+  enz:["G6P dehydrogenase","6-phosphogluconate|dehydrogenase","ribose-5-phosphate|ketoisomerase","transketolase,|transaldolase"],nadp:"3 NADP⁺",nadph:"3 NADPH",co2:"3 CO₂",ox:"OXIDATIVE",nonox:"NON-OXIDATIVE"},
+tally:[{k:"nadph",n:"NADPH made"},{k:"co2",n:"CO₂ released"},{k:"r5p",n:"R5P kept"}],
+start:{t:"Three glucose-6-phosphate give rise to three CO₂ and three pentoses. The pentoses go on to nucleotide synthesis or are rearranged into intermediates of glycolysis.",inv:"m7-ppp.c4"},
+modes:[
+{n:"Cell needs ribose",br:"r5p",use:{nadph:"6",co2:"3",r5p:"3"},t:"Dividing cells, such as bone marrow, copy their DNA, which takes ribose. The oxidative phase makes 2 NADPH and 1 CO₂ per glucose-6-phosphate, and ribose-5-phosphate ketoisomerase turns the pentoses into ribose-5-phosphate for nucleotide synthesis.",inv:["m7-ppp.c3","m7-ox.c1","m7-nonox.c1"]},
+{n:"Cell needs NADPH",br:"f6p",use:{nadph:"6",co2:"3",r5p:"0"},t:"Fat-making cells, such as liver and adipose, need NADPH far more than nucleotides. The oxidative phase runs the same way; then transketolase, transaldolase and transketolase turn 3 C₅ into 2 C₆ + C₃, two fructose-6-phosphate and one glyceraldehyde-3-phosphate, for glycolysis.",inv:["m7-ppp.c3","m7-ox.c1","m7-nonox.c2","m7-nonox.c3","m7-nonox.c4"]}
+]},
+{id:"m7d2",lo:"7.4",kind:"tool",tool:"pick2",title:"Building purines and pyrimidines",les:["m7-pur","m7-pyr","m7-pvp"],
+intro:"Pick one, then step through with Next.",
+views:[
+{n:"Purine",cx:250,pitch:96,vcomp:true,
+rows:[{n:"Ribose-5-phosphate"},{n:"PRPP"},{n:"IMP"},{n:"AMP and GMP"}],
+enz:{0:"PRPP synthetase",1:"10 steps"},
+side:{0:[{t:"ATP",dir:"in",inv:"m7-pur.c3"}],1:[{t:"Glutamine",dir:"in",inv:"m7-pur.c2"},{t:"Glycine",dir:"in",inv:"m7-pur.c4"},{t:"Tetrahydrofolate",dir:"in",inv:"m7-pur.c4"}],2:[{t:"Aspartate (AMP)",dir:"in",inv:"m7-pur.c5"},{t:"Glutamine (GMP)",dir:"in",inv:"m7-pur.c5"}]},
+comp:[{n:"Ring built on the ribose",a:0,b:2}],
+stages:[{n:"Activate the ribose",a:0,b:0},{n:"Build the ring",a:1,b:1},{n:"AMP and GMP",a:2,b:2}],
+tally:[],
+start:{t:"Purines are built right on the ribose. De novo synthesis needs amino acids, ribose, CO₂ and NH₃.",inv:["m7-pvp.c1","m7-pur.c2"]},
+steps:[
+{t:"PRPP synthetase transfers two phosphoryl groups from ATP to ribose-5-phosphate, forming PRPP. This starts the de novo pathway.",inv:"m7-pur.c3"},
+{t:"Ten steps later a purine ring is formed on the ribose: inosinate (IMP), the precursor of the other purines. Glutamine provides the amino groups, glycine is the precursor for all purines, and tetrahydrofolate contributes the carbons.",inv:["m7-pur.c4","m7-pur.c2"]},
+{t:"IMP + aspartate, using GTP, forms AMP. IMP + glutamine, using ATP, forms GMP.",inv:"m7-pur.c5"}]},
+{n:"Pyrimidine",cx:250,pitch:80,vcomp:true,
+rows:[{n:"Glutamine + HCO₃⁻"},{n:"Carbamoyl phosphate"},{n:"Orotate"},{n:"UMP"},{n:"CTP"}],
+enz:{0:"carbamoyl phosphate|synthetase II",1:"5 steps",3:"via UDP, UTP"},
+side:{0:[{t:"2 ATP",dir:"in",inv:"m7-pyr.c2"}],1:[{t:"Aspartate",dir:"in",inv:"m7-pyr.c3"}],2:[{t:"PRPP",dir:"in",inv:["m7-pyr.c1","m7-pyr.c3"]}],3:[{t:"Glutamine",dir:"in",inv:"m7-pyr.c4"}]},
+comp:[{n:"Ring first",a:0,b:1},{n:"Then onto PRPP",a:2,b:3}],
+stages:[{n:"Carbamoyl phosphate",a:0,b:0},{n:"Build the ring",a:1,b:1},{n:"Onto the ribose",a:2,b:2},{n:"CTP",a:3,b:3}],
+tally:[],
+start:{t:"Pyrimidines build the ring first and then add it to the ribose (PRPP).",inv:"m7-pyr.c1"},
+steps:[
+{t:"Carbamoyl phosphate synthetase II, in the cytosol, makes carbamoyl phosphate from glutamine, bicarbonate and 2 ATP. It is a different enzyme from carbamoyl phosphate synthetase I of the urea cycle.",inv:"m7-pyr.c2"},
+{t:"Aspartate, the precursor for all pyrimidines, is added, and five steps later the ring, orotate, is formed.",inv:"m7-pyr.c3"},
+{t:"Orotate binds PRPP to form uridine monophosphate (UMP), the precursor of the other pyrimidines.",inv:"m7-pyr.c3"},
+{t:"UMP becomes UDP and then UTP. CTP is formed from UTP by adding glutamine, with ATP.",inv:["m7-pyr.c3","m7-pyr.c4"]}]}
+]}
+]
 });
 
 // Study-guide highlight: must appear verbatim (tags stripped) inside one p, li or tr of the question's ref lesson.
