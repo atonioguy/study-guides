@@ -63,9 +63,9 @@ b:`<p>Proteins are linear polymers of amino acids joined by peptide bonds. The c
 <p>A single polypeptide chain has many secondary structures, not just one helix or one sheet.</p>
 <p><b>Tertiary</b>: the secondary units assemble into the larger functional unit, the mature polypeptide and its domains. This comes from weak interactions of the side chains: hydrogen bonds, ionic bonds, disulfide bonds and hydrophobic interactions. Many proteins are fully functional at this level.</p>
 <p><b>Quaternary</b>: more than one polypeptide chain comes together and folds into an oligomeric protein (more than one subunit). Hemoglobin has four subunits and collagen has three. Not every protein has this level.</p>
-<p>This is also why high fevers are dangerous. At high temperatures the bonds holding proteins together begin to break, and the protein unfolds. This is denaturation, and a denatured protein cannot function.</p>`,
+<p>High fevers are dangerous because at high temperatures the bonds holding proteins together begin to break, and the protein unfolds. This is denaturation, and a denatured protein cannot function.</p>`,
 nl:"Lecture wording",note:`The text says a beta sheet "can form between polypeptides on a side chain." It means within the same chain, as opposed to between two different chains.`,
-so:"Sequence, then backbone hydrogen bonds, then side-chain interactions, then more than one chain. Break the bonds and the protein stops working."},
+so:"Sequence, then backbone hydrogen bonds, then side-chain interactions, then more than one chain. A denatured protein can't function."},
 
 {id:"m6-products",h:"Products other than protein",
 b:`<p>Amino acids are the starting material for more than protein.</p>
@@ -100,7 +100,7 @@ b:`<p>Building amino acids takes nitrogen. Nitrogen gas (N₂) is the most abund
 <p>Converting nitrogen gas to NH₃ takes <b>8 electrons and 16 ATP</b> per N₂, so it is an energy-intensive process. Each N₂ has two nitrogen atoms, so it gives two NH₃. NH₃ then attracts a proton, forming NH₄⁺.</p>
 <p>Only a few organisms can fix nitrogen: bacteria, fungi and archaea (and lightning). Humans are not one of them. Legumes fix nitrogen through rhizobia, bacteria that live in their roots.</p>
 <p>The ATP for fixation comes from oxidative phosphorylation, which needs oxygen, but the enzyme complex is inhibited by oxygen. Legumes solve this by limiting oxygen levels in their roots.</p>`,
-so:"N₂ is useless until it is fixed to NH₃. It costs 8 electrons and 16 ATP per N₂, and microbes do it, not us."},
+so:"N₂ is useless until it is fixed to NH₃. It costs 8 electrons and 16 ATP per N₂, and only microbes can do it."},
 
 {id:"m6-assim",h:"Glutamate and glutamine",
 img:{src:"lectures/biochem-exam3/img/m6/file-62ed437d57e96.webp",alt:"Alpha-ketoglutarate picks up NH4+ to become L-glutamate; the oxygen on alpha-ketoglutarate is replaced by NH3+, with NAD(P)H used and water released",credit:"Lecture figure, Lesson 2."},
@@ -123,8 +123,8 @@ b:`<p>Glutamate and glutamine are 2 of the 11 non-essential amino acids. The car
 <tr><td>Glycolysis</td><td>Phospho&shy;enol&shy;pyruvate + erythrose 4-phosphate</td><td>Tyrosine</td></tr>
 <tr><td>Glycolysis</td><td>3-Phospho&shy;glycerate</td><td>Serine, then cysteine or glycine</td></tr></table>
 <p>Erythrose 4-phosphate is a product of the pentose phosphate pathway (Module 7).</p>
-<p>The lecture's check also files scurvy here: it disrupts proline formation, and proline comes from α-ketoglutarate in the citric acid cycle.</p>`,
-nl:"Lecture wording",note:`In humans tyrosine is made from phenylalanine, which Lesson 5's PKU section depends on. The lecture's map traces tyrosine's carbons back to glycolysis instead.`,
+<p>From the lecture's check: scurvy counts as a citric acid cycle deficiency. It disrupts proline formation, and proline comes from α-ketoglutarate.</p>`,
+nl:"Lecture wording",note:`In humans tyrosine is made from phenylalanine (see PKU, Lesson 5). The lecture's map traces tyrosine's carbons back to glycolysis instead.`,
 so:"Citric acid cycle: α-KG to glutamate, glutamine, proline, arginine; oxaloacetate to aspartate, asparagine. Glycolysis: pyruvate to alanine; PEP + erythrose 4-phosphate to tyrosine; 3-phosphoglycerate to serine, cysteine, glycine."},
 
 {id:"m6-aareg",h:"Regulation and deficiencies",
@@ -173,7 +173,7 @@ so:"Blood glycoproteins, membrane-associated and long-lived proteins are degrade
 img:{src:"lectures/biochem-exam3/img/m6/file-62f01b86537f3.webp",alt:"Transamination: an amino acid passes its amine group to alpha-ketoglutarate, giving a keto acid and glutamate, by an aminotransferase",credit:"Lecture figure, Lesson 4."},
 b:`<p>Amino acids from digestion or degradation are either recycled into new proteins or oxidized for energy. Breaking them down starts by removing the amino group. The carbon skeleton is the next lesson.</p>
 <p>The transamination that brought nitrogen into the amino acids is reversible, so the amine group can move right back from glutamate to α-ketoglutarate.</p>
-<p>In transamination (the lecture places it in the liver), an amino acid transfers its amine group onto α-ketoglutarate. The amino acid becomes a <b>keto acid</b>, and α-ketoglutarate becomes <b>glutamate</b>. The enzyme is an <b>aminotransferase</b>, also called a transaminase. Alanine aminotransferase (ALT) and aspartate aminotransferase (AST) are two of them.</p>
+<p>Transamination happens in the liver: an amino acid transfers its amine group onto α-ketoglutarate. The amino acid becomes a <b>keto acid</b>, and α-ketoglutarate becomes <b>glutamate</b>. The enzyme is an <b>aminotransferase</b>, also called a transaminase. Alanine aminotransferase (ALT) and aspartate aminotransferase (AST) are two of them.</p>
 <p>Aminotransferase requires a vitamin B derivative, <b>pyridoxal phosphate (PLP)</b>, to function. PLP is the active form of vitamin B6.</p>`,
 so:"An amino acid hands its amine group to α-ketoglutarate, leaving a keto acid and glutamate. Aminotransferase does it with PLP (vitamin B6)."},
 
@@ -305,7 +305,7 @@ exp:"Hydrophobic side chains cluster inside the protein, away from water. This h
 {id:"m6a15",lo:"6.1",src:"L1",ref:"m6-groups",type:"mc",kind:"ex",inv:["m6-groups.c1","m6-groups.c2"],
 stem:"Which list contains only hydrophobic amino acids?",
 opts:["Alanine, valine, leucine","Glycine, alanine, valine","Serine, threonine, cysteine","Lysine, arginine, histidine"],ans:0,
-exp:"Every non-polar amino acid except glycine is hydrophobic. Glycine is non-polar but hydrophilic, and the last two lists are polar."},
+exp:"Alanine, valine and leucine are all hydrophobic. Glycine is non-polar but hydrophilic, and the other two lists are polar."},
 {id:"m6a16",lo:"6.1",src:"L1",ref:"m6-groups",type:"mc",kind:"calc",inv:["m6-groups.c5","m6-groups.c6"],fixed:true,
 stem:"A short peptide has one lysine, one arginine and one aspartate, plus several alanines. Counting only side-chain charges, what is its net charge?",
 opts:["−1","0","+1","+3"],ans:2,
@@ -489,7 +489,7 @@ exp:"Glutamine comes from glutamate, which comes from α-ketoglutarate in the ci
 {id:"m6b26",lo:"6.2",src:"L2",ref:"m6-skel",type:"mc",kind:"ex",inv:["m6-skel.c2","m6-aareg.c2"],t:["chk"],k:["m6-skel.k6"],fixed:true,
 stem:"Identify the deficiency as impacting the citric acid cycle or glycolysis: Scurvy-hint disrupts proline formation and is due to a lack of Vitamin C.",
 opts:["Citric Acid Cycle","Glycolysis"],ans:0,
-exp:"Proline comes from glutamate and α-ketoglutarate, so the lecture places scurvy with the citric acid cycle."},
+exp:"Scurvy disrupts proline formation, and proline comes from α-ketoglutarate in the citric acid cycle."},
 {id:"m6b27",lo:"6.2",src:"L2",ref:"m6-skel",type:"mc",kind:"fig",inv:["m6-skel.c2"],fig:"q-skel",
 stem:"The figure maps where the carbon skeletons of the non-essential amino acids come from. Which molecule belongs at 1?",
 opts:["Oxaloacetate","Citrate","Succinyl CoA","Fumarate"],ans:0,
@@ -628,7 +628,7 @@ exp:"Both come from defects in the genes for ubiquitin, ubiquitin ligases or deu
 {id:"m6d01",lo:"6.4",src:"L4",ref:"m6-transam",type:"mc",kind:"ex",inv:["m6-transam.c1"],t:["chk"],k:["m6-transam.k1"],
 stem:"Name the reaction that assimilated nitrogen into the amino acids.",
 opts:["Dehydrogren synthesis","Deamination","Transamination","Phosphorylation"],ans:2,
-exp:"The lecture names it a transamination, and that reaction is reversible, so it can also start amino acid breakdown."},
+exp:"The transamination that brought nitrogen into the amino acids is reversible, so it also starts amino acid breakdown."},
 {id:"m6d02",lo:"6.4",src:"L4",ref:"m6-transam",type:"mc",kind:"scn",inv:["m6-transam.c2","m6-transam.c1"],t:["chk"],k:["m6-transam.k2","m6-transam.k4","m6-transam.k5"],
 stem:"Muscle is breaking down alanine for energy. In the first step of nitrogen removal, alanine hands its amine group to α-ketoglutarate. What do alanine and α-ketoglutarate become?",
 opts:["Alanine becomes a keto acid (pyruvate) and α-ketoglutarate becomes glutamate","Alanine becomes glutamate and α-ketoglutarate becomes ammonia","Alanine becomes urea and α-ketoglutarate becomes citrulline","Alanine becomes glutamine and α-ketoglutarate becomes fumarate"],ans:0,
@@ -636,7 +636,7 @@ exp:"In transamination the amino acid becomes a keto acid and α-ketoglutarate b
 {id:"m6d03",lo:"6.4",src:"L4",ref:"m6-transam",type:"mc",kind:"scn",inv:["m6-transam.c2"],t:["alt","chk"],k:["m6-transam.k3"],
 stem:"A routine liver panel reports ALT (alanine aminotransferase) and AST. Which reaction do these enzymes carry out?",
 opts:["Moving an amine group from an amino acid to α-ketoglutarate","Removing an amine group from glutamate as ammonia","Joining CO₂ and NH₄⁺ into carbamoyl phosphate","Hydrolyzing arginine into urea and ornithine"],ans:0,
-exp:"ALT and AST are aminotransferases. They run transamination, which the lecture places in the liver: an amine group moves from an amino acid onto α-ketoglutarate."},
+exp:"ALT and AST are aminotransferases. They run transamination, which happens in the liver: an amine group moves from an amino acid onto α-ketoglutarate."},
 {id:"m6d04",lo:"6.4",src:"L4",ref:"m6-transam",type:"mc",kind:"scn",inv:["m6-transam.c3"],t:["link","chk"],k:["m6-transam.k6"],
 stem:"A patient has a vitamin B6 deficiency. Which step of amino acid breakdown is most directly impaired?",
 opts:["Transamination, because aminotransferase needs pyridoxal phosphate","Oxidative deamination, because glutamate dehydrogenase needs vitamin C","The arginase step, because it needs folic acid","Fumarate release, because it needs niacin"],ans:0,
@@ -825,7 +825,7 @@ exp:"Isoleucine is glucogenic when it forms succinyl CoA and ketogenic when it f
 {id:"m6e20",lo:"6.5",src:"L5",ref:"m6-gk",type:"mc",kind:"ex",inv:["m6-gk.c3"],t:["best"],
 stem:"Which of these best describes tyrosine's carbon skeleton?",
 opts:["Glucogenic, when it forms fumarate","Strictly ketogenic","Neither glucogenic nor ketogenic","Removed as urea"],ans:0,
-exp:"Tyrosine is both: ketogenic if it forms acetoacetyl CoA and glucogenic if it forms fumarate. Of these choices, only the first is true."},
+exp:"Tyrosine is both: glucogenic if it forms fumarate and ketogenic if it forms acetoacetyl CoA. The other choices don't describe it at all."},
 {id:"m6e21",lo:"6.5",src:"L5",ref:"m6-pku",type:"mc",kind:"scn",inv:["m6-gk.c4"],tag:"beyond",
 stem:"A newborn's screening test shows very high phenylalanine. Which enzyme is deficient, and which amino acid now has to come from the diet?",
 opts:["Phenylalanine hydroxylase; tyrosine","Phenylalanine hydroxylase; phenylalanine","Arginase; tyrosine","Glutamine synthetase; glutamine"],ans:0,
@@ -947,7 +947,7 @@ m6b22:"Serine, then cysteine or glycine",
 m6b23:"Serine, then cysteine or glycine",
 m6b24:"Alanine",
 m6b25:"Glutamate, then glutamine, proline, arginine",
-m6b26:"it disrupts proline formation, and proline comes from α-ketoglutarate in the citric acid cycle",
+m6b26:"It disrupts proline formation, and proline comes from α-ketoglutarate.",
 m6b27:"Aspartate, then asparagine",
 m6b28:"Serine, then cysteine or glycine",
 m6b29:"most through an aminotransferase (also called a transaminase)",
