@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BMSC 3401 Biochemistry: Exam 3</title>
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<script>try{var t=localStorage.getItem('bmsc3401_theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 <style>
 :root{--fg:#1c1c1c;--mut:#666;--line:#ddd;--soft:#f5f5f3;--acc:#1f4b8f;--accbg:#eef2f9;--ok:#1d7a3a;--okbg:#eef7f0;--bad:#b42318;--badbg:#fdf1f0}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:#fff}
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .hin{max-width:780px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
 .brand{font-weight:600;font-size:15px;margin-right:auto}
 .brand span{font-weight:400;color:var(--mut)}
@@ -28,21 +29,21 @@ h4{font-size:15px;margin:18px 0 6px}
 p{margin:8px 0}
 .mut{color:var(--mut)}.sm{font-size:14px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
-.btn{font:inherit;font-size:15px;padding:9px 14px;border:1px solid #c8c8c8;border-radius:6px;background:#fff;color:var(--fg);cursor:pointer}
+.btn{font:inherit;font-size:15px;padding:9px 14px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn.sm{font-size:14px;padding:6px 10px}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.link{border:0;padding:6px 4px;color:var(--mut);text-decoration:underline;text-underline-offset:2px}
 @media (hover:hover){.btn:hover:not(:disabled){border-color:#888}.opt:hover:not(:disabled){border-color:#888}}
-select{font:inherit;font-size:15px;padding:8px;border:1px solid #c8c8c8;border-radius:6px;background:#fff;max-width:100%;color:var(--fg)}
+select{font:inherit;font-size:15px;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);max-width:100%;color:var(--fg)}
 label.chk{display:flex;gap:6px;align-items:center;font-size:15px;cursor:pointer}
-.seg{display:inline-flex;border:1px solid #c8c8c8;border-radius:6px;overflow:hidden}
-.seg button{font:inherit;font-size:14px;border:0;background:#fff;padding:7px 11px;cursor:pointer;color:var(--fg)}
-.seg button+button{border-left:1px solid #c8c8c8}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;border:0;background:var(--bg);padding:7px 11px;cursor:pointer;color:var(--fg)}
+.seg button+button{border-left:1px solid var(--bd)}
 .case.done .seg button{cursor:default}
 .seg button.on{background:var(--acc);color:#fff}
 .box{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0;background:var(--soft)}
-.card{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0;background:#fff}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0;background:var(--bg)}
 @media (hover:hover){.card.link:hover{border-color:#999}.outline a:hover{background:#ecece8}}
 .card.link b{display:block}
 .qhead{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut)}
@@ -53,7 +54,7 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:15px;cursor:pointer}
 .fig{margin:10px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .fig svg{display:block;width:100%;height:auto}
 .opts{display:flex;flex-direction:column;gap:8px}
-.opt{font:inherit;text-align:left;padding:11px 14px;border:1px solid #c8c8c8;border-radius:6px;background:#fff;color:var(--fg);cursor:pointer}
+.opt{font:inherit;text-align:left;padding:11px 14px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}
 .opt:disabled{cursor:default}
 .opt.pick{border-color:var(--acc);background:var(--accbg)}
 .opt.ok{border-color:var(--ok);background:var(--okbg)}
@@ -97,12 +98,12 @@ details.mod>summary{cursor:pointer;font-size:17px;font-weight:600;padding:8px 0}
 #timer.late{color:var(--bad);font-weight:600}
 /* drills */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;min-height:38px}
-.chip{font:inherit;font-size:15px;padding:6px 11px;border:1px solid #c8c8c8;border-radius:16px;background:#fff;cursor:pointer;color:var(--fg)}
+.chip{font:inherit;font-size:15px;padding:6px 11px;border:1px solid var(--bd);border-radius:16px;background:var(--bg);cursor:pointer;color:var(--fg)}
 .chip.sel{border-color:var(--acc);background:var(--acc);color:#fff}
 .chip.done{cursor:default;border-color:var(--ok);background:var(--okbg);font-size:14px;padding:3px 9px}
 .chip.rev{border-color:var(--bad);background:var(--badbg)}
 .bins{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.bin{border:1px dashed #bbb;border-radius:8px;padding:8px;min-height:64px;background:#fff}
+.bin{border:1px dashed #bbb;border-radius:8px;padding:8px;min-height:64px;background:var(--bg)}
 .bin.arm{cursor:pointer;border-color:var(--acc);border-style:solid;background:var(--accbg)}
 .bin h5{margin:0 0 6px;font-size:14px}
 .bin .chips{margin:0;min-height:0;gap:4px}
@@ -145,16 +146,16 @@ footer{max-width:780px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:va
 
 /* v1.1 layout */
 body{background:#f6f6f3}
-header{background:#fff}
+header{background:var(--bg)}
 .hin,main,footer{max-width:760px}
 body[data-tab=sheet] main,body[data-tab=sheet] footer{max-width:1040px}
 /* the header is the same width on every tab so the title and tabs never move */
 .hin{max-width:1040px}
-.btn{background:#fff}
+.btn{background:var(--bg)}
 .eyebrow{font-size:13px;font-weight:600;color:var(--acc);letter-spacing:.02em}
-.pill{white-space:nowrap;font:inherit;font-size:14px;padding:6px 12px;border:1px solid #c8c8c8;border-radius:999px;background:#fff;color:var(--fg);cursor:pointer}
+.pill{white-space:nowrap;font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--bg);color:var(--fg);cursor:pointer}
 .pill.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.filters{background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:12px 0 8px}
+.filters{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:12px 0 8px}
 .filters .row{margin:10px 0}
 .lof>summary{cursor:pointer;color:var(--acc);font-size:15px;padding:10px 0 4px}.lof[open]>summary{padding-bottom:0}
 .shufbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:10px 0}.shufbar .btn.link{padding:4px 0;margin:0}
@@ -162,12 +163,12 @@ body[data-tab=sheet] main,body[data-tab=sheet] footer{max-width:1040px}
 .qhead .again{margin-left:8px;font-size:12px;font-weight:600;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:1px 7px}
 h2.lohead{font-size:18px;margin:30px 0 10px;line-height:1.35}
 h2.lohead .eyebrow{display:block;margin-bottom:2px}
-.qcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.qcard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
 .qcard .stem{margin:8px 0 12px}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
 .card.link{cursor:pointer;padding:12px 16px}
 .card h3{font-size:19px;margin:0 0 10px;line-height:1.3}
-.card .fig{border:0;border-radius:8px;margin:6px 0 12px;background:#fff}
+.card .fig{border:0;border-radius:8px;margin:6px 0 12px;background:var(--bg)}
 .cb{font-size:17px;line-height:1.65}
 .cb p{margin:0 0 10px}.cb p:last-child{margin-bottom:0}
 .cb table{font-size:15px;margin:4px 0 6px}
@@ -197,7 +198,7 @@ h2.lohead .eyebrow{display:block;margin-bottom:2px}
 .omod{font-size:13px;font-weight:600;margin:14px 0 4px}
 .outline a{display:grid;grid-template-columns:30px 1fr auto;gap:4px;align-items:baseline;padding:6px 8px;border-radius:6px;color:var(--fg);text-decoration:none;font-size:14px;line-height:1.3}
 
-.outline a.cur{background:#fff;box-shadow:0 0 0 1px var(--line);font-weight:600}
+.outline a.cur{background:var(--bg);box-shadow:0 0 0 1px var(--line);font-weight:600}
 .outline .ot{color:#444}.outline .oprog{font-size:12px;color:var(--mut)}
 .gtop{display:none}
 .modhead{font-size:14px;font-weight:600;color:var(--mut);margin:10px 0 0}
@@ -210,9 +211,9 @@ h2.lohead .eyebrow{display:block;margin-bottom:2px}
 .aag{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;padding:4px 0}
 .aagc{display:flex;flex-direction:column;gap:4px}
 .aagc b{font-size:12px;color:var(--mut);font-weight:600}
-.aag span,.aagl span{display:inline-block;text-align:center;font-size:14px;padding:3px 0;border-radius:6px;border:1px solid #c8c8c8}
+.aag span,.aagl span{display:inline-block;text-align:center;font-size:14px;padding:3px 0;border-radius:6px;border:1px solid var(--bd)}
 .aag .pho,.aagl .pho{background:#e9d9a6;border-color:#c9b06a}
-.aag .phi,.aagl .phi{background:#fff}
+.aag .phi,.aagl .phi{background:var(--bg)}
 .aag .ex,.aagl .ex{border:2px solid var(--bad);font-weight:700}
 .aagl{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}.aagl span{padding:2px 10px;font-size:13px}
 .fbars{padding:4px 0}
@@ -254,17 +255,17 @@ h2.lohead .eyebrow{display:block;margin-bottom:2px}
 details.drills{margin:6px 0 2px}details.drills summary{cursor:pointer;color:var(--acc);font-size:15px;padding:6px 0}
 .dtop{display:flex;justify-content:flex-end;margin:0 0 6px}
 /* lecture window */
-.lecb{font:inherit;font-size:13px;color:var(--acc);background:#fff;border:1px solid #c5d1e5;border-radius:5px;padding:0 6px;margin:-2px 0;cursor:pointer;display:inline-flex;align-items:center;gap:4px;vertical-align:middle;line-height:1.5}
+.lecb{font:inherit;font-size:13px;color:var(--acc);background:var(--bg);border:1px solid #c5d1e5;border-radius:5px;padding:0 6px;margin:-2px 0;cursor:pointer;display:inline-flex;align-items:center;gap:4px;vertical-align:middle;line-height:1.5}
 .lecb svg{flex:none}
 @media (hover:hover){.lecb:hover:not(:disabled){background:var(--accbg)}}
 /* desktop: Practice and Mock sit left of center so the lecture window's default spot (right edge, min(480px,40vw) wide) is free.
    Fixed layout: nothing moves when the window opens, moves or closes. */
 @media (min-width:1000px){body[data-tab=practice] main,body[data-tab=mock] main,body[data-tab=practice] footer,body[data-tab=mock] footer{
   max-width:min(760px,calc(100vw - min(480px,40vw) - 40px));margin-left:max(8px,calc((100vw - min(480px,40vw) - 24px - 760px)/2));margin-right:auto}}
-.lotip{position:absolute;z-index:60;max-width:min(300px,calc(100vw - 16px));background:#fff;border:1px solid var(--acc);border-radius:8px;padding:8px 10px;box-shadow:0 6px 20px rgba(0,0,0,.15);font-size:14px;line-height:1.4;color:var(--fg,#222)}
+.lotip{position:absolute;z-index:60;max-width:min(300px,calc(100vw - 16px));background:var(--bg);border:1px solid var(--acc);border-radius:8px;padding:8px 10px;box-shadow:0 6px 20px rgba(0,0,0,.15);font-size:14px;line-height:1.4;color:var(--fg,#222)}
 .lot{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}
 .lecb:disabled{color:var(--mut);background:#f3f3f3;border-color:var(--line);cursor:default;opacity:.7}
-.lw{position:fixed;z-index:40;background:#fff;border:1px solid #c8c8c8;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.18);display:flex;flex-direction:column;overflow:hidden}
+.lw{position:fixed;z-index:40;background:var(--bg);border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.18);display:flex;flex-direction:column;overflow:hidden}
 .lwgrip{display:none}
 .lwhead{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 12px;border-bottom:1px solid var(--line);background:var(--soft);cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
 .lwtitle{flex:1;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -301,9 +302,49 @@ details.drills{margin:6px 0 2px}details.drills summary{cursor:pointer;color:var(
 .lwnote{margin:2px 0 10px}.lwnote .btn{font-size:14px;padding:0;margin-right:12px}
 mark.lwhl{background:#fff4b8;box-shadow:0 0 0 3px #fff4b8;color:inherit;border-radius:2px}
 .lwb.lwhit{background:#fff4b8;box-shadow:0 0 0 6px #fff4b8;border-radius:3px}
-.tut{position:absolute;z-index:45;width:min(300px,calc(100vw - 16px));background:#fff;border:1px solid var(--acc);border-radius:8px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.15);font-size:14px;line-height:1.4;cursor:pointer}
-.tut::before{content:"";position:absolute;top:-7px;left:calc(var(--ax,50%) - 7px);width:12px;height:12px;background:#fff;border-left:1px solid var(--acc);border-top:1px solid var(--acc);transform:rotate(45deg)}
+.tut{position:absolute;z-index:45;width:min(300px,calc(100vw - 16px));background:var(--bg);border:1px solid var(--acc);border-radius:8px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.15);font-size:14px;line-height:1.4;cursor:pointer}
+.tut::before{content:"";position:absolute;top:-7px;left:calc(var(--ax,50%) - 7px);width:12px;height:12px;background:var(--bg);border-left:1px solid var(--acc);border-top:1px solid var(--acc);transform:rotate(45deg)}
 .tut p{margin:6px 0 4px}.tutmk svg{display:block;width:132px;height:72px}.tutx{color:var(--acc);font-weight:600}
+/* theme switch */
+.brand{order:1}nav{order:2}.thm{order:3}
+.thm{flex:none;position:relative;width:44px;height:24px;border-radius:12px;border:1px solid var(--bd);background:var(--soft);padding:0;cursor:pointer;transition:background .2s,border-color .2s}
+.thm .knob{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;transition:transform .2s ease}
+.thm svg{width:12px;height:12px;fill:none;stroke:var(--fg);stroke-width:2;stroke-linecap:round}
+.thm .moon{display:none;fill:var(--fg);stroke:none}
+[data-theme=dark] .thm .knob{transform:translateX(20px)}
+[data-theme=dark] .thm .sun{display:none}[data-theme=dark] .thm .moon{display:block}
+@media (max-width:520px){.brand{flex:1}.thm{order:2;margin:2px 4px 0 0}nav{order:3}}
+@media (prefers-reduced-motion:reduce){.thm,.thm .knob{transition:none}}
+/* dark mode */
+:root{--bg:#fff;--bd:#c8c8c8;--hlb:#fff4b8}
+[data-theme=dark]{color-scheme:dark;--fg:#e6e6e3;--mut:#9a9a96;--line:#33343a;--soft:#272930;--acc:#6b98f0;--accbg:#1c2a44;--ok:#4cc27a;--okbg:#16301f;--bad:#f07a6e;--badbg:#3a1d1b;--bg:#1d1f24;--bd:#46484f;--hlb:#5a4d12}
+[data-theme=dark] body,[data-theme=dark] .gtop{background:#141519}
+[data-theme=dark] .btn.pri,[data-theme=dark] .seg button.on,[data-theme=dark] .pill.on,[data-theme=dark] .chip.sel{background:var(--acc);border-color:var(--acc);color:#fff}
+[data-theme=dark] .bar,[data-theme=dark] .fbg{background:var(--line)}
+[data-theme=dark] .qli .ex,[data-theme=dark] .so,[data-theme=dark] .phrow span{color:#cfcfcb}
+[data-theme=dark] .outline .ot{color:#bdbdb8}
+[data-theme=dark] .outline a.les{color:var(--mut)}
+[data-theme=dark] .outline a.les.cur{color:var(--fg);background:var(--soft)}
+[data-theme=dark] .split .ha{background:#2c3340}
+[data-theme=dark] .call.trap{background:#3a2f17}
+[data-theme=dark] .call.trap b{color:#e0b25a}
+[data-theme=dark] .call.note{background:#23252b}
+[data-theme=dark] .card.drill{border-color:#34405a}
+[data-theme=dark] .trio>div,[data-theme=dark] .duo>div,[data-theme=dark] .wsteps li,[data-theme=dark] .lw-q{background:#22242a}
+[data-theme=dark] .aag .pho,[data-theme=dark] .aagl .pho{background:#4a3f1d;border-color:#7a6830}
+[data-theme=dark] .lecb{border-color:#34405a}
+[data-theme=dark] .lecb:disabled{background:var(--soft);border-color:var(--line)}
+[data-theme=dark] .bin:not(.arm):not(.over){border-color:var(--bd)}
+[data-theme=dark] .lwrz::after{border-color:#666}
+[data-theme=dark] .lwgrip i{background:#666}
+[data-theme=dark] .card .hl,[data-theme=dark] mark.lwhl,[data-theme=dark] .lwb.lwhit{background:var(--hlb)!important;box-shadow:0 0 0 5px var(--hlb);animation-name:hlind}
+@keyframes hlind{0%{background:transparent;box-shadow:0 0 0 5px transparent}35%{background:#7a6818;box-shadow:0 0 0 7px #7a6818}100%{background:#5a4d12;box-shadow:0 0 0 5px #5a4d12}}
+[data-theme=dark] .modal{background:rgba(0,0,0,.6)}
+@media (hover:hover){[data-theme=dark] .btn:hover:not(:disabled),[data-theme=dark] .opt:hover:not(:disabled),[data-theme=dark] .card.link:hover{border-color:#70737b}[data-theme=dark] .outline a:hover,[data-theme=dark] .flagi:hover{background:var(--soft)}}
+/* figures and drill pictures keep the light palette on a paper panel */
+[data-theme=dark] .fig{--fg:#1c1c1c;--mut:#666;--line:#ddd;--soft:#f5f5f3;--acc:#1f4b8f;--accbg:#eef2f9;--ok:#1d7a3a;--okbg:#eef7f0;--bad:#b42318;--badbg:#fdf1f0;--bg:#fff;--bd:#c8c8c8;color:#1c1c1c;background:#ebeae5!important;border-radius:8px}
+[data-theme=dark] .fig>svg{filter:brightness(.92)}
+[data-theme=dark] .limg img,[data-theme=dark] .lw img{filter:brightness(.9);background:#fff;border-radius:6px}
 </style>
 </head>
 <body>
@@ -311,7 +352,8 @@ mark.lwhl{background:#fff4b8;box-shadow:0 0 0 3px #fff4b8;color:inherit;border-r
 <div class="brand">BMSC 3401 · Exam 3 <span id="modlist"></span></div>
 <nav id="nav">
 <button data-t="mock" data-l="Mock exam">Mock exam</button><button data-t="practice" data-l="Practice">Practice</button><button data-t="sheet" data-l="Study guide">Study guide</button>
-</nav></div></header>
+</nav>
+<button id="thm" class="thm" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="knob"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button></div></header>
 <main id="main"></main>
 <footer>__VERSION__ · Progress is saved in this browser. <button class="btn link" id="reset">Reset progress</button></footer>
 <script>
@@ -326,6 +368,10 @@ __DATA__
 const KEY="bmsc3401-exam3";
 // mock timer pace: 96 s per question, so a 25-question mock is 40 minutes
 const Q_MS=96000;
+// dark/light switch (shared by the BMSC 3401 sites through one storage key)
+(function(){const b=document.getElementById("thm"),set=d=>{document.documentElement.dataset.theme=d?"dark":"light";b.setAttribute("aria-checked",d);b.title=d?"Switch to light mode":"Switch to dark mode";};
+  set(document.documentElement.dataset.theme==="dark");
+  b.addEventListener("click",()=>{const d=document.documentElement.dataset.theme!=="dark";set(d);try{localStorage.setItem("bmsc3401_theme",d?"dark":"light");}catch(e){}});})();
 let S={q:{},mocks:0,set:{timer:true,fb:"each",len:25},drills:{},flag:{},saved:{},pos:{}};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
 S.flag=S.flag||{};S.saved=S.saved||{};S.pos=S.pos||{};
@@ -540,9 +586,10 @@ function closeLec(){
   try{PHONE.removeEventListener("change",lecLayout);}catch(e){PHONE.removeListener(lecLayout);}
   ANIMS.delete(closeLec);
 }
-// ---- lecture button tutorial: points at the first lecture button that is fully on screen, once per page load ----
+// ---- lecture button tutorial: points at the first lecture button that is fully on screen; once dismissed it sleeps for 24 h ----
 const TUT_SVG='<svg viewBox="0 0 132 72" aria-hidden="true"><rect x="1" y="4" width="76" height="64" rx="4" fill="#fff" stroke="#bbb"/><rect x="7" y="10" width="22" height="7" rx="2" fill="#fff" stroke="#1f4b8f"/><rect x="7" y="23" width="60" height="3" fill="#ccc"/><rect x="7" y="30" width="52" height="3" fill="#ccc"/><rect x="7" y="40" width="60" height="7" rx="2" fill="#fff" stroke="#ddd"/><rect x="7" y="51" width="60" height="7" rx="2" fill="#fff" stroke="#ddd"/><rect x="62" y="14" width="68" height="56" rx="4" fill="#fff" stroke="#1f4b8f"/><rect x="62" y="14" width="68" height="9" rx="2" fill="#1f4b8f"/><rect x="68" y="29" width="54" height="3" fill="#ccc"/><rect x="66" y="36" width="60" height="7" fill="#fff4b8"/><rect x="68" y="38" width="50" height="3" fill="#999"/><rect x="68" y="48" width="56" height="3" fill="#ccc"/><rect x="68" y="55" width="44" height="3" fill="#ccc"/></svg>';
-let tutDone=false,tutEl=null,tutIO=null;
+const TUT_KEY="bmsc3401-exam3-tut",TUT_SLEEP=864e5;
+let tutDone=(()=>{try{return Date.now()-(+localStorage.getItem(TUT_KEY)||0)<TUT_SLEEP;}catch(e){return false;}})(),tutEl=null,tutIO=null;
 function tutWatch(b){if(tutDone||tutEl||!("IntersectionObserver" in window))return;
   if(!tutIO)tutIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&!tutEl&&!tutDone&&e.target.isConnected){tutShow(e.target);break;}},{threshold:1});
   tutIO.observe(b);}
@@ -559,7 +606,7 @@ function tutPos(){
   tutEl.style.left=(left+scrollX)+"px";tutEl.style.top=(r.bottom+scrollY+10)+"px";tutEl.style.setProperty("--ax",(r.left+r.width/2-left)+"px");
 }
 function tutDrop(){if(!tutEl)return;tutEl.remove();tutEl=null;removeEventListener("resize",tutPos);ANIMS.delete(tutDrop);}
-function tutDismiss(){tutDone=true;tutDrop();if(tutIO){tutIO.disconnect();tutIO=null;}}
+function tutDismiss(){if(!tutDone)try{localStorage.setItem(TUT_KEY,String(Date.now()));}catch(e){}tutDone=true;tutDrop();if(tutIO){tutIO.disconnect();tutIO=null;}}
 
 // ---- tabs ----
 let tab=null,st_,lastWheel=0,COAST=null,SUB=null;const tabs={};

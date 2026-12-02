@@ -488,15 +488,35 @@ def run(p, name, vw, vh):
         no_hscroll(page, "with tutorial")
     page.click(".tut")
     check(page.query_selector(".tut") is None, "tutorial closes on click")
-    page.reload()
-    page.wait_for_selector(".qcard")
-    page.query_selector(".lecb").scroll_into_view_if_needed()
-    page.evaluate("window.scrollBy(0,-120)")
-    try:
-        page.wait_for_selector(".tut", timeout=3000); ok = True
-    except Exception:
-        ok = False
-    check(ok, "tutorial shows again after reload")
+    def tut_after_reload():
+        page.reload()
+        page.wait_for_selector(".qcard")
+        page.query_selector(".lecb").scroll_into_view_if_needed()
+        page.evaluate("window.scrollBy(0,-120)")
+        try:
+            page.wait_for_selector(".tut", timeout=2000); return True
+        except Exception:
+            return False
+    check(page.evaluate("Date.now()-(+localStorage.getItem('bmsc3401-exam3-tut'))<5000"), "dismissing the tutorial saves the time")
+    check(not tut_after_reload(), "tutorial stays asleep after a reload within 24 h")
+    page.evaluate("localStorage.setItem('bmsc3401-exam3-tut',String(Date.now()-25*3600e3))")
+    check(tut_after_reload(), "tutorial shows again once 24 h have passed")
+    # dark/light switch: flips the theme, keeps figures on a light panel, and survives a reload
+    thm = page.query_selector("#thm")
+    check(thm is not None and thm.is_visible() and page.evaluate("document.documentElement.dataset.theme") == "light", "theme switch shows, light by default")
+    page.evaluate("document.querySelectorAll('.tut').forEach(t=>t.style.visibility='hidden')")
+    thm.click()
+    dark = page.evaluate("""(()=>{const bg=e=>getComputedStyle(e).backgroundColor;const f=document.querySelector('.fig');
+      return [document.documentElement.dataset.theme,localStorage.getItem('bmsc3401_theme'),bg(document.body),bg(document.querySelector('.qcard')),f?bg(f):'rgb(235, 234, 229)',document.getElementById('thm').getAttribute('aria-checked')]})()""")
+    check(dark[0] == "dark" and dark[1] == "dark" and dark[2] == "rgb(20, 21, 25)" and dark[3] == "rgb(29, 31, 36)" and dark[4] == "rgb(235, 234, 229)" and dark[5] == "true",
+          "theme switch turns on dark mode, saves it, and keeps figures light %s" % dark)
+    if phone:
+        no_hscroll(page, "with the theme switch")
+    page.reload(); page.wait_for_selector(".qcard")
+    check(page.evaluate("document.documentElement.dataset.theme") == "dark", "dark mode survives a reload")
+    page.click("#thm")
+    check(page.evaluate("document.documentElement.dataset.theme+localStorage.getItem('bmsc3401_theme')") == "lightlight", "theme switch back to light")
+    tut_after_reload()
 
     # open the window from an L1 question
     btns = page.query_selector_all(".lecb")
