@@ -167,3 +167,4 @@ Antonio gave the Module 6 PBOD case (the 6.4 team activity): Sandy Romero, 1 yea
 - Bank 281: ex 88 = 31.3%, scn 80 = 28.5%, calc 52 = 18.5%, why 36 = 12.8%, fig 25 = 8.9%. Beyond 16. Per LO: 6.1 30, 6.2 102, 6.3 24, 7.1 42, 7.2 40, 7.3 33, 7.4 10.
 - Checks: build OK, validate_hl 281/0, validate_lec 265/0, validate_inv 0 problems, quick_check ALL OK, test_site 352 ok / 0 failures at 1280 and 390, 0 em dashes. Screenshots: /tmp/shots (byobj_*, card_m6-pku, card_m6-msud, card_m7-drugs2).
 - Not committed (Antonio: no commit/push until he says).
+- Stage 7 and 7b committed and pushed Dec 1 as 6acfed4 (Antonio OK'd it). Site: https://atonioguy.github.io/study-guides/biochem-exam3.html (not linked from index.html; neither is Exam 2).
