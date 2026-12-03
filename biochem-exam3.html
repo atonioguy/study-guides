@@ -364,7 +364,7 @@ footer{padding-bottom:64px}
 </nav>
 <button id="thm" class="thm" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="knob"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button></div></header>
 <main id="main"></main>
-<footer>v1.2 · Progress is saved in this browser. <button class="btn link" id="reset">Reset progress</button></footer>
+<footer>v1.3 · Progress is saved in this browser. <button class="btn link" id="reset">Reset progress</button></footer>
 <button id="aa-chart-toggle" class="btn" type="button" aria-controls="aa-chart" aria-expanded="false">Amino acid chart</button>
 <section class="aa-chart-panel" id="aa-chart" role="dialog" aria-labelledby="aa-chart-title" hidden>
   <div class="aa-chart-head">
@@ -699,10 +699,10 @@ exp:"Aspartate (aspartic acid) and glutamate (glutamic acid) are the acidic amin
 stem:"Why does the side chain of glutamic acid accept protons?",
 opts:["To neutralize its negative charge","To gain a positive charge","To form a disulfide bond","To become hydrophobic"],ans:0,
 exp:"Acidic side chains carry a negative charge, and accepting a proton neutralizes it."},
-{id:"m6a14",lo:"6.1",src:"L1",ref:"m6-groups",type:"mc",kind:"why",inv:["m6-groups.c3"],
-stem:"In a water-soluble protein, why do side chains like leucine and valine end up in the interior?",
-opts:["They are hydrophobic and cluster away from the aqueous environment","They form peptide bonds with the center of the protein","They are positively charged and attract each other","They are always the first amino acids in the sequence"],ans:0,
-exp:"Hydrophobic side chains cluster inside the protein, away from water. This hydrophobic effect is the driving force for the 3D structure of water-soluble proteins."},
+{id:"m6a14",lo:"6.1",src:"L1",ref:"m6-groups",type:"mc",kind:"scn",inv:["m6-groups.c3"],
+stem:"As a water-soluble protein folds, which arrangement of its leucine, valine, lysine, and aspartate side chains is most likely?",
+opts:["Leucine and valine in the interior, lysine and aspartate facing the water","Leucine and valine facing the water, lysine and aspartate in the interior","Both pairs in the interior","Both pairs facing the water"],ans:0,
+exp:"Leucine and valine have nonpolar, hydrophobic side chains that tend to cluster away from water. Lysine and aspartate have charged side chains that tend to face the surrounding water."},
 {id:"m6a15",lo:"6.1",src:"L1",ref:"m6-groups",type:"mc",kind:"ex",inv:["m6-groups.c1","m6-groups.c2"],
 stem:"Which list contains only hydrophobic amino acids?",
 opts:["Alanine, valine, leucine","Glycine, alanine, valine","Serine, threonine, cysteine","Lysine, arginine, histidine"],ans:0,
