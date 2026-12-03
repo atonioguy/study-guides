@@ -265,13 +265,13 @@ details.drills{margin:6px 0 2px}details.drills summary{cursor:pointer;color:var(
 .lotip{position:absolute;z-index:60;max-width:min(300px,calc(100vw - 16px));background:var(--bg);border:1px solid var(--acc);border-radius:8px;padding:8px 10px;box-shadow:0 6px 20px rgba(0,0,0,.15);font-size:14px;line-height:1.4;color:var(--fg,#222)}
 .lot{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}
 .lecb:disabled{color:var(--mut);background:#f3f3f3;border-color:var(--line);cursor:default;opacity:.7}
-.lw{position:fixed;z-index:40;background:var(--bg);border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.18);display:flex;flex-direction:column;overflow:hidden}
+.lw,.aa-chart-panel{position:fixed;z-index:40;background:var(--bg);border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.18);display:flex;flex-direction:column;overflow:hidden}
 .lwgrip{display:none}
-.lwhead{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 12px;border-bottom:1px solid var(--line);background:var(--soft);cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
-.lwtitle{flex:1;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lwhead,.aa-chart-head{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 12px;border-bottom:1px solid var(--line);background:var(--soft);cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
+.lwtitle,.aa-chart-title{flex:1;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lwbody{flex:1;min-height:0;overflow:auto;padding:2px 16px 28px;font-size:15px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.lwrz{position:absolute;right:0;bottom:0;width:20px;height:20px;cursor:nwse-resize;touch-action:none}
-.lwrz::after{content:"";position:absolute;right:4px;bottom:4px;width:8px;height:8px;border-right:2px solid #999;border-bottom:2px solid #999}
+.lwrz,.aa-chart-resize{position:absolute;right:0;bottom:0;width:20px;height:20px;cursor:nwse-resize;touch-action:none}
+.lwrz::after,.aa-chart-resize::after{content:"";position:absolute;right:4px;bottom:4px;width:8px;height:8px;border-right:2px solid #999;border-bottom:2px solid #999}
 .lw.sheet{left:0;right:0;bottom:0;border-radius:12px 12px 0 0;border-bottom:0;box-shadow:0 -4px 20px rgba(0,0,0,.15)}
 .lw.sheet .lwgrip{display:flex;justify-content:center;padding:7px 0 3px;background:var(--soft);cursor:ns-resize;touch-action:none}
 .lwgrip i{width:40px;height:4px;border-radius:2px;background:#bbb}
@@ -349,11 +349,11 @@ mark.lwhl{background:#fff4b8;box-shadow:0 0 0 3px #fff4b8;color:inherit;border-r
 footer{padding-bottom:64px}
 #aa-chart{z-index:42}
 #aa-chart[hidden]{display:none}
-#aa-chart .lwtitle{padding:8px 0}
+#aa-chart .aa-chart-title{padding:8px 0}
 #aa-chart img{display:block;width:100%;flex:1;min-height:0;object-fit:contain}
 .aa-chart-credit{padding:4px 36px 5px 10px;font-size:11px;color:var(--mut)}
 .aa-chart-credit a{color:var(--acc)}
-#aa-chart .lwrz{width:32px;height:32px;border:0;background:transparent}
+#aa-chart .aa-chart-resize{width:32px;height:32px;border:0;background:transparent}
 </style>
 </head>
 <body>
@@ -366,9 +366,9 @@ footer{padding-bottom:64px}
 <main id="main"></main>
 <footer>__VERSION__ · Progress is saved in this browser. <button class="btn link" id="reset">Reset progress</button></footer>
 <button id="aa-chart-toggle" class="btn" type="button" aria-controls="aa-chart" aria-expanded="false">Amino acid chart</button>
-<section class="lw" id="aa-chart" role="dialog" aria-labelledby="aa-chart-title" hidden>
-  <div class="lwhead">
-    <div class="lwtitle" id="aa-chart-title" tabindex="0" aria-label="Amino acid chart. Use arrow keys to move.">Amino acid chart</div>
+<section class="aa-chart-panel" id="aa-chart" role="dialog" aria-labelledby="aa-chart-title" hidden>
+  <div class="aa-chart-head">
+    <div class="aa-chart-title" id="aa-chart-title" tabindex="0" aria-label="Amino acid chart. Use arrow keys to move.">Amino acid chart</div>
     <button class="btn sm" id="aa-chart-close" type="button">Close</button>
   </div>
   <img src="images/proteinogenic-amino-acids.svg" width="941" height="753" loading="lazy" draggable="false"
@@ -377,7 +377,7 @@ footer{padding-bottom:64px}
     <a href="https://commons.wikimedia.org/wiki/File:ProteinogenicAminoAcids.svg">TungstenEinsteinium</a> ·
     <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
   </div>
-  <button class="lwrz" type="button" aria-label="Resize chart with arrow keys"></button>
+  <button class="aa-chart-resize" type="button" aria-label="Resize chart with arrow keys"></button>
 </section>
 <script>
 const MODS=[];
@@ -1852,7 +1852,7 @@ const start=(location.hash||"").slice(1)||"mock";tab=null;go(tabs[start]?start:"
     geometry.left = initial.left + dx;
     geometry.top = initial.top + dy;
   });
-  const resize = chart.querySelector(".lwrz");
+  const resize = chart.querySelector(".aa-chart-resize");
   bindHandle(resize, resize, (initial, dx, dy) => {
     geometry.width = Math.min(initial.width + dx, document.documentElement.clientWidth - initial.left - margin);
     geometry.height = Math.min(initial.height + dy, innerHeight - initial.top - margin);
