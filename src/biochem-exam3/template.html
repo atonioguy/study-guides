@@ -345,6 +345,15 @@ mark.lwhl{background:#fff4b8;box-shadow:0 0 0 3px #fff4b8;color:inherit;border-r
 [data-theme=dark] .fig{--fg:#1c1c1c;--mut:#666;--line:#ddd;--soft:#f5f5f3;--acc:#1f4b8f;--accbg:#eef2f9;--ok:#1d7a3a;--okbg:#eef7f0;--bad:#b42318;--badbg:#fdf1f0;--bg:#fff;--bd:#c8c8c8;color:#1c1c1c;background:#ebeae5!important;border-radius:8px}
 [data-theme=dark] .fig>svg{filter:brightness(.92)}
 [data-theme=dark] .limg img,[data-theme=dark] .lw img{filter:brightness(.9);background:#fff;border-radius:6px}
+#aa-chart-toggle{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:41;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+footer{padding-bottom:64px}
+#aa-chart{z-index:42}
+#aa-chart[hidden]{display:none}
+#aa-chart .lwtitle{padding:8px 0}
+#aa-chart img{display:block;width:100%;flex:1;min-height:0;object-fit:contain}
+.aa-chart-credit{padding:4px 36px 5px 10px;font-size:11px;color:var(--mut)}
+.aa-chart-credit a{color:var(--acc)}
+#aa-chart .lwrz{width:32px;height:32px;border:0;background:transparent}
 </style>
 </head>
 <body>
@@ -356,6 +365,20 @@ mark.lwhl{background:#fff4b8;box-shadow:0 0 0 3px #fff4b8;color:inherit;border-r
 <button id="thm" class="thm" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="knob"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button></div></header>
 <main id="main"></main>
 <footer>__VERSION__ · Progress is saved in this browser. <button class="btn link" id="reset">Reset progress</button></footer>
+<button id="aa-chart-toggle" class="btn" type="button" aria-controls="aa-chart" aria-expanded="false">Amino acid chart</button>
+<section class="lw" id="aa-chart" role="dialog" aria-labelledby="aa-chart-title" hidden>
+  <div class="lwhead">
+    <div class="lwtitle" id="aa-chart-title" tabindex="0" aria-label="Amino acid chart. Use arrow keys to move.">Amino acid chart</div>
+    <button class="btn sm" id="aa-chart-close" type="button">Close</button>
+  </div>
+  <img src="images/proteinogenic-amino-acids.svg" width="941" height="753" loading="lazy" draggable="false"
+    alt="Structures, abbreviations and pKa values of 21 proteinogenic amino acids grouped by side-chain properties">
+  <div class="aa-chart-credit">
+    <a href="https://commons.wikimedia.org/wiki/File:ProteinogenicAminoAcids.svg">TungstenEinsteinium</a> ·
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+  </div>
+  <button class="lwrz" type="button" aria-label="Resize chart with arrow keys"></button>
+</section>
 <script>
 const MODS=[];
 </script>
@@ -1760,6 +1783,90 @@ document.getElementById("reset").addEventListener("click",function(){
   else{this.dataset.arm="1";this.textContent="Tap again to reset";setTimeout(()=>{this.textContent="Reset progress";delete this.dataset.arm;},3000);}
 });
 const start=(location.hash||"").slice(1)||"mock";tab=null;go(tabs[start]?start:"mock");
+})();
+</script>
+<script>
+(() => {
+  const toggle = document.getElementById("aa-chart-toggle");
+  const chart = document.getElementById("aa-chart");
+  const close = document.getElementById("aa-chart-close");
+  const title = document.getElementById("aa-chart-title");
+  const margin = 8;
+  let geometry;
+
+  function layout() {
+    const width = document.documentElement.clientWidth - 2 * margin;
+    const height = innerHeight - 2 * margin;
+    geometry.width = Math.min(width, Math.max(180, geometry.width));
+    geometry.height = Math.min(height, Math.max(140, geometry.height));
+    geometry.left = Math.max(margin, Math.min(width + margin - geometry.width, geometry.left));
+    geometry.top = Math.max(margin, Math.min(height + margin - geometry.height, geometry.top));
+    for (const [name, value] of Object.entries(geometry)) chart.style[name] = value + "px";
+  }
+
+  function setOpen(open) {
+    chart.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) {
+      if (!geometry) {
+        const width = Math.min(620, Math.round(document.documentElement.clientWidth * .78));
+        geometry = {width, height: Math.round(width * .8 + 64),
+          left: document.documentElement.clientWidth - width - 16, top: 64};
+      }
+      layout();
+      title.focus();
+    } else {
+      toggle.focus();
+    }
+  }
+
+  function bindHandle(pointerTarget, keyTarget, adjust) {
+    let start;
+    pointerTarget.addEventListener("pointerdown", event => {
+      if (start || event.button !== 0 || (pointerTarget !== keyTarget && event.target.closest("button"))) return;
+      event.preventDefault();
+      pointerTarget.setPointerCapture(event.pointerId);
+      start = {id: event.pointerId, x: event.clientX, y: event.clientY, geometry: {...geometry}};
+    });
+    pointerTarget.addEventListener("pointermove", event => {
+      if (start?.id === event.pointerId) {
+        adjust(start.geometry, event.clientX - start.x, event.clientY - start.y);
+        layout();
+      }
+    });
+    pointerTarget.addEventListener("lostpointercapture", () => { start = undefined; });
+
+    keyTarget.addEventListener("keydown", event => {
+      const directions = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]};
+      const direction = directions[event.key];
+      if (!Array.isArray(direction)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const step = event.shiftKey ? 40 : 12;
+      adjust({...geometry}, direction[0] * step, direction[1] * step);
+      layout();
+    });
+  }
+
+  bindHandle(title.parentElement, title, (initial, dx, dy) => {
+    geometry.left = initial.left + dx;
+    geometry.top = initial.top + dy;
+  });
+  const resize = chart.querySelector(".lwrz");
+  bindHandle(resize, resize, (initial, dx, dy) => {
+    geometry.width = Math.min(initial.width + dx, document.documentElement.clientWidth - initial.left - margin);
+    geometry.height = Math.min(initial.height + dy, innerHeight - initial.top - margin);
+  });
+
+  toggle.addEventListener("click", () => setOpen(chart.hidden));
+  close.addEventListener("click", () => setOpen(false));
+  chart.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.stopPropagation();
+      setOpen(false);
+    }
+  });
+  addEventListener("resize", () => { if (!chart.hidden) layout(); });
 })();
 </script>
 </body>
