@@ -364,7 +364,7 @@ footer{padding-bottom:64px}
 </nav>
 <button id="thm" class="thm" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="knob"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button></div></header>
 <main id="main"></main>
-<footer>v1.3 · Progress is saved in this browser. <button class="btn link" id="reset">Reset progress</button></footer>
+<footer>v1.4 · Progress is saved in this browser. <button class="btn link" id="reset">Reset progress</button></footer>
 <button id="aa-chart-toggle" class="btn" type="button" aria-controls="aa-chart" aria-expanded="false">Amino acid chart</button>
 <section class="aa-chart-panel" id="aa-chart" role="dialog" aria-labelledby="aa-chart-title" hidden>
   <div class="aa-chart-head">
@@ -711,10 +711,10 @@ exp:"Alanine, valine and leucine are all hydrophobic. Glycine is non-polar but h
 stem:"A short peptide has one lysine, one arginine and one aspartate, plus several alanines. Counting only side-chain charges, what is its net charge?",
 opts:["−1","0","+1","+3"],ans:2,
 exp:"Lysine and arginine are positively charged and aspartate is negatively charged, so +1 +1 −1 = +1. Alanine's side chain has no charge."},
-{id:"m6a17",lo:"6.1",src:"L1",ref:"m6-groups",type:"mc",kind:"calc",inv:["m6-groups.c1","m6-groups.c2"],fixed:true,
-stem:"How many of these amino acids are hydrophobic: glycine, alanine, serine, leucine, proline, lysine?",
-opts:["2","3","4","5"],ans:1,
-exp:"Alanine, leucine and proline are hydrophobic. Glycine is non-polar but hydrophilic, serine is polar neutral and lysine is basic."},
+{id:"m6a17",lo:"6.1",src:"L1",ref:"m6-groups",type:"mc",kind:"scn",inv:["m6-groups.c1","m6-groups.c4","m6-groups.c6"],
+stem:"A mutation changes one amino acid in a protein. Which substitution would make that position more hydrophobic?",
+opts:["Serine → leucine","Leucine → alanine","Alanine → serine","Serine → lysine"],ans:0,
+exp:"Serine has a polar side chain and leucine has a hydrophobic one. Leucine and alanine are both hydrophobic. Replacing alanine with serine makes the position less hydrophobic, and replacing serine with lysine introduces a positive charge."},
 {id:"m6a18",lo:"6.1",src:"L1",ref:"m6-groups",type:"mc",kind:"ex",inv:["m6-groups.c4"],
 stem:"Which amino acid's side chain can pair with another of the same kind to form a disulfide bond that stabilizes protein structure?",
 opts:["Cysteine","Serine","Methionine","Histidine"],ans:0,
@@ -1330,7 +1330,7 @@ m6a13:"which they neutralize by accepting protons",
 m6a14:"This is the hydrophobic effect, and it is the driving force for the 3D structure of water-soluble proteins.",
 m6a15:"All of them are hydrophobic except glycine.",
 m6a16:"Lysine and arginine have a hydrocarbon backbone with a positive charge at the end.",
-m6a17:"Aliphatic: glycine, alanine, valine, leucine, isoleucine, proline",
+m6a17:"Hydroxylic (–OH): serine, threonine",
 m6a18:"Pairs of cysteine sulfhydryl groups can form disulfide bonds, which stabilize protein structure.",
 m6a19:"Aspartic acid, glutamic acid, arginine, lysine and histidine, plus tyrosine and cysteine.",
 m6a20:"Alpha helix: the more common one.",
@@ -1491,7 +1491,7 @@ m6a13:["m6L1-b8","Acidic amino acids accept protons to neutralize their negative
 m6a14:["m6L1-b8","This is the driving force for the 3D structure of water-soluble proteins."],
 m6a15:["m6L1-b8","*Hydrophilic and non-polar. All the rest are hydrophobic"],
 m6a16:["m6L1-b8","Lysine and Arginine have a hydrocarbone backbone with a terminal positive charge."],
-m6a17:["m6L1-b8","Aliphatic: Glycine*, Alanine, Valine, Leucine, Isoleucine, Proline"],
+m6a17:["m6L1-b8",["Aliphatic: Glycine*, Alanine, Valine, Leucine, Isoleucine, Proline","Hydroxylic (have -OH in their side chain): Serine and Threonine"]],
 m6a18:["m6L1-b8","Cysteine contains a sulfhydryl group for a side chain."],
 m6a19:["m6L1-b8","along with the side chains of tyrosine and cysteine are all ionizable"],
 m6a20:["m6L1-b14","Which is more common?",{ans:true}],
