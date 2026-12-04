@@ -771,6 +771,40 @@ def q_pep(res=("Gly","Ala","Ser","Lys"),ends=(1,2),bond=3):
         bx=xs[0]+78;o.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1.5"/>'%(bx,y-4,bx,40,MUT)+_num(bx,28,bond))
     o.append('</svg>'); return "".join(o)
 
+def a_peptide_bond():
+    """Show the carbon-to-nitrogen bond between two amino acid residues."""
+    svg = _q(480, 152, 19)
+    svg.insert(1, '<title>A peptide bond joins the carbonyl carbon of one residue to the nitrogen of the next.</title>')
+    y = 84
+    for left, right in ((61, 98), (130, 184), (287, 330), (363, 396)):
+        svg.append(_bond(left, y, right, y))
+    svg.append(_bond(194, 56, 194, 73, True))
+    for x in (113, 346):
+        svg.append(_bond(x, 96, x, 118))
+    svg.append('<path d="M206 84 H258 M232 30 V77" stroke="%s" stroke-width="3" fill="none"/>' % ACC)
+    for x, baseline, label in ((39, 90, "H₂N"), (113, 90, "CH"), (194, 90, "C"),
+                               (274, 90, "NH"), (346, 90, "CH"), (424, 90, "COOH"),
+                               (194, 50, "O"), (113, 138, "R₁"), (346, 138, "R₂")):
+        svg.append(T(x, baseline, label, text_anchor="middle", fill=FG, font_weight="600"))
+    svg.append(T(232, 22, "Peptide bond", text_anchor="middle", fill=ACC, font_weight="700"))
+    svg.append('</svg>')
+    return "".join(svg)
+
+def a_seven_residues():
+    """Draw seven residues with one bond between each neighboring pair."""
+    svg = _q(480, 128, 19)
+    svg.insert(1, '<title>Seven amino acid residues in one chain, joined by six peptide bonds.</title>')
+    svg.append(T(240, 27, "7 amino acid residues", text_anchor="middle", fill=FG, font_weight="600"))
+    centers = range(48, 433, 64)
+    for left, right in zip(centers, centers[1:]):
+        svg.append('<line x1="%d" y1="66" x2="%d" y2="66" stroke="%s" stroke-width="4"/>' %
+                   (left + 12, right - 12, ACC))
+    for number, x in enumerate(centers, 1):
+        svg.append(_num(x, 66, number))
+    svg.append(T(240, 109, "6 peptide bonds", text_anchor="middle", fill=ACC, font_weight="700"))
+    svg.append('</svg>')
+    return "".join(svg)
+
 # ---------- L2: nitrogen assimilation, alpha-ketoglutarate to glutamate to glutamine ----------
 def q_nas(enz=(1,2),mid=3):
     """Alpha-ketoglutarate -> glutamate -> glutamine, NH4+ in on each arrow. enz: two enzyme names or badges; mid: glutamate or a badge."""
@@ -1103,6 +1137,8 @@ figs={
  # carbamoyl phosphate synthetase II 1, aspartate 2
  "q-pyr":q_pyr(enz=1,asp=2),
  # ================= Answer diagrams (labels filled in) =================
+ "a-peptide-bond":a_peptide_bond(),
+ "a-seven-residues":a_seven_residues(),
  "a-nas":q_nas(enz=("Glutamate dehydrogenase","Glutamine synthetase"),mid="Glutamate"),
  "a-urea":q_urea(),
  "a-shuf":q_shuf(),
