@@ -237,7 +237,18 @@ h2.lohead .eyebrow{display:block;margin-bottom:2px}
 .call.note{background:#f4f4f1}.call.note>b{color:var(--mut)}
 .limg{margin:4px 0 12px}.limg img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
 .credit{font-size:13px;color:var(--mut);margin:4px 0 0}
-.fb>.limg{max-width:520px;margin:10px 0 8px}
+.answer-figure{margin:8px 0}
+.btn.answer-figure-preview{display:inline-grid;grid-template-columns:112px minmax(0,max-content);grid-template-rows:70px;align-items:center;gap:8px;max-width:100%;padding:4px 10px 4px 4px;color:var(--acc);cursor:zoom-in}
+.answer-figure-preview img,.answer-figure-preview svg{display:block;width:112px;height:70px;object-fit:contain;background:#fff;border-radius:4px}
+.answer-figure-preview span{grid-area:1/2;text-align:left;line-height:1.2}
+.answer-figure-viewer{width:min(1040px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);overscroll-behavior:contain}
+.answer-figure-viewer::backdrop{background:rgba(0,0,0,.65)}
+html:has(.answer-figure-viewer[open]){overflow:hidden}
+.answer-figure-viewer>figure{margin:0}
+.answer-figure-toolbar{display:flex;justify-content:flex-end;margin-bottom:8px}
+.answer-figure-full{display:grid;place-items:center;background:#fff;border-radius:6px;overflow:hidden}
+.answer-figure-full img,.answer-figure-full svg{display:block;max-width:100%;max-height:calc(100dvh - 116px);height:auto;object-fit:contain}
+.answer-figure-full svg{width:100%}
 .fb .rev,.fb .prac{display:inline-block;margin:8px 0 0;padding:0;font-size:15px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-start;justify-content:center;padding:20px 10px;overflow:auto;z-index:50}
 .modal>.mbox{background:var(--bg,#fff);border-radius:12px;max-width:760px;width:100%;padding:6px 6px 12px}
@@ -365,7 +376,7 @@ footer{padding-bottom:64px}
 </nav>
 <button id="thm" class="thm" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="knob"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button></div></header>
 <main id="main"></main>
-<footer>v1.5 · Progress is saved in this browser. <button class="btn link" id="reset">Reset progress</button></footer>
+<footer>v1.6 · Progress is saved in this browser. <button class="btn link" id="reset">Reset progress</button></footer>
 <button id="aa-chart-toggle" class="btn" type="button" aria-controls="aa-chart" aria-expanded="false">Amino acid chart</button>
 <section class="aa-chart-panel" id="aa-chart" role="dialog" aria-labelledby="aa-chart-title" hidden>
   <div class="aa-chart-head">
@@ -2714,6 +2725,30 @@ function imageFigure(img){
     h("img",{src:img.src,alt:img.alt,width,height,loading:"lazy"}),
     h("figcaption",{class:"credit",html:img.credit}));
 }
+function answerFigure(img,key){
+  const source=img?imageFigure(img):fig(key);
+  if(!source)return null;
+  const [media,credit]=source.children;
+  const label=img?.alt?"View full figure: "+img.alt:"View full figure";
+  const preview=h("button",{class:"btn sm answer-figure-preview",type:"button","aria-haspopup":"dialog","aria-label":label,
+    onclick:()=>openAnswerFigure(preview,media,credit)},media,h("span",null,"View full figure"));
+  return h("figure",{class:"answer-figure"},preview,credit);
+}
+function openAnswerFigure(preview,media,credit){
+  const dialog=h("dialog",{class:"answer-figure-viewer","aria-label":"Full answer figure"});
+  const close=h("button",{class:"btn sm",type:"button",autofocus:true,onclick:()=>dialog.close()},"Close");
+  dialog.append(h("div",{class:"answer-figure-toolbar"},close),
+    h("figure",null,h("div",{class:"answer-figure-full"},media),credit?.cloneNode(true)));
+  dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+  dialog.addEventListener("keydown",event=>{if(event.key==="Escape")event.stopPropagation();});
+  dialog.addEventListener("close",()=>{
+    preview.prepend(media);
+    dialog.remove();
+    preview.focus({preventScroll:true});
+  },{once:true});
+  document.body.append(dialog);
+  dialog.showModal();
+}
 // btn=true turns the M#L# tag into the lecture-window button (never passed during an active mock)
 // full LO wording (each module's los titles, the course's own wording); shown on hover over "LO x.y"
 const LOFULL=Object.fromEntries(LOS.map(l=>[l.id,l.title]));
@@ -2770,8 +2805,8 @@ function explain(q,ok,skipped,shown){
   d.append(h("div",{html:q.exp}));
   // Answer figures are revealed with the feedback. expimg:true reuses the linked lesson's image.
   const img=q.expimg===true?LES[q.ref]?.img:q.expimg;
-  if(img)d.append(imageFigure(img));
-  if(q.expfig){const f=fig(q.expfig);if(f){f.style.maxWidth="460px";d.append(f);}}
+  const visual=answerFigure(img,q.expfig);
+  if(visual)d.append(visual);
   if(q.steps){const det=h("details",{class:"steps"},h("summary",null,"Work it through"),h("ol",null,q.steps.map(s=>h("li",{html:s}))));d.append(det);}
   if(q.ref&&LES[q.ref])d.append(h("div",null,h("button",{class:"btn link rev",type:"button",onclick:()=>openLesson(q.ref,q.hl)},"Review: "+LES[q.ref].h)));
   // a missed question whose lesson has a drill offers it (not during a mock: the timer would keep running behind it)
