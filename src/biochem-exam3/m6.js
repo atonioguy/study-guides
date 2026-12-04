@@ -13,6 +13,13 @@ credit:"<a href=\"https://commons.wikimedia.org/wiki/File:Cartoon_of_protein_hyd
 secondaryStructure:{src:"images/biochem-exam3-feedback/alpha-helix-beta-sheet.webp",
 alt:"A three-strand beta sheet and an alpha helix, shown as ribbons and as backbones with dotted hydrogen bonds.",
 credit:"<a href=\"https://commons.wikimedia.org/wiki/File:Alpha_beta_structure_(full).png\" target=\"_blank\" rel=\"noopener noreferrer\">Thomas Shafee</a> · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0</a>"},
+secondaryHydrogenBonds:{
+alt:"Backbone hydrogen bonds in an alpha helix and a beta sheet",
+panels:[
+{src:"images/biochem-exam3-feedback/qbb-alpha-helix.webp",alt:"An alpha helix with a dashed hydrogen bond between backbone N–H and C=O groups on different turns."},
+{src:"images/biochem-exam3-feedback/qbb-beta-sheet.webp",alt:"A beta sheet with dashed hydrogen bonds between backbone N–H and C=O groups on neighboring strands."}
+],
+credit:"<a href=\"https://www.youtube.com/channel/UC5YJ_XQur-qsX3a-Aicz9Lw\" target=\"_blank\" rel=\"noopener noreferrer\">Quick Biochemistry Basics (QBB)</a>"},
 proteinLevels:{src:"images/biochem-exam3-feedback/protein-structure-levels.webp",
 alt:"Four levels of protein structure shown in order: the amino acid sequence, a beta sheet and alpha helix, one folded chain, and three folded chains assembled together.",
 credit:"<a href=\"https://commons.wikimedia.org/wiki/File:Protein_structure_(full).png\" target=\"_blank\" rel=\"noopener noreferrer\">Thomas Shafee</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY 4.0</a>"},
@@ -247,7 +254,16 @@ b:`<p>18 of the 20 common amino acids are glucogenic, and 14 of those 18 are str
 <tr><td>Phenyl&shy;alanine, tyrosine</td><td>Acetoacetyl CoA</td><td>Fumarate</td></tr></table>`,
 so:"18 glucogenic (14 strictly) and 6 ketogenic. Only leucine and lysine are strictly ketogenic; tryptophan, isoleucine, phenylalanine and tyrosine are both."},
 
-{drill:"m6d2"}
+{drill:"m6d2"},
+{id:"m6-where",h:"Where it happens and how it's regulated",
+b:`<table class="pathway-summary"><tr><th scope="col">Pathway</th><th scope="col">Where</th><th scope="col">Regulation</th></tr>
+<tr><th scope="row">Amino acid synthesis</th><td>–</td><td>Amino acid levels control enzyme amount and activity by feedback inhibition.</td></tr>
+<tr><th scope="row">Trans&shy;amination and deamination</th><td>Liver</td><td>Glutamate dehydrogenase is the central regulatory enzyme.</td></tr>
+<tr><th scope="row">Protein digestion</th><td>Stomach, then small intestine (pancreatic proteases, then intestinal peptidases).</td><td>Stomach acid activates pepsin.</td></tr>
+<tr><th scope="row">Protein turnover</th><td>Proteasomes (short-lived, misfolded proteins). Lysosomes (long-lived intracellular proteins).</td><td>Proteasomes degrade ubiquitin-tagged proteins using ATP.</td></tr>
+<tr><th scope="row">Urea cycle</th><td>Liver. Steps 1 and 2 are in the mitochondrial matrix. Steps 3 to 5 are in the cytosol.</td><td>CPS I makes carbamoyl phosphate in step 1, the rate-limiting step. N-acetylglutamate activates CPS I.</td></tr>
+<tr><th scope="row">Extra glutamine</th><td>Glutaminase releases ammonia in the intestinal tract, kidneys and liver.</td><td>–</td></tr></table>`,
+so:"CPS I controls the urea cycle, which starts in the matrix and finishes in the cytosol. Amino acid synthesis is controlled by feedback inhibition, and glutamate dehydrogenase is the central regulatory enzyme of amino acid metabolism."}
 ],
 "6.3":[
 // ---------------- L2 Biosynthesis of Non-Essential Amino Acids ----------------
@@ -372,7 +388,7 @@ exp:"A primary structure is always written from the N-terminal to the C-terminal
 stem:"A mutation in one gene changes a single amino acid in a protein's sequence. What can that do to the protein?",
 opts:["It can alter the entire protein, because side chains decide how the chain folds","Nothing, because one amino acid is too small to change how a protein folds","It can only change the protein's quaternary structure, never the others","It removes the protein's peptide bonds on both sides of that amino acid"],ans:0,
 exp:"The order of amino acids is set by the DNA, and the side chains in that sequence interact to form the final protein. Altering even a single amino acid can alter the entire protein."},
-{id:"m6a24",lo:"6.1",src:"L1",ref:"m6-levels",type:"mc",kind:"ex",inv:["m6-levels.c3"],expimg:M6_FEEDBACK_IMAGES.secondaryStructure,
+{id:"m6a24",lo:"6.1",src:"L1",ref:"m6-levels",type:"mc",kind:"ex",inv:["m6-levels.c3"],expimg:M6_FEEDBACK_IMAGES.secondaryHydrogenBonds,
 stem:"What forms the hydrogen bonds that hold secondary structure together?",
 opts:["The oxygen and hydrogen of the peptide bonds","The side chains of neighboring amino acids","Pairs of cysteine sulfhydryl groups","Separate polypeptide subunits"],ans:0,
 exp:"Secondary structure comes from hydrogen bonds between the oxygen and hydrogen of the peptide bonds. The side chains stick out, free for later levels."},
@@ -782,6 +798,18 @@ exp:"Excess amino acids can't be stored and are broken down. Their amine groups 
 {id:"m6d31",lo:"6.2",src:"L4",ref:"m6-urea",type:"tf",kind:"ex",inv:["m6-urea.c6"],
 stem:"Arginase hydrolyzes arginine into urea and citrulline.",ans:false,
 exp:"Arginase hydrolyzes arginine into urea and ornithine. Citrulline is made at step 2."},
+{id:"m6d32",lo:"6.2",src:"L4",ref:"m6-where",type:"mc",kind:"calc",inv:["m6-urea.c1","m6-digest.c1"],
+stem:"Where do the two parts of the urea cycle occur, and where does protein digestion begin?",
+opts:["Steps 1–2: matrix. Steps 3–5: cytosol. Digestion: stomach.","Steps 1–2: cytosol. Steps 3–5: matrix. Digestion: stomach.","Steps 1–2: matrix. Steps 3–5: cytosol. Digestion: small intestine.","Steps 1–2: cytosol. Steps 3–5: matrix. Digestion: small intestine."],ans:0,
+exp:"The urea cycle starts in the mitochondrial matrix and finishes in the cytosol. Protein digestion starts in the acidic stomach."},
+{id:"m6d33",lo:"6.2",src:"L4",ref:"m6-where",type:"mc",kind:"scn",inv:["m6-aareg.c1","m6-urea.c2"],
+stem:"A liver cell has excess serine and too little N-acetylglutamate. How do serine synthesis and step 1 of the urea cycle respond?",
+opts:["Serine synthesis slows. Step 1 slows.","Serine synthesis slows. Step 1 speeds up.","Serine synthesis speeds up. Step 1 slows.","Serine synthesis speeds up. Step 1 speeds up."],ans:0,
+exp:"Excess serine slows serine synthesis by feedback inhibition. Less N-acetylglutamate means less activation of CPS I, which slows the first step of the urea cycle."},
+{id:"m6d34",lo:"6.2",src:"L4",ref:"m6-where",type:"mc",kind:"ex",inv:["m6-urea.c2","m6-urea.c6","m6-ubq.c3","m6-digest.c2"],
+stem:"Which reaction takes place in the mitochondrial matrix?",
+opts:["CPS I makes carbamoyl phosphate.","Arginase makes urea and ornithine.","The proteasome degrades ubiquitin-tagged proteins.","Pepsin cleaves dietary proteins into fragments."],ans:0,
+exp:"CPS I forms carbamoyl phosphate in the first step of the urea cycle, in the mitochondrial matrix."},
 {id:"m6e01",lo:"6.2",src:"L5",ref:"m6-gk",type:"mc",kind:"ex",inv:["m6-gk.c1"],t:["chk"],k:["m6-gk.k1"],fixed:true,
 stem:"Mark the amino acid as either glucogenic, ketogenic, or both: Glycine",
 opts:["Glucogenic", "Ketogenic", "Both"],ans:0,
@@ -1075,6 +1103,9 @@ m6d28:"There are five reactions",
 m6d29:"Ornithine is regenerated with each turn, so the cycle can continue.",
 m6d30:"converting it to urea, which leaves in the urine",
 m6d31:"hydrolyzes arginine into urea and ornithine",
+m6d32:"Steps 1 and 2 are in the mitochondrial matrix. Steps 3 to 5 are in the cytosol.",
+m6d33:"N-acetylglutamate activates CPS I.",
+m6d34:"CPS I makes carbamoyl phosphate in step 1",
 m6e01:"14 of those 18 are strictly glucogenic",
 m6e02:"Isoleucine",
 m6e03:"14 of those 18 are strictly glucogenic",
@@ -1236,6 +1267,9 @@ m6d28:["m6L4-b18",["A second amino group is transfered to citrulline from aspart
 m6d29:["m6L4-b16","Ornithine is regenerated with each turn of the cycle so we can continue the cycle."],
 m6d30:["m6L4-b13","where ammonia is rapidly removed from circulation by the liver, converted to urea, and then removed via the urine"],
 m6d31:["m6L4-b16","Arginine is hydrolyzed into urea and ornithine"],
+m6d32:["m6L4-b15","the first two take place in the mitochondria, and the last three occur in the cytosol"],
+m6d33:["m6L4-b16","The enzyme is regulated via an allosteric activator."],
+m6d34:["m6L4-b16","THIS is the rate limiting step of the cycle."],
 m6e01:["m6L5-b7","Glycine",{ans:true}],
 m6e02:["m6L5-b7","Isoleucine",{ans:true}],
 m6e03:["m6L5-b7","Valine",{ans:true}],

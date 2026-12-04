@@ -72,6 +72,11 @@ table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
 th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 th{font-weight:600;background:var(--soft)}
 .tw{overflow-x:auto}
+.pathway-summary{table-layout:fixed;line-height:1.45;overflow-wrap:anywhere}
+.pathway-summary th:first-child{width:30%}
+.pathway-summary th:nth-child(2){width:32%}
+.pathway-summary th,.pathway-summary td{padding:6px}
+.pathway-summary th[scope=row]{background:transparent}
 .conf{border-left:3px solid var(--acc);padding:4px 10px;background:var(--accbg)}
 ul,ol{padding-left:22px}
 li{margin:3px 0}
@@ -239,12 +244,16 @@ h2.lohead .eyebrow{display:block;margin-bottom:2px}
 .credit{font-size:13px;color:var(--mut);margin:4px 0 0}
 .answer-figure{margin:8px 0}
 .btn.answer-figure-preview{display:inline-grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;width:min(242px,100%);height:142px;padding:4px;cursor:zoom-in}
+.btn.answer-figure-preview-paired{width:min(490px,100%);height:auto;aspect-ratio:490/142}
 .answer-figure-preview img,.answer-figure-preview svg{display:block;width:100%;height:100%;object-fit:contain;background:#fff;border-radius:4px}
+.answer-figure-panels{display:grid;justify-items:center;gap:8px;width:100%}
+.answer-figure-preview .answer-figure-panels{height:100%;grid-template:minmax(0,1fr) / repeat(2,minmax(0,1fr));gap:6px}
 .answer-figure-viewer{width:min(1040px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);overscroll-behavior:contain}
 .answer-figure-viewer::backdrop{background:rgba(0,0,0,.65)}
 html:has(.answer-figure-viewer[open]){overflow:hidden}
 .answer-figure-viewer>figure{margin:0}
 .answer-figure-toolbar{display:flex;justify-content:flex-end;margin-bottom:8px}
+.answer-figure-viewer:has(.answer-figure-panels) .answer-figure-toolbar{position:sticky;top:0;background:var(--bg)}
 .answer-figure-full{display:grid;place-items:center;background:#fff;border-radius:6px;overflow:hidden}
 .answer-figure-full img,.answer-figure-full svg{display:block;max-width:100%;max-height:calc(100dvh - 116px);height:auto;object-fit:contain}
 .answer-figure-full svg{width:100%}
@@ -425,10 +434,16 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function seeded(str){let x=0;for(const c of str)x=(x*31+c.charCodeAt(0))|0;return()=>{x=(x*1103515245+12345)|0;return((x>>>8)&0xffff)/65536;};}
 function seededShuffle(a,seed){const r=seeded(seed);a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function fig(k){if(!k||!FIGS[k])return null;return h("div",{class:"fig",html:FIGS[k]});}
-function imageFigure(img){
+function figureImage(img){
   const [width,height]=IMGDIM[img.src]||[];
+  return h("img",{src:img.src,alt:img.alt,width,height,loading:"lazy"});
+}
+function imageFigure(img){
+  const media=img.panels
+    ?h("span",{class:"answer-figure-panels"},img.panels.map(figureImage))
+    :figureImage(img);
   return h("figure",{class:"limg"},
-    h("img",{src:img.src,alt:img.alt,width,height,loading:"lazy"}),
+    media,
     h("figcaption",{class:"credit",html:img.credit}));
 }
 function answerFigure(img,key){
@@ -436,7 +451,8 @@ function answerFigure(img,key){
   if(!source)return null;
   const [media,credit]=source.children;
   const label=img?.alt?"View full figure: "+img.alt:"View full figure";
-  const preview=h("button",{class:"btn sm answer-figure-preview",type:"button","aria-haspopup":"dialog","aria-label":label,
+  const previewClass="btn sm answer-figure-preview"+(img?.panels?" answer-figure-preview-paired":"");
+  const preview=h("button",{class:previewClass,type:"button","aria-haspopup":"dialog","aria-label":label,
     onclick:()=>openAnswerFigure(preview,media,credit)},media);
   return h("figure",{class:"answer-figure"},preview,credit);
 }

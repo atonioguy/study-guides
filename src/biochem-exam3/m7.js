@@ -153,7 +153,15 @@ b:`<table><tr><th></th><th>Purines</th><th>Pyrimidines</th></tr>
 <tr><td>Pathway</td><td>Urea cycle</td><td>Pyrimidine synthesis</td></tr></table>`,
 so:"Same ribose source. Glycine vs aspartate, ring on the ribose vs ring first, IMP vs UMP, and CPS II only for pyrimidines."},
 
-{drill:"m7d2"}
+{drill:"m7d2"},
+{id:"m7-where",h:"Where it happens and how it's regulated",
+b:`<table class="pathway-summary"><tr><th scope="col">Pathway</th><th scope="col">Where</th><th scope="col">Regulation</th></tr>
+<tr><th scope="row">Pentose phosphate pathway</th><td>Cytosol of most tissues, especially liver, adipose tissue, mammary glands and bone marrow.</td><td>G6PD catalyzes step 1, the commitment and rate-limiting step. NADPH feedback lowers NADP⁺ availability.</td></tr>
+<tr><th scope="row">De novo purine synthesis</th><td>Cytosol, mostly in the liver*</td><td>PRPP concentration depends on the supply of R5P. AMP and GMP inhibit IMP synthesis.</td></tr>
+<tr><th scope="row">Purine salvage</th><td>Mainly in the liver, for tissues such as brain and red and white blood cells.</td><td>–</td></tr>
+<tr><th scope="row">De novo pyrimidine synthesis</th><td>Cytosol (CPS II)</td><td>PRPP supply and UMP feedback.</td></tr></table>
+<p><small>*Beyond lecture. De novo purine synthesis runs in the cytosol, mostly in the liver. <a href="https://library.med.utah.edu/NetBiochem/pupyr/pp.htm#Syn%20pu" target="_blank" rel="noopener noreferrer">University of Utah</a></small></p>`,
+so:"The PPP and both nucleotide synthesis pathways run in the cytosol. G6PD controls the PPP, and PRPP regulates both nucleotide pathways. AMP and GMP feed back on purine synthesis, and UMP feeds back on pyrimidine synthesis."}
 ],
 "7.3":[
 // ---------------- L2 Pentose Phosphate Pathway ----------------
@@ -623,6 +631,10 @@ exp:"Tetrahydrofolate contributes the carbons to the purine ring, so the ring ca
 stem:"A child's leukemia is treated with 6-mercaptopurine (6-MP), a purine analog. Which pathway does it block, and which enzyme activates it?",
 opts:["De novo purine synthesis; the salvage enzyme HGPRT","De novo pyrimidine synthesis; carbamoyl phosphate synthetase II","The pentose phosphate pathway; glucose-6-phosphate dehydrogenase","Purine breakdown to uric acid; xanthine oxidase"],ans:0,
 exp:"6-MP is a purine analog that blocks de novo purine synthesis, and it is activated by the purine salvage enzyme HGPRT."},
+{id:"m7c28",lo:"7.2",src:"L3",ref:"m7-where",type:"mc",kind:"scn",inv:["m7-pur.c6"],tag:"beyond",
+stem:"Which compartment of a liver cell carries out de novo purine synthesis?",
+opts:["Cytosol","Mitochondrial matrix","Nucleus","Lysosome"],ans:0,
+exp:"De novo purine synthesis runs in the cytosol, mostly in the liver."},
 // ---------------- L4 ----------------
 {id:"m7d01",lo:"7.2",src:"L4",ref:"m7-pyr",type:"mc",kind:"calc",inv:["m7-pyr.c3","m7-pvp.c1"],t:["chk"],k:["m7-pyr.k1"],
 stem:"Which amino acid is the precursor for all the purines, and which is the precursor for all the pyrimidines?",
@@ -722,7 +734,15 @@ exp:"Ribonucleotide reductase reduces ribonucleotides to deoxyribonucleotides. D
 {id:"m7d25",lo:"7.4",src:"L4",ref:"m7-drugs2",type:"mc",kind:"calc",inv:["m7-pyr.c9"],tag:"beyond",
 stem:"Which pairing of anticancer drug and the enzyme it blocks is correct?",
 opts:["Methotrexate: DHFR. 5-FU: thymidylate synthase. Hydroxyurea: ribonucleotide reductase.","Methotrexate: thymidylate synthase. 5-FU: DHFR. Hydroxyurea: ribonucleotide reductase.","Methotrexate: ribonucleotide reductase. 5-FU: thymidylate synthase. Hydroxyurea: DHFR.","Methotrexate: DHFR. 5-FU: ribonucleotide reductase. Hydroxyurea: thymidylate synthase."],ans:0,
-exp:"Methotrexate blocks dihydrofolate reductase, 5-FU blocks thymidylate synthase, and hydroxyurea blocks ribonucleotide reductase."}
+exp:"Methotrexate blocks dihydrofolate reductase, 5-FU blocks thymidylate synthase, and hydroxyurea blocks ribonucleotide reductase."},
+{id:"m7d26",lo:"7.2",src:"L4",ref:"m7-where",type:"mc",kind:"calc",inv:["m7-ppp.c2","m7-pyr.c2","m6-urea.c1"],
+stem:"Which pair of processes takes place entirely in the cytosol?",
+opts:["Oxidative phase of the PPP and de novo pyrimidine synthesis","Oxidative phase of the PPP and urea cycle steps 1–2","De novo pyrimidine synthesis and urea cycle steps 1–2","Non-oxidative phase of the PPP and the full urea cycle"],ans:0,
+exp:"Both phases of the pentose phosphate pathway and de novo pyrimidine synthesis occur in the cytosol. The urea cycle starts in the mitochondrial matrix and finishes in the cytosol."},
+{id:"m7d27",lo:"7.2",src:"L4",ref:"m7-where",type:"mc",kind:"calc",inv:["m7-g6pd.c1","m7-pursalv.c3","m7-pyr.c7"],
+stem:"Which set correctly matches the PPP and both de novo nucleotide pathways to their regulators?",
+opts:["PPP: G6PD and NADPH feedback. Purines: PRPP and AMP/GMP feedback. Pyrimidines: PRPP and UMP feedback.","PPP: G6PD and NADPH feedback. Purines: PRPP and UMP feedback. Pyrimidines: PRPP and AMP/GMP feedback.","PPP: G6PD and UMP feedback. Purines: PRPP and NADPH feedback. Pyrimidines: PRPP and AMP/GMP feedback.","PPP: G6PD and AMP/GMP feedback. Purines: PRPP and UMP feedback. Pyrimidines: PRPP and NADPH feedback."],ans:0,
+exp:"NADPH provides feedback at G6PD in the pentose phosphate pathway. PRPP controls both nucleotide synthesis pathways, with AMP and GMP inhibiting IMP synthesis and UMP feeding back on pyrimidine synthesis."}
 ],
 
 // Drills: les = lessons whose missed questions link to the drill; every text a tool shows carries inv (build-time only).
@@ -871,6 +891,7 @@ m7c24:"Gout is treated with allopurinol, which blocks xanthine oxidase.",
 m7c25:"Purines are broken down instead of salvaged, so uric acid rises.",
 m7c26:"Tetrahydrofolate contributes the carbons of the purine ring",
 m7c27:"is a purine analog that blocks de novo purine synthesis. It is activated by the purine salvage enzyme HGPRT.",
+m7c28:"De novo purine synthesis runs in the cytosol, mostly in the liver.",
 m7d01:"Glycine was the precursor for all purines.",
 m7d02:"by carbamoyl phosphate synthetase II (CPS II)",
 m7d03:"Aspartate is the precursor for all pyrimidines (attached in step 2 of the 5-step pathway).",
@@ -895,7 +916,9 @@ m7d21:"All of this takes place in the cytosol.",
 m7d22:"Dividing cells need tetrahydrofolate to make TMP",
 m7d23:"blocks thymidylate synthase, the enzyme for dUMP → TMP",
 m7d24:"so ribonucleotides can't be reduced to the deoxyribonucleotides that DNA is built from",
-m7d25:"5-Fluorouracil (5-FU) blocks thymidylate synthase"};
+m7d25:"5-Fluorouracil (5-FU) blocks thymidylate synthase",
+m7d26:"Cytosol (CPS II)",
+m7d27:"PRPP supply and UMP feedback."};
 const M=MODS[MODS.length-1];M.questions.forEach(q=>{if(HL[q.id])q.hl=HL[q.id];});})();
 
 // Lecture window: question -> [lecture block, snippet copied verbatim from one text element of that block, {fig, ans}?].
@@ -1018,7 +1041,9 @@ m7d18:["m7L4-b7","This pyrimidine is Uridine Monophosphate, which will serve as 
 m7d19:["m7L4-b7","And carbamoyl phosphate synthetase II is different from the enzyme in the mitochondria that catalyzes the urea cycle."],
 m7d20:["m7L4-b7","Five steps (that you don't need to know) later, an orotate ring is formed, which we then bind to our PRPP (that was activated just as before) and we form our pyrimidine structure."],
 m7d21:["m7L4-b7","IMPORTANT NOTE: All of this is taking place in the cytosol of the cell."],
-m7d22:["m7L4-b12","tetrahydrofolate is going to be an important factor for dividing cells to generate TMP"]};
+m7d22:["m7L4-b12","tetrahydrofolate is going to be an important factor for dividing cells to generate TMP"],
+m7d26:["m7L4-b7","IMPORTANT NOTE: All of this is taking place in the cytosol of the cell."],
+m7d27:["m7L4-b12","Additional regulation sites occur through negative feedback loops involving UMP."]};
 const M=MODS[MODS.length-1];
 M.lecture="m7";
 // Lecture blocks whose wording is off -> the lesson whose note explains it.

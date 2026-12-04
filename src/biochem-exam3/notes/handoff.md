@@ -175,3 +175,11 @@ Antonio gave the Module 6 PBOD case (the 6.4 team activity): Sandy Romero, 1 yea
 - Lecture-button tip: after it's dismissed (Got it, or using any lecture button) it saves the time in localStorage `bmsc3401-exam3-tut` and stays hidden for 24 h (`TUT_SLEEP`), then shows again. Using a lecture button while it's asleep doesn't push the 24 h back.
 - test_site: the tip is saved on dismiss, stays hidden after a reload, shows again with the timestamp set 25 h back; the switch turns dark mode on (body, card and figure colors checked), saves it, survives a reload, switches back; no horizontal scroll at 390.
 - VERSION v1.0 -> v1.1. Checks: build OK, validate_hl 281/0, test_site 363 ok / 0 failures at 1280 and 390 (includes the validators), quick_check ALL OK (one run printed "FAILED 2" and didn't reproduce in three reruns). Dark screenshots in /tmp/shots (dk_*).
+
+## Stage 8 (v1.9)
+
+- Added `m6-where` (LO 6.2) and `m7-where` (LO 7.2) after their last drills. Both compare pathway locations and regulation. The M7 footnote cites the University of Utah for the location of de novo purine synthesis and labels the detail beyond lecture.
+- Added `m6d32` (urea cycle and digestion locations), `m6d33` (serine feedback and CPS I activation), `m6d34` (CPS I in the matrix), `m7d26` (compare cytosolic processes), `m7d27` (compare pathway regulation), and `m7c28` (purine synthesis location, beyond lecture). All six map to guide highlights. The five lecture-based questions also map to lecture snippets.
+- Used the two supplied QBB figures for the explanation of `m6a24`. Both compact thumbnails appear side by side and open in the same viewer. The existing secondary structure comparison figure remains on `m6a20`.
+- Build and all three validators passed (287 highlights, 270 lecture mappings, 0 problems). All six questions pass the answer-length check, and the kind shares are within five points of the plan. The two tables fit at 390 px in both themes. Mobile card and viewer screenshots are in `/tmp/stage8-shots`.
+- Quick browser checks passed at 1280 and 390 px. The full browser checks passed for both widths on separate reruns. The scroll-restoration and end-of-mock feedback checks each failed once before passing on rerun.

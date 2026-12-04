@@ -378,7 +378,8 @@ core:[
 ["c2","De novo synthesis needs amino acids, ribose, CO2 and NH3. Glutamine (from glutamate) provides the amino groups.","b4,b6,b9",2],
 ["c3","Ribose-5-phosphate from the PPP is activated to PRPP: two phosphoryl groups from ATP are transferred to R5P by PRPP synthetase, which starts the de novo pathway.","b6,b7,b8",2,{alt:["5-phosphoribosyl-1-pyrophosphate"]}],
 ["c4","Ten steps later a purine ring is formed on the ribose: inosinate (IMP), the precursor of the other purines. Glycine is the precursor for all purines (attached in step 2); tetrahydrofolate contributes the carbons.","b8,b9",3,{alt:["inosinate","inosine monophosphate"]}],
-["c5","IMP + aspartate (needs GTP) -> AMP -> ADP -> ATP. IMP + glutamine (needs ATP) -> GMP -> GDP -> GTP. Each can be deoxygenated (dAMP, dGMP and so on).","b9",2]],
+["c5","IMP + aspartate (needs GTP) -> AMP -> ADP -> ATP. IMP + glutamine (needs ATP) -> GMP -> GDP -> GTP. Each can be deoxygenated (dAMP, dGMP and so on).","b9",2],
+["c6","De novo purine synthesis runs in the cytosol, mostly in the liver.","",1,{nolec:true}]],
 chk:[
 ["k1","b5","What is the precursor for most amino groups?",["Glycine--->Aspartate","Glutamate---->Aspartate","Glutamate--->Glutamine","Glutamine--->Glycine"],"Glutamate--->Glutamine"],
 ["k2","b11","What was the value of Glutamine in purine synthesis?",["It provides the amino group","It is the precursor for all purine rings","It contributes the carbons"],"It provides the amino group"],
