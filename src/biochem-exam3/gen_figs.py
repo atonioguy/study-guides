@@ -1102,6 +1102,12 @@ figs={
  # ================= M7 L4 =================
  # carbamoyl phosphate synthetase II 1, aspartate 2
  "q-pyr":q_pyr(enz=1,asp=2),
+ # ================= Answer diagrams (labels filled in) =================
+ "a-nas":q_nas(enz=("Glutamate dehydrogenase","Glutamine synthetase"),mid="Glutamate"),
+ "a-urea":q_urea(),
+ "a-shuf":q_shuf(),
+ "a-pur":q_pur(),
+ "a-pyr":q_pyr(),
 }
 here=os.path.dirname(os.path.abspath(__file__))
 open(os.path.join(here,"figs.js"),"w",encoding="utf-8").write("const FIGS="+json.dumps(figs,ensure_ascii=False)+";\n")

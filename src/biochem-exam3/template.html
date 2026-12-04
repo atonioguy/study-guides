@@ -237,6 +237,7 @@ h2.lohead .eyebrow{display:block;margin-bottom:2px}
 .call.note{background:#f4f4f1}.call.note>b{color:var(--mut)}
 .limg{margin:4px 0 12px}.limg img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
 .credit{font-size:13px;color:var(--mut);margin:4px 0 0}
+.fb>.limg{max-width:520px;margin:10px 0 8px}
 .fb .rev,.fb .prac{display:inline-block;margin:8px 0 0;padding:0;font-size:15px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-start;justify-content:center;padding:20px 10px;overflow:auto;z-index:50}
 .modal>.mbox{background:var(--bg,#fff);border-radius:12px;max-width:760px;width:100%;padding:6px 6px 12px}
@@ -414,6 +415,12 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function seeded(str){let x=0;for(const c of str)x=(x*31+c.charCodeAt(0))|0;return()=>{x=(x*1103515245+12345)|0;return((x>>>8)&0xffff)/65536;};}
 function seededShuffle(a,seed){const r=seeded(seed);a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function fig(k){if(!k||!FIGS[k])return null;return h("div",{class:"fig",html:FIGS[k]});}
+function imageFigure(img){
+  const [width,height]=IMGDIM[img.src]||[];
+  return h("figure",{class:"limg"},
+    h("img",{src:img.src,alt:img.alt,width,height,loading:"lazy"}),
+    h("figcaption",{class:"credit",html:img.credit}));
+}
 // btn=true turns the M#L# tag into the lecture-window button (never passed during an active mock)
 // full LO wording (each module's los titles, the course's own wording); shown on hover over "LO x.y"
 const LOFULL=Object.fromEntries(LOS.map(l=>[l.id,l.title]));
@@ -468,7 +475,9 @@ function explain(q,ok,skipped,shown){
   const d=h("div",{class:"fb "+(shown?"ok":ok?"ok":"bad")});
   d.append(h("b",{class:"v"},shown?"Answer":skipped?"Not answered":(ok?"Correct":"Incorrect")));
   d.append(h("div",{html:q.exp}));
-  // expfig: a figure shown only with the explanation (after answering), e.g. one that would give the answer away in the stem
+  // Answer figures are revealed with the feedback. expimg:true reuses the linked lesson's image.
+  const img=q.expimg===true?LES[q.ref]?.img:q.expimg;
+  if(img)d.append(imageFigure(img));
   if(q.expfig){const f=fig(q.expfig);if(f){f.style.maxWidth="460px";d.append(f);}}
   if(q.steps){const det=h("details",{class:"steps"},h("summary",null,"Work it through"),h("ol",null,q.steps.map(s=>h("li",{html:s}))));d.append(det);}
   if(q.ref&&LES[q.ref])d.append(h("div",null,h("button",{class:"btn link rev",type:"button",onclick:()=>openLesson(q.ref,q.hl)},"Review: "+LES[q.ref].h)));
@@ -1772,7 +1781,7 @@ function block(b,m){
   bodyEl.querySelectorAll("table").forEach(t=>{const x=h("div",{class:"tw"});t.replaceWith(x);x.append(t);});
   const f=b.fig?fig(b.fig):null;
   if(f&&(b.fig==="phscale"||b.fig==="forces"||b.fig==="classes"||b.fig==="water"||b.fig==="bicarb")){w.append(f,bodyEl);}else{w.append(bodyEl);if(f)w.append(f);}
-  if(b.img){const d=IMGDIM[b.img.src]||[];const fi=h("figure",{class:"limg"},h("img",{src:b.img.src,alt:b.img.alt,width:d[0],height:d[1],loading:"lazy"}),h("figcaption",{class:"credit",html:b.img.credit}));w.insertBefore(fi,bodyEl.nextSibling);}
+  if(b.img)w.insertBefore(imageFigure(b.img),bodyEl.nextSibling);
   if(b.note)w.append(h("div",{class:"call note"},h("b",null,b.nl||"Note"),h("div",{html:b.note})));
   if(b.so)w.append(h("p",{class:"so",html:b.so}));
   return w;

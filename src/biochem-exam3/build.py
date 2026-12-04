@@ -1,7 +1,7 @@
 # Builds ../../biochem-exam3.html from template + data. Run: python3 build.py
 # Module files that don't exist yet are skipped, so the site builds at every stage.
 import json, os, re
-VERSION = "v1.4"
+VERSION = "v1.5"
 MODULES = ["m6.js", "m7.js"]
 here = os.path.dirname(os.path.abspath(__file__))
 rd = lambda f: open(os.path.join(here, f), encoding="utf-8").read() if os.path.exists(os.path.join(here, f)) else ""
@@ -24,11 +24,11 @@ def webp_size(path):
     raise ValueError("unknown WebP chunk %r in %s" % (c, path))
 
 
-# Lesson figures get their real width/height so the page has the same height before they load
+# Lesson and answer figures get their real width/height so the page has the same height before they load
 # (otherwise the study guide's saved scroll spot lands lower than where you left it).
 root = os.path.join(here, "..", "..")
 dims = {}
-for src in sorted(set(re.findall(r'lectures/biochem-exam3/img/[^"\s]+\.webp', data))):
+for src in sorted(set(re.findall(r'(?:lectures/biochem-exam3/img|images/biochem-exam3-feedback)/[^"\s]+\.webp', data))):
     dims[src] = webp_size(os.path.join(root, src))
 data = "const IMGDIM=" + json.dumps(dims, separators=(",", ":")) + ";\n" + data
 out = rd("template.html").replace("__DATA__", data).replace("__VERSION__", VERSION)
