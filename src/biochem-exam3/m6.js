@@ -104,7 +104,6 @@ b:`<p>Amino acids are the starting material for more than protein.</p>
 <tr><td>Tyrosine</td><td>Thyroxine (a thyroid hormone, T4), epinephrine, melanin</td></tr>
 <tr><td>Tryptophan</td><td>Serotonin, NAD⁺</td></tr></table>
 <p>Amino acids are also vital in forming purines and pyrimidines, the nucleotides that build DNA and RNA (Module 7).</p>
-<p>NAD⁺ can also be made from niacin (vitamin B3), so the tryptophan in dietary protein covers part of the niacin requirement.</p>
 <p>The lecture's example: turkey is full of tryptophan, which triggers serotonin release, and that is the usual explanation for feeling sleepy after Thanksgiving dinner.</p>`,
 so:"Serine: sphingosine. Histidine: histamine. Tyrosine: thyroxine, epinephrine, melanin. Tryptophan: serotonin and NAD⁺."},
 
@@ -426,9 +425,6 @@ exp:"Sphingosine comes from serine."},
 stem:"After Thanksgiving dinner, a relative blames the turkey for making everyone sleepy. Turkey is full of tryptophan. Which product of tryptophan is behind the claim?",
 opts:["Serotonin","Histamine","Epinephrine","Melanin"],ans:0,
 exp:"Tryptophan is used to make serotonin and NAD⁺. In the lecture's example, the tryptophan in turkey triggers serotonin release."},
-{id:"m6a34",lo:"6.2",src:"L1",ref:"m6-products",type:"tf",kind:"ex",inv:["m6-products.c3"],t:["link"],
-stem:"Because NAD⁺ can be made from tryptophan, the protein in the diet covers part of the need for niacin (vitamin B3).",ans:true,
-exp:"NAD⁺ is made from niacin or from tryptophan, so tryptophan from dietary protein makes up part of the niacin requirement."},
 {id:"m6a35",lo:"6.2",src:"L1",ref:"m6-products",type:"mc",kind:"scn",inv:["m6-products.c3"],t:["link"],
 stem:"A patient's thyroid panel reports a T4 (thyroxine) level. Which amino acid is this hormone made from?",
 opts:["Tyrosine","Tryptophan","Histidine","Serine"],ans:0,
@@ -1009,7 +1005,6 @@ m6a30:"If a protein misfolds in any way, it can no longer perform its job.",
 m6a31:"Amino acids are also vital in forming purines and pyrimidines",
 m6a32:"Sphingosine",
 m6a33:"turkey is full of tryptophan, which triggers serotonin release",
-m6a34:"so the tryptophan in dietary protein covers part of the niacin requirement.",
 m6a35:"Thyroxine (a thyroid hormone, T4), epinephrine, melanin",
 m6a36:"Histamine (the allergy molecule)",
 m6b01:"they are essential for life, but are not required in our diet",
@@ -1173,7 +1168,6 @@ m6a30:["m6L1-b15","if the protein mis-folds in any way, it can no longer preform
 m6a31:["m6L1-b18","amino acids are going to be vital in the formation of purines and pyrimidines"],
 m6a32:["m6L1-b18","If you said serine, which I know you did, then you are correct!"],
 m6a33:["m6L1-b18","Turkey is full of tryptophan, which triggers serotonin release"],
-m6a34:["m6L1-b18","Serotonin and NAD+"],
 m6a35:["m6L1-b18","Thyroxine - a thyroid hormone - comes from tyrosine. So do epinephrine and melanin."],
 m6a36:["m6L1-b18","Histamine comes from histidine."],
 m6b01:["m6L2-b8","True or False: Non essential amino acids are not required for daily operation of our bodies.",{ans:true}],

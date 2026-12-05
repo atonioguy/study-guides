@@ -72,7 +72,7 @@ a:"Amino acids are also the starting material for nucleotides, sphingosine and s
 core:[
 ["c1","Amino acids are vital in forming purines and pyrimidines (the nucleotides).","b18",1],
 ["c2","Sphingosine comes from serine.","b18",1],
-["c3","Histamine comes from histidine. Thyroxine (a thyroid hormone), epinephrine and melanin come from tyrosine. Serotonin and NAD+ come from tryptophan.","b18",2,{link:"NAD+ is also made from niacin (vitamin B3), so tryptophan covers part of the niacin need. Thyroxine is T4."}],
+["c3","Histamine comes from histidine. Thyroxine (a thyroid hormone), epinephrine and melanin come from tyrosine. Serotonin and NAD+ come from tryptophan.","b18",2,{link:"Thyroxine is T4."}],
 ["c4","Turkey is full of tryptophan, which triggers serotonin release (the lecture's Thanksgiving example).","b18",1]],
 chk:[],main:[],
 side:["Whether histamine is a hormone or a neurotransmitter","\"Or so they claim\" about turkey sleepiness"]},
