@@ -497,6 +497,22 @@ const REC=[
  {p:['met'],t:'ser',out:'cys',l:'S',tag:'h',e:'Methionine\'s sulfur replaces serine\'s –OH → cysteine. Cysteine depends on dietary methionine.'},
  {p:['glu'],t:'pro',out:'pro',e:'Glutamate is reduced and cyclizes → proline. Collagen\'s proline needs vitamin C to be hydroxylated: scurvy.'},
  {p:['glu'],t:'arg',out:'arg',e:'Glutamate → ornithine → urea cycle reactions → arginine.'}];
+const QH={
+ glu:'α-Ketoglutarate (from the citric acid cycle) only needs an amine. Glutamate dehydrogenase attaches free NH₄⁺ to its keto carbon.',
+ gln:'Glutamate\'s side-chain carboxyl takes a second NH₄⁺ and becomes an amide (glutamine synthetase, uses ATP).',
+ ala:'Pyruvate is the keto acid that matches alanine. Glutamate hands its amine to pyruvate (transamination, PLP).',
+ asp:'Oxaloacetate is the keto acid that matches aspartate. Glutamate hands its amine to oxaloacetate (transamination, PLP).',
+ asn:'Aspartate\'s side-chain carboxyl becomes an amide. The amide nitrogen comes from glutamine, not free NH₄⁺ (asparagine synthetase, ATP).',
+ ser:'3-Phosphoglycerate (glycolysis) is oxidized to a keto acid, then glutamate gives it an amine by transamination, then the phosphate comes off.',
+ gly:'Glycine is serine minus one carbon. Serine hands that carbon to tetrahydrofolate (folate).',
+ cys:'Cysteine is serine with sulfur in place of its –OH. The sulfur comes from methionine, which you have to eat.',
+ pro:'Glutamate\'s side chain is reduced and closes into proline\'s ring.',
+ arg:'Glutamate becomes ornithine, which runs through urea cycle reactions to arginine.',
+ tyr:'On the lecture map: phosphoenolpyruvate + erythrose 4-phosphate. In humans, tyrosine actually comes from phenylalanine.'};
+function needs(o,acc=[]){const r=REC.find(q=>q.out===o);if(!r)return acc;const d=[...(!PRE.includes(r.t)&&r.t!==o?[r.t]:[]),...r.p.map(p=>p==='don'?'glu':p).filter(p=>p==='glu'||p==='gln')];
+ for(const x of d)if(x!==o&&!built.has(x)&&!acc.includes(x)){needs(x,acc);if(!acc.includes(x))acc.push(x)}return acc}
+function qTip(o){if(built.has(o))return'';const nd=needs(o),lc=x=>x.charAt(0).toLowerCase()+x.slice(1);
+ return `<b>${NAME[o]} goes here</b><p>${QH[o]}</p>`+(nd.length?`<p><span class="k">Build first:</span> ${nd.map(x=>lc(NAME[x])).join(', then ')}.</p>`:'')+((selAA===o||synHints)?`<p><span class="k">Next move:</span> ${planText(o).replace(/^.*?(Drag|drag)/,'Drag')}</p>`:'')}
 let built=new Set(),Q=null;
 const qp=id=>F(Q[id]);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -504,7 +520,7 @@ function renderSyn(){const s=st();sv.classList.add('synb');port=sv.clientWidth<6
  let h=`<g id="map">${mapSVG()}</g><rect x="0" y="1900" width="${LY.FW}" height="${LY.FH}" fill="var(--bgmap)"/>`;
  Q.bands.forEach(([x,y,w,hh,l],i)=>{const[X,Y]=F([x,y]);h+=`<rect class="band b${i}" x="${X}" y="${Y}" width="${w}" height="${hh}" rx="16"/><text class="cl" x="${X+12}" y="${Y+22}">${l}</text>`});
  {const[x,y]=F([Q.card[0],Q.card[1]]);h+=`<rect class="card" x="${x}" y="${y}" width="${Q.card[2]}" height="${Q.card[3]}" rx="16"/><text class="cl" x="${x+12}" y="${y+22}">pieces</text>`}
- h+=`<g id="lin"></g><g id="mark"></g><g id="slotq">${OUT.filter(o=>!built.has(o)).map(o=>{const[x,y]=qp(o);return `<g class="q" id="q-${o}" data-tip="${esc(`<b>Empty spot</b><p>Something made from ${NAME[PAR[o]].toLowerCase().replace('α-k','α-k')} goes here.</p>`)}"><circle cx="${x}" cy="${y}" r="${port?26:32}"/><text x="${x}" y="${y}">?</text></g>`}).join('')}</g><g id="mols"></g><g id="toks"></g>`;
+ h+=`<g id="lin"></g><g id="mark"></g><g id="slotq">${OUT.filter(o=>!built.has(o)).map(o=>{const[x,y]=qp(o);return `<g class="q" id="q-${o}" data-tip="1"><circle cx="${x}" cy="${y}" r="${port?26:32}"/><text x="${x}" y="${y}">?</text></g>`}).join('')}</g><g id="mols"></g><g id="toks"></g>`;
  sv.innerHTML=h;
  OUT.filter(o=>built.has(o)).forEach(o=>addLin(o));
  PRE.forEach(id=>{const[x,y]=qp(id);const o=M['n_'+id]=mk(id,x,y,[],'mol fixed','n_'+id);o.s=o.hs=Q.sc;apply(o)});
@@ -667,7 +683,7 @@ let tipFor=null;const showTip=g=>explain(g);
 function stnTip(g){const ix=(g.dataset.steps||'').split(',').filter(Boolean).map(Number);if(!ix.length)return'';const k=g.id.slice(4),nm=ST[k][2].replace(/\n/g,' ');
  return `<b>${nm}</b><p>${STEPS[ix[0]].where}</p>`+ix.map(i=>`<p><span class="k">${STEPS[i].k===STEPS[i].t?'':STEPS[i].k+': '}</span>${STEPS[i].t}${STEPS[i].eq?'<br>'+STEPS[i].eq:''}</p>`).join('')}
 function peek(g){document.querySelectorAll('#track button.peek').forEach(b=>b.classList.remove('peek'));if(!g)return;(g.dataset.steps||'').split(',').filter(Boolean).forEach(i=>$(`#track button[data-i="${i}"]`)?.classList.add('peek'))}
-function tipHTML(g){if(st().sort2&&g.classList.contains('chip'))return'';if(ov&&g.classList.contains('stn'))return stnTip(g);if(g.dataset.tip)return g.dataset.tip;
+function tipHTML(g){if(g.classList.contains('q'))return qTip(g.id.slice(2));if(st().sort2&&g.classList.contains('chip'))return'';if(ov&&g.classList.contains('stn'))return stnTip(g);if(g.dataset.tip)return g.dataset.tip;
  if(g.dataset.aa){const id=g.dataset.aa,c=CAT(id),en=g.dataset.at;if(en&&ENM[en])return `<b>${NAME[id]} → ${ENM[en]}</b><p>${ATX(id,en)}</p>`;return `<b>${NAME[id]}</b><p>${BIN[c]}. ${c==='b'?BOTH(id):'Carbons enter at '+ENT[id].map(x=>ENM[x]).join(', ')+'.'}</p>`}
  const id=g.dataset.m;if(!id)return'';const inf=INFO[id],nm=NAME[id]||(BADGE[id]&&BADGE[id][0])||id;if(!inf)return'';
  const r=st().syn&&built.has(id)&&g.dataset.id==='b_'+id&&REC.find(q=>q.out===id);

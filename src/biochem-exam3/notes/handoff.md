@@ -229,3 +229,6 @@ Antonio: the longest option was too often the right one, and right answers read 
 - Station step-number badges removed. "Mitochondrial matrix" label moved below the membrane (y 966) so it no longer hits citrulline. Docked badges (PLP, NAG, ATP) hide their long name label.
 - Sorter: no tooltips on unsorted chips; no "Previous step" card.
 - Hints is now a checkbox (`#hints`, `.opts`) under the goal, beside a desktop-only "Tooltips" checkbox (`#tipsc`, saved as `bmsc3401-exam3-labtips`; hidden on `hover:none`).
+
+## v1.17 (Dec 7)
+- Build "?" spots: tooltip is built live by `qTip(o)`: "<Amino acid> goes here", the chemistry from `QH` (what the precursor is and what glutamate/glutamine/THF/methionine does to it), "Build first:" chain from `needs(o)`, and with Hints on (or that amino acid selected) the exact "Next move".
