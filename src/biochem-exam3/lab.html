@@ -78,7 +78,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #mapbtn svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round}
 .mn{fill:light-dark(#f6d2cb,#3a1a17)}.mb{fill:light-dark(#b3122e,#6d0b1d)}.ml_{fill:light-dark(#fde9e5,#2c1517);stroke:light-dark(#c98a86,#7a4a4d);stroke-width:14}.mm{fill:light-dark(#ffd2a8,#4a2a14)}
 .mv{fill:none;stroke:var(--acc);stroke-width:22}.md{fill:var(--acc)}
-#hints[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opts{display:flex;gap:18px;align-items:center;margin:-4px 0 2px}.opts label{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:600;cursor:pointer;min-height:32px}.opts input{width:18px;height:18px;margin:0;accent-color:var(--band)}
+@media(hover:none){.tipopt{display:none!important}}
 .slot,.q circle{pointer-events:all}
 .lay{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) 370px;align-items:start}
 @media(max-width:1079px){.lay{grid-template-columns:minmax(0,1fr)}}
@@ -159,7 +160,7 @@ dl.det{margin:4px 0 0}dl.det dt{font-size:12.5px;font-weight:700;color:var(--mut
 @keyframes pulse{to{stroke-width:9}}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .enl{font:800 24px Archivo,Inter,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--bgmap);stroke-width:5px}
-.offl{font:700 17px Inter,sans-serif;fill:#8a7a7c;text-anchor:middle}
+.offl{font:800 19px Inter,sans-serif;fill:#8a7a7c;text-anchor:middle;dominant-baseline:central;pointer-events:none}.offl.on{fill:#0f766e}.stn.go .offl{opacity:0;transition:opacity .3s}
 .brk{font:700 17px Inter,sans-serif;fill:var(--acc);text-anchor:middle;text-decoration:line-through;paint-order:stroke;stroke:var(--bgmap);stroke-width:4px}
 .num circle{fill:var(--band)}.num text{font:700 13px Inter,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
 .slot{fill:none;stroke:light-dark(#0f766e,#5eead4);stroke-width:2;stroke-dasharray:6 5;opacity:.8}
@@ -207,13 +208,15 @@ dl.det{margin:4px 0 0}dl.det dt{font-size:12.5px;font-weight:700;color:var(--mut
 .q circle{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:5 5}.q text{font:700 20px Inter,sans-serif;fill:var(--mute);text-anchor:middle;dominant-baseline:central}
 .lin{stroke:var(--mute);stroke-width:2;stroke-dasharray:3 6;opacity:.7}
 .mol.fixed{cursor:help}
+.docked .bdg~.nm{display:none}
 .synb .nm{font-size:24px}.synb .at{font-size:20px}.synb .cl{font-size:19px}
 </style>
 <main class="wrap"><div class="lay">
   <div class="stagecol"><div class="stagebox"><div class="tip" id="tip" hidden></div><div class="why" id="why" hidden><svg id="whysv" viewBox="0 0 1100 684" role="img" aria-label="Carbon counting animation"></svg><div class="whybar"><button id="whyre">Replay</button><button id="whyx">Close</button></div></div><div class="loc" id="loc"><svg class="mini" id="mini" viewBox="0 0 1600 1000" aria-hidden="true"></svg><span id="locl"></span><button id="mapbtn" aria-pressed="false" aria-label="Zoom out to the whole map" title="Zoom out to the whole map"></button></div><svg id="sv" viewBox="0 0 1100 684" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Interactive board"></svg></div></div>
   <aside class="side" id="side">
     <div class="what"><h2 id="title"></h2><p class="goal" id="goal"></p></div>
-    <div class="tools2"><button id="show">Show me</button><button id="showall" hidden>Show all</button><button id="reset">Reset</button><button id="hints" aria-pressed="true">Hints</button></div>
+    <div class="opts"><label><input type="checkbox" id="hints"> Hints</label><label class="tipopt"><input type="checkbox" id="tipsc" checked> Tooltips</label></div>
+    <div class="tools2"><button id="show">Show me</button><button id="showall" hidden>Show all</button><button id="reset">Reset</button></div>
     <div class="aal" id="aal" hidden></div>
     <section class="card2 msg" id="msgbox" hidden aria-live="polite"><p class="mt" id="msgh"></p><p id="status"></p><dl class="det" id="detail"></dl></section>
     <section class="card2 kp" id="res" hidden><h3 id="lr">Key points</h3><p class="eq" id="eq"></p><ul class="facts" id="facts"></ul><div class="nextrow" id="nextrow" hidden><button class="pri" id="nextb"></button></div></section>
@@ -341,7 +344,7 @@ function mapSVG(){let r='';for(let i=0;i<8;i++)r+=`<ellipse class="rbc" cx="${39
  <rect class="bld" x="360" y="-20" width="100" height="1060"/>${r}<text class="ml w" x="410" y="40" text-anchor="middle">Blood</text><text class="ml w" x="410" y="985" text-anchor="middle">→ kidney</text>
  <rect class="liv" x="485" y="20" width="1095" height="960" rx="48"/><text class="ml" x="1555" y="60" text-anchor="end">Liver cell · cytosol</text>
  <rect class="mo" x="540" y="400" width="490" height="530" rx="150"/><rect class="mi" x="555" y="415" width="460" height="500" rx="138"/>${c}
- <text class="ml" x="785" y="906" text-anchor="middle">Mitochondrial matrix</text>
+ <text class="ml" x="785" y="966" text-anchor="middle">Mitochondrial matrix</text>
  <rect class="tr" id="tA" x="1016" y="582" width="28" height="40" rx="9"/><rect class="tr" id="tB" x="1016" y="722" width="28" height="40" rx="9"/>
  <text class="ml" x="1500" y="470" text-anchor="middle">→ glucose</text>
  <path class="flow" d="M410,440 L410,520 L560,520"/><path class="flow" d="M895,520 L700,700"/><path class="flow" d="M700,770 L860,800"/><path class="flow" d="M930,790 L1030,602 L1180,580"/><path class="flow" d="M1270,600 L1270,780"/><path class="flow" d="M1230,850 L1030,742 L930,800"/><path class="flow" d="M1330,520 L1400,425"/>`}
@@ -415,7 +418,7 @@ const SEEWHY=' <button class="linkb" data-why>See why →</button>';
 function setStatus(t,bad){$('#msgh').textContent='';$('#detail').innerHTML='';const s=$('#status');s.textContent=t||'';s.classList.toggle('bad',!!bad);$('#msgbox').hidden=!t}
 function showDetail(title,text,rows){$('#msgh').textContent=title;const s=$('#status');s.textContent=text||'';s.classList.remove('bad');$('#detail').innerHTML=(rows||[]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');$('#msgbox').hidden=false}
 let kpPrev=-1;
-function showKP(){const i=done.has(si)?si:(kpPrev===si-1&&done.has(kpPrev)?kpPrev:-1),r=$('#res');if(i<0){r.hidden=true;return}const s=STEPS[i];
+function showKP(){const i=done.has(si)?si:(!st().sort2&&kpPrev===si-1&&done.has(kpPrev)?kpPrev:-1),r=$('#res');if(i<0){r.hidden=true;return}const s=STEPS[i];
  const cur=i===si;r.classList.toggle('prev',!cur);$('#lr').textContent=cur?'Key points':'Previous step: '+s.t;
  const nr=$('#nextrow');nr.hidden=!(cur&&si<STEPS.length-1);if(!nr.hidden)$('#nextb').textContent='Next: '+STEPS[si+1].t+' →';$('#eq').textContent=s.eq;$('#facts').innerHTML=s.facts.map(f=>`<li>${f}</li>`).join('');r.hidden=false}
 const apply=o=>{o.g.setAttribute('transform',`translate(${o.x.toFixed(1)},${o.y.toFixed(1)}) scale(${o.s.toFixed(3)})`);o.g.style.opacity=o.o};
@@ -434,10 +437,10 @@ function render(hand={}){const s=st(),my=++gen;sv.classList.remove('synb');clear
  const stn=s.stn&&ST[s.stn];O=frameO(s,LY);cam=[O[0],O[1],LY.FW,LY.FH];
  let h=`<defs><radialGradient id="eg" cx=".4" cy=".35" r=".8"><stop offset="0" style="stop-color:light-dark(#e3faf6,#123a35)"/><stop offset="1" style="stop-color:light-dark(#b9ece4,#0b2a26)"/></radialGradient></defs><g id="map">${mapSVG()}`;
  let k=0;for(const key in ST){const[x,y,nm]=ST[key];const cur=key===s.stn;const steps=STEPS.map((q,i)=>q.stn===key?i+1:0).filter(Boolean);
-  const name=cur&&s.enz?s.enz:nm,off=cur&&s.need.includes('nag');
-  h+=`<g class="stn${cur?'':' dim'}${off?' off':''}" id="stn-${key}" data-step="${steps[0]-1}" data-steps="${steps.map(n=>n-1).join(',')}"${cur?` data-tip="${esc(`<b>${name.replace(/\n/g,' ')}</b><p>${s.goal}</p>`)}"`:''}><path class="enz" d="${blob(x,y,MR,++k)}"/>${name.split('\n').reverse().map((ln,q)=>`<text class="enl" x="${x}" y="${y-MR-18-q*27}">${ln}</text>`).join('')}`+
-   (cur&&s.broken?`<text class="brk" x="${x}" y="${y-MR-58}">${s.broken} ✕</text>`:'')+(off?`<text class="offl" id="offl" x="${x}" y="${y+MR-14}">inactive</text>`:'')+
-   `<g class="num">${steps.map((n,j)=>`<circle cx="${x+MR*.72+j*24}" cy="${y-MR*.72}" r="11"/><text x="${x+MR*.72+j*24}" y="${y-MR*.72}">${n}</text>`).join('')}</g></g>`}
+  const name=cur&&s.enz?s.enz:nm,off=cur&&s.need.includes('nag');const gl=off?s.goal+' Inactive until N-acetylglutamate binds.':s.goal;
+  h+=`<g class="stn${cur?'':' dim'}${off?' off':''}" id="stn-${key}" data-step="${steps[0]-1}" data-steps="${steps.map(n=>n-1).join(',')}"${cur?` data-tip="${esc(`<b>${name.replace(/\n/g,' ')}</b><p>${gl}</p>`)}"`:''}><path class="enz" d="${blob(x,y,MR,++k)}"/>${name.split('\n').reverse().map((ln,q)=>`<text class="enl" x="${x}" y="${y-MR-18-q*27}">${ln}</text>`).join('')}`+
+   (cur&&s.broken?`<text class="brk" x="${x}" y="${y-MR-58}">${s.broken} ✕</text>`:'')+(off?`<text class="offl" id="offl" x="${x}" y="${y+6}">inactive</text>`:'')+
+   `</g>`}
  h+='</g>';
  if(s.sort){const b=LY.bins,f=(r,c,t)=>{const[x,y]=F([r[0],r[1]]);return `<g class="bin ${c}" id="bin-${c}"><rect x="${x}" y="${y}" width="${r[2]}" height="${r[3]}" rx="18"/><text x="${x+r[2]/2}" y="${y+36}">${t}</text></g>`};
   h+=`<rect x="${O[0]}" y="${O[1]}" width="${LY.FW}" height="${LY.FH}" fill="var(--bgmap)"/>`+f(b.g,'g','→ Glucose')+f(b.k,'k','→ Ketone bodies')}
@@ -466,7 +469,8 @@ const SECS=[...new Set(STEPS.map(x=>x.sec))];
 function head(s){$('#title').textContent=s.t;$('#goal').textContent=s.goal;
  $('#track').innerHTML=SECS.map(sec=>`<div class="grp"><span class="gl">${sec}</span><div class="gs">`+STEPS.map((x,i)=>x.sec===sec?`<button data-i="${i}" aria-current="${i===si}" class="${done.has(i)?'ok':''}" title="${x.t}">${x.k}</button>`:'').join('')+`</div></div>`).join('');
  $('#prev')&&($('#prev').disabled=si===0);updLoc();showKP()}
-function setHints(v){$('#hints').setAttribute('aria-pressed',v?'true':'false')}
+function setHints(v){$('#hints').checked=!!v}
+let tipsOn=true;try{tipsOn=localStorage.getItem('bmsc3401-exam3-labtips')!=='0'}catch(_){}
 function updLoc(){const s=st(),m=$('#mini'),map=!s.syn&&!s.sort2;$('#loc').hidden=!map;if(!map)return;
  {const w=ov?'Whole body map':s.where,m2=w.match(/^(.*?)\s*(?:·\s*(.+)|\((.+)\))$/);$('#locl').innerHTML=m2?`${m2[1]}<small>${m2[2]||m2[3]}</small>`:w}
  $('#mapbtn').innerHTML=ov?'<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6M10.5 7.5v6"/></svg>':'<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg>';
@@ -663,12 +667,12 @@ let tipFor=null;const showTip=g=>explain(g);
 function stnTip(g){const ix=(g.dataset.steps||'').split(',').filter(Boolean).map(Number);if(!ix.length)return'';const k=g.id.slice(4),nm=ST[k][2].replace(/\n/g,' ');
  return `<b>${nm}</b><p>${STEPS[ix[0]].where}</p>`+ix.map(i=>`<p><span class="k">${STEPS[i].k===STEPS[i].t?'':STEPS[i].k+': '}</span>${STEPS[i].t}${STEPS[i].eq?'<br>'+STEPS[i].eq:''}</p>`).join('')}
 function peek(g){document.querySelectorAll('#track button.peek').forEach(b=>b.classList.remove('peek'));if(!g)return;(g.dataset.steps||'').split(',').filter(Boolean).forEach(i=>$(`#track button[data-i="${i}"]`)?.classList.add('peek'))}
-function tipHTML(g){if(ov&&g.classList.contains('stn'))return stnTip(g);if(g.dataset.tip)return g.dataset.tip;
+function tipHTML(g){if(st().sort2&&g.classList.contains('chip'))return'';if(ov&&g.classList.contains('stn'))return stnTip(g);if(g.dataset.tip)return g.dataset.tip;
  if(g.dataset.aa){const id=g.dataset.aa,c=CAT(id),en=g.dataset.at;if(en&&ENM[en])return `<b>${NAME[id]} → ${ENM[en]}</b><p>${ATX(id,en)}</p>`;return `<b>${NAME[id]}</b><p>${BIN[c]}. ${c==='b'?BOTH(id):'Carbons enter at '+ENT[id].map(x=>ENM[x]).join(', ')+'.'}</p>`}
- const id=g.dataset.m;if(!id)return'';const inf=INFO[id],nm=NAME[id]||(BADGE[id]&&BADGE[id][0])||id;if(!inf)return st().sort2?`<b>${nm}</b><p>Drag it into a group.</p>`:'';
+ const id=g.dataset.m;if(!id)return'';const inf=INFO[id],nm=NAME[id]||(BADGE[id]&&BADGE[id][0])||id;if(!inf)return'';
  const r=st().syn&&built.has(id)&&g.dataset.id==='b_'+id&&REC.find(q=>q.out===id);
  return `<b>${nm}</b>`+(r?`<p>${r.e}</p>`:`<p><span class="k">From:</span> ${inf[0]}</p>`)+(st().sort?'':`<p><span class="k">Role:</span> ${inf[1]}</p>`)}
-function hoverTip(g){const html=tipHTML(g),tip=$('#tip');if(!html){hideTip();return}tip.innerHTML=html;tip.hidden=false;tipFor=g;
+function hoverTip(g){if(!tipsOn)return;const html=tipHTML(g),tip=$('#tip');if(!html){hideTip();return}tip.innerHTML=html;tip.hidden=false;tipFor=g;
  const box=$('.stagebox').getBoundingClientRect(),r=g.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
  let x=r.left-box.left+r.width/2-w/2,y=r.top-box.top-h-8;if(y<6)y=r.bottom-box.top+8;x=Math.max(6,Math.min(box.width-w-6,x));tip.style.left=x+'px';tip.style.top=y+'px'}
 function hideTip(){$('#tip').hidden=true;tipFor=null}
@@ -712,7 +716,7 @@ async function attempt(id,zone){const s=st(),o=M[id];lastAct=Date.now();
  const i=slots.findIndex(q=>q.t===typeOf(id)&&!q.id);if(i<0)return false;
  slots[i].id=id;o.slot=i;$('#slt'+i)?.remove();o.g.classList.add('docked');
  await tw(o,{x:slots[i].x,y:slots[i].y,s:typeOf(id)==='s'?.8:1},380);
- if(id==='nag'){$('#stn-'+s.stn).classList.remove('off');$('#offl')?.remove();setStatus('')}
+ if(id==='nag'){{const z=$('#stn-'+s.stn);z.classList.remove('off');const l=$('#offl');if(l){l.textContent='active';l.classList.add('on')}z.dataset.tip=`<b>${(s.enz||ST[s.stn][2]).replace(/\n/g,' ')}</b><p>Activated: N-acetylglutamate is bound, so it can make carbamoyl phosphate.</p>`}setStatus('')}
  check();return true}
 function check(){const s=st();if(slots.every(q=>q.id)){react();return}
  if(slots.every(q=>q.id||q.t==='a'||q.t==='c')){setStatus(s.gate||'Something is still missing.',true);shake()}else setStatus('')}
@@ -788,7 +792,8 @@ $('#mapbtn').onclick=()=>{ov=!ov;ghostKill();$('#mapbtn').setAttribute('aria-pre
  ['#cards','#mols','#toks'].forEach(q=>{const e=$(q);if(e)e.style.opacity=ov?0:1});
  setStatus(ov?'The whole map. Tap any enzyme to go to its step.':'');updLoc()};
 const go=(i,hand)=>{if(i<0||i>=STEPS.length)return;if(!hand)parked={};si=i;render(hand||{});try{history.replaceState(null,'','#step-'+(i+1))}catch(_){}};
-setHints(hintsOn);$('#hints').onclick=e=>{ghostKill();const v=$('#hints').getAttribute('aria-pressed')!=='true';setHints(v);if(st().syn){synHints=v;return}if(st().sort2){sortHints=v;return}hintsOn=v;try{localStorage.setItem('bmsc3401-exam3-labhints',hintsOn?'1':'0')}catch(_){}};
+$('#tipsc').checked=tipsOn;$('#tipsc').onchange=()=>{tipsOn=$('#tipsc').checked;if(!tipsOn)hideTip();try{localStorage.setItem('bmsc3401-exam3-labtips',tipsOn?'1':'0')}catch(_){}};
+setHints(hintsOn);$('#hints').onchange=e=>{ghostKill();const v=$('#hints').checked;if(st().syn){synHints=v;return}if(st().sort2){sortHints=v;return}hintsOn=v;try{localStorage.setItem('bmsc3401-exam3-labhints',hintsOn?'1':'0')}catch(_){}};
 $('#aal').onclick=e=>{const b=e.target.closest('button');if(b&&!busy)pickAA(b.dataset.aa)};
 
 $('#track').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};

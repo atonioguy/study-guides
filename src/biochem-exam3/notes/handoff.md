@@ -223,3 +223,9 @@ Antonio: the longest option was too often the right one, and right answers read 
 - Removed the "Watch why" tool button. Sorting a ketogenic or "both" amino acid (and tapping one) ends its line with an inline "See why →" link (`SEEWHY`, `.linkb`) that opens the carbon-count overlay.
 - Map overview: `#sv.ovm` makes only stations clickable (hidden cards/slots/bins used to swallow clicks, e.g. from Phe → Tyr / PKU). Hovering a station peeks its pill(s) in `#track` (`.peek`) and shows `stnTip()` (enzyme, location, step name + equation).
 - Sort, the four "both" amino acids: `BOTH(id)` says which product makes each glucogenic vs ketogenic; diagram chips (`.dgc[data-at]`) tooltip/tap use `ATX(id,en)` ("Glucogenic here…" / "Ketogenic here…").
+
+## v1.16 (Dec 7)
+- CPS I: "inactive" label sits in the enzyme's middle; docking NAG flips it to green "active" and the station tooltip to "Activated…". Label fades during the reaction and is dropped on the finished frame.
+- Station step-number badges removed. "Mitochondrial matrix" label moved below the membrane (y 966) so it no longer hits citrulline. Docked badges (PLP, NAG, ATP) hide their long name label.
+- Sorter: no tooltips on unsorted chips; no "Previous step" card.
+- Hints is now a checkbox (`#hints`, `.opts`) under the goal, beside a desktop-only "Tooltips" checkbox (`#tipsc`, saved as `bmsc3401-exam3-labtips`; hidden on `hover:none`).
