@@ -12,7 +12,7 @@ page is a single HTML file you can open directly or serve over GitHub Pages.
 | `bmsc3324-exam2.html` | BMSC 3324 Psychology — Exam 2 (Modules 3 & 4): flashcards with in-context lines, mock exam and practice tabs (biochem-style), cheat sheet. **Built file — edit `src/bmsc3324-exam2/` and run `python3 figs.py <media dir>` (figures) then `python3 build.py`.** |
 | `exam3.html` | Microbiology — Exam 3 (Modules 5 & 6) review |
 | `exam2.html` | BMSC 3404 — Exam 2 (Modules 3 & 4) review |
-| `biochem-exam3.html` | BMSC 3401 Biochemistry — Exam 3 (Modules 6 & 7): study guide, practice + drills, mock exams, question bank, M6 visualizer tab (interactive amino acid metabolism; source `src/biochem-exam3/lab.html`). **Built file — edit `src/biochem-exam3/` and run `python3 build.py`.** |
+| `biochem-exam3.html` | BMSC 3401 Biochemistry — Exam 3 (Modules 6 & 7): study guide, practice + drills, mock exams, question bank, M6 visualizer tab (interactive amino acid metabolism; source `src/biochem-exam3/lab.html`), M7 visualizer tab (interactive nucleotide metabolism; source `src/biochem-exam3/lab7.html`). **Built file — edit `src/biochem-exam3/` and run `python3 build.py`.** |
 | `biochem-exam2.html` | BMSC 3401 Biochemistry — Exam 2 (Modules 4 & 5): study guide, practice + drills, mock exams, question bank. **Built file — edit `src/biochem-exam2/` and run `python3 build.py`.** |
 | `biochem-exam1.html` | BMSC 3401 Biochemistry — Exam 1 (Modules 1–3): study guide, practice + drills, mock exams, question bank. **Built file — edit `src/biochem-exam1/` and run `python3 build.py`.** |
 | `lab-timer.html` | Hands-free lab stopwatch (voice “start/stop” with onset backdating, or clap trigger) + trial log. Not linked from the landing page. |

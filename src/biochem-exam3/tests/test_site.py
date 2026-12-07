@@ -339,7 +339,7 @@ def tab_spots(p, vw, vh):
     page = ctx.new_page(); page.goto(URL + "#mock"); page.wait_for_selector("#nav button")
     where = "[...document.querySelectorAll('.brand,#nav button')].map(e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.width].map(Math.round).join(',')}).join(' ')"
     spots = []
-    for t in ("mock", "practice", "sheet", "lab", "mock"):
+    for t in ("mock", "practice", "sheet", "lab", "lab7", "mock"):
         page.click('#nav button[data-t="%s"]' % t); page.wait_for_timeout(150); spots.append(page.evaluate(where))
     check(len(set(spots)) == 1, "header title and tabs don't move between tabs " + ("" if len(set(spots)) == 1 else str(spots)))
     ctx.browser.close()
@@ -405,6 +405,36 @@ def lab_tab(p, vw, vh):
     page.click("#thm")
     no_hscroll(page, "on the lab tab")
     check(not errs, "no page errors on the lab tab " + ("" if not errs else str(errs[:3])))
+    ctx.browser.close()
+
+
+def lab7_tab(p, vw, vh):
+    """M7 visualizer (src/biochem-exam3/lab7.html, inlined as LAB7_SRC): loads in its iframe, sizes to its content,
+    keeps a constant height across steps, builds a nucleotide, keeps progress across a tab switch, follows the theme,
+    and fits a desktop window without page scroll."""
+    ctx = p.chromium.launch().new_context(viewport={"width": vw, "height": vh})
+    page = ctx.new_page(); errs = []; page.on("pageerror", lambda e: errs.append(str(e)))
+    page.goto(URL + "#lab7"); page.wait_for_selector("#lab7f"); page.wait_for_timeout(1500)
+    fr = page.frame_locator("#lab7f"); w = "document.getElementById('lab7f').contentWindow.__lab7"
+    check(page.evaluate("document.getElementById('lab7f').offsetHeight") > 500, "M7 visualizer iframe sizes to its content")
+    check(fr.locator("#sv").count() == 1 and not fr.locator("#hints").is_checked(), "M7 visualizer opens on the nucleotide board with hints off")
+    page.evaluate(w + ".fast(true)")
+    fr.locator("#show").click(); page.wait_for_timeout(4000)
+    check(page.evaluate(w + ".done.has(0)"), "M7 Show me builds a deoxy triphosphate")
+    hs = set()
+    for i in range(page.evaluate(w + ".STEPS.length")):
+        page.evaluate(w + ".go(%d)" % i); page.wait_for_timeout(250); hs.add(page.evaluate("document.getElementById('lab7f').offsetHeight"))
+    if vw >= 700:
+        check(len(hs) == 1, "M7 visualizer height stays constant across steps " + str(sorted(hs)))
+        check(page.evaluate("document.documentElement.scrollHeight<=innerHeight+1"), "M7 visualizer fits the window (no page scroll)")
+    page.evaluate(w + ".go(0)")
+    nav(page, "sheet"); nav(page, "lab7"); page.wait_for_timeout(300)
+    check(page.evaluate(w + ".done.has(0)"), "M7 visualizer keeps its progress across a tab switch")
+    d0 = page.evaluate("document.documentElement.dataset.theme"); page.click("#thm"); page.wait_for_timeout(300)
+    check(page.evaluate("document.getElementById('lab7f').contentDocument.documentElement.dataset.theme") != d0, "M7 visualizer follows the theme switch")
+    page.click("#thm")
+    no_hscroll(page, "on the M7 visualizer tab")
+    check(not errs, "no page errors on the M7 visualizer tab " + ("" if not errs else str(errs[:3])))
     ctx.browser.close()
 
 
@@ -763,6 +793,7 @@ def run(p, name, vw, vh):
     sidebar_and_counter(p, vw, vh)
     run_survives_tabs(p, vw, vh)
     lab_tab(p, vw, vh)
+    lab7_tab(p, vw, vh)
     quiz_shuffle(p, vw, vh)
 
     check(not errs, "no page errors " + ("" if not errs else str(errs[:3])))

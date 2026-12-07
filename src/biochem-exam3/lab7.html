@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M7 visualizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE hands-on study tool, almost wordless
+   IDEA one cell map (blood and red blood cell, liver cytosol, mitochondrion) for Module 7: nucleotides, pentose phosphate pathway, purines, pyrimidines
+   PICTURE the map, camera flying between stations; molecules travel from the station that made them to the next
+   COLOUR maroon bar; muscle rose, blood red, cytosol blush, matrix apricot; textbook atom colours; yellow glow on what changed
+   TYPE Archivo 800 titles, Inter atoms and text
+   LAYOUT stage full width under a step rail; phone gets a portrait camera frame */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140a0c);--ink:light-dark(#1b1012,#f3e9e8);--mute:light-dark(#6b5457,#bba6a8);--line:light-dark(#ead7d5,#3b2629);--band:light-dark(#7a1f2b,#4a0f19);--card:light-dark(#fff,#1d1315);--acc:#e0115f;--N:light-dark(#1d4ed8,#79a3ff);--O:light-dark(#d1202f,#ff7a7a);--P:light-dark(#c2570c,#ffa35c);--S:light-dark(#a37b00,#f2c94c);--bgmap:light-dark(#f7f1ee,#120c0d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:transparent;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{background:var(--band);color:#fff;padding:10px max(3vw,16px);border-radius:14px;margin:0 max(3vw,16px)}
+.bar h1{font:800 clamp(20px,2.6vw,26px)/1.1 Archivo,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.rail{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.rail .sec{font-size:13px;font-weight:700;color:#ffc9d1;margin:0 2px 0 8px}
+.rail .sec:first-child{margin-left:0}
+.rail button{min-height:32px;padding:0 10px;font-size:13px;border:0;background:#ffffff22;color:#fff;border-radius:999px}
+.rail button.ok::after{content:" ✓"}
+.rail button[aria-current=true]{background:#fff;color:#7a1f2b}
+</style>
+<header class="bar"><nav class="track" id="track" aria-label="Steps"></nav></header>
+
+<style>
+.wrap{max-width:1440px;margin:0 auto;padding:10px max(2vw,14px) 28px}
+.secs{display:flex;flex-wrap:wrap;gap:4px}
+.secs button{min-height:36px;padding:0 14px;font-size:14px;border:0;background:#ffffff1f;color:#fff;border-radius:999px}
+.secs button:hover{background:#ffffff38}
+.secs button[aria-current=true]{background:#fff;color:#7a1f2b}
+.secs .ct{font-size:12px;font-weight:700;margin-left:6px;opacity:.8}
+.track{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-end}
+.grp{display:flex;flex-direction:column;gap:3px}
+.gl{font-size:12px;font-weight:700;color:#ffd3da;padding-left:8px}
+.gs{display:flex;gap:2px;background:#00000026;border-radius:999px;padding:3px}
+.gs button{min-height:30px;padding:0 11px 0 9px;font-size:13.5px;font-weight:600;border:0;background:transparent;color:#fff;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.gs button::before{content:"";width:7px;height:7px;border-radius:50%;background:#ffffff59;flex:none}
+.gs button.ok::before{background:#5ee0a0}
+.gs button:hover{background:#ffffff26}
+.gs button[aria-current=true]{background:#fff;color:#7a1f2b}.gs button[aria-current=true]::before{background:#7a1f2b66}.gs button[aria-current=true].ok::before{background:#16a34a}
+.loc[hidden]{display:none}
+.why{position:absolute;inset:0;z-index:7;background:var(--bgmap);isolation:isolate}.why[hidden]{display:none}
+#whysv{position:absolute;inset:0;width:100%;height:100%}
+.whybar{position:absolute;right:12px;top:12px;display:flex;gap:6px}
+.wt{font:800 24px Archivo,Inter,sans-serif;fill:var(--ink);text-anchor:middle}
+.wn{font:700 17px Inter,sans-serif;fill:var(--mute);text-anchor:middle;dominant-baseline:central}
+.wring{fill:none;stroke:var(--mute);stroke-width:3;opacity:.45}
+.wcap{font:600 19px Inter,sans-serif;fill:var(--ink);text-anchor:middle}
+.wp .wcap{font-size:16px}.wp .wtally{font-size:19px}.wp .wt{font-size:20px}
+.wtally{font:800 22px Archivo,Inter,sans-serif;text-anchor:middle}.wtally.z{fill:#6d28d9}.wtally.p{fill:#b7791f}
+.wd{stroke:#fff;stroke-width:1.5}.wd.o{fill:#e7a21a}.wd.a{fill:#8b5cf6}.wd.s{fill:#0f9f8f}
+.wco{font:800 18px Inter,sans-serif;fill:var(--mute);text-anchor:middle}
+.wglc{font:800 20px Archivo,Inter,sans-serif;fill:#b7791f;text-anchor:middle}
+.wleg{font:600 15px Inter,sans-serif;fill:var(--mute)}
+.linkb{display:inline!important;min-height:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--acc)!important;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}.linkb:hover{text-decoration:underline}
+.loc{position:absolute;right:8px;bottom:8px;z-index:4;display:flex;align-items:center;gap:6px;padding:4px 4px 4px 6px;opacity:.5;transition:opacity .2s;border-radius:12px;background:light-dark(#ffffffe8,#1d1315e8);border:1px solid var(--line);box-shadow:0 4px 14px #0002}
+.loc:hover,.loc:focus-within{opacity:1}
+.mini{width:72px;height:45px;display:block}.mini[hidden]{display:none}
+#locl{font-size:12.5px;font-weight:700;max-width:130px;line-height:1.2}#locl small{display:block;font-size:10.5px;font-weight:600;color:var(--mute)}
+#mapbtn{min-height:30px!important;width:30px;padding:0;border-radius:9px;display:grid;place-items:center}#mapbtn[hidden]{display:none}
+#mapbtn svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round}
+.mn{fill:light-dark(#f6d2cb,#3a1a17)}.mb{fill:light-dark(#b3122e,#6d0b1d)}.ml_{fill:light-dark(#fde9e5,#2c1517);stroke:light-dark(#c98a86,#7a4a4d);stroke-width:14}.mm{fill:light-dark(#ffd2a8,#4a2a14)}
+.mv{fill:none;stroke:var(--acc);stroke-width:22}.md{fill:var(--acc)}
+.opts{display:flex;gap:18px;align-items:center;margin:-4px 0 2px}.opts label{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:600;cursor:pointer;min-height:32px}.opts input{width:18px;height:18px;margin:0;accent-color:var(--band)}
+@media(hover:none){.tipopt{display:none!important}}
+.slot,.q circle{pointer-events:all}
+.lay{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) 370px;align-items:start}
+@media(max-width:1079px){.lay{grid-template-columns:minmax(0,1fr)}}
+.side{display:flex;flex-direction:column;gap:14px;overflow:auto;min-height:0;padding-right:4px;scrollbar-gutter:stable}
+.stepnav{display:flex;align-items:flex-start;gap:6px}
+.stepnav .steps{display:flex;flex-wrap:wrap;gap:4px;flex:1}
+.stepnav .steps button{min-height:34px;padding:0 12px;font-size:13px;border-radius:999px}
+.stepnav .steps button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stepnav .steps button.ok::after{content:" ✓"}
+.arrow{min-height:34px!important;width:34px;padding:0;border-radius:999px;font-size:18px;line-height:1}
+.arrow:disabled{opacity:.35;cursor:default}
+.what h2{font:800 24px/1.15 Archivo,Inter,sans-serif;letter-spacing:-.01em;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.meta .where{margin:0}
+.prog{font-size:13px;font-weight:700;color:var(--mute)}
+.goal{margin:8px 0 0;font-size:16.5px;line-height:1.45}
+.tools2{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tools2 button{min-height:40px;font-size:15px}
+#show{background:var(--band);border-color:var(--band);color:#fff}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.msg .mt{font:800 18px/1.2 Archivo,Inter,sans-serif;margin:0 0 4px}
+.msg .mt:empty{display:none}
+#status{margin:0;font-size:16px;line-height:1.5}#status:empty{display:none}
+#status.bad{color:var(--acc);font-weight:600}
+dl.det{margin:4px 0 0}dl.det dt{font-size:12.5px;font-weight:700;color:var(--mute);margin-top:10px}dl.det dd{margin:2px 0 0;font-size:15.5px;line-height:1.5}
+.kp h3{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--mute)}
+.kp .eq{font-weight:700;font-size:16px;line-height:1.4;margin:0 0 8px}
+.kp .facts{margin:0;padding-left:1.1em;font-size:15.5px;line-height:1.45}.kp .facts li{margin:0 0 5px}
+.meta .hint{margin-left:auto;min-height:28px!important;font-size:14px;padding:0}.meta .hint input{width:18px;height:18px}
+.side .aal{margin:0;gap:4px}.side .aal button{min-height:34px;padding:0 11px;font-size:14.5px}
+.aah{width:100%;margin:0;font-size:14px;font-weight:700;color:var(--mute)}
+.side .aal{margin:0}.side .aal .g{width:100%;margin:4px 0 0}
+.head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.head h2{font:800 clamp(20px,2.2vw,26px)/1.1 Archivo,Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.where{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);margin-left:8px;vertical-align:middle;white-space:nowrap}
+.nav{display:flex;gap:8px}
+.stagebox{margin:0 auto;position:relative;border:1px solid var(--line);border-radius:18px;background:var(--bgmap);overflow:hidden;touch-action:none}
+#sv{display:block;width:100%;aspect-ratio:1100/684;user-select:none;-webkit-user-select:none}
+@media(max-width:639px){#sv{aspect-ratio:500/905}}
+.under{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:6px}
+@media(pointer:fine) and (min-width:640px){.tools button,.nav button{min-height:38px}.hint{min-height:38px}}
+.status{font-weight:600;min-height:28px;flex:1 1 300px}
+.status.bad{color:var(--acc)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.res{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px 28px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+@media(max-width:800px){.res{grid-template-columns:minmax(0,1fr)}}
+.res[hidden]{display:none}
+#res.prev{border-style:dashed;background:transparent}#res.prev,#res.prev *{color:light-dark(#b3a3a5,#6e5c5f)!important}.res.prev #lr{font-style:italic}
+.nextrow{grid-column:1/-1;display:flex;justify-content:flex-end}.nextrow[hidden]{display:none}
+#nextb{min-height:42px;padding:0 18px;font-weight:700;border-radius:10px;background:var(--acc,#7a1f3d);color:#fff;border:0;cursor:pointer}
+#nextb:hover{filter:brightness(1.1)}
+.lr{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--mute)}
+.eq{font-size:clamp(17px,2vw,20px);font-weight:700;margin:0}
+.facts{margin:0;padding-left:1.2em}.facts li{margin:0 0 6px}
+</style>
+<style>
+.mus{fill:light-dark(#f6d2cb,#3a1a17);stroke:light-dark(#c4756c,#7a3b35);stroke-width:3}
+.str{stroke:light-dark(#e9b4ab,#4e2520);stroke-width:2}
+.bld{fill:light-dark(#b3122e,#6d0b1d)}.rbc{fill:light-dark(#d93450,#8d1428);stroke:light-dark(#8e0f25,#4d0812);stroke-width:2}
+.liv{fill:light-dark(#fde9e5,#2c1517);stroke:light-dark(#c98a86,#7a4a4d);stroke-width:3}
+.mo{fill:light-dark(#ffd2a8,#4a2a14);stroke:light-dark(#d4762a,#e39a55);stroke-width:3}
+.mi{fill:light-dark(#fff0de,#3b2210);stroke:light-dark(#d4762a,#e39a55);stroke-width:2.5}
+.tr{fill:light-dark(#fff,#2a1a10);stroke:light-dark(#d4762a,#e39a55);stroke-width:2.5}
+.ml{font:700 24px Inter,sans-serif;fill:var(--mute)}.ml.w{fill:#fff}
+.flow{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:4 7;opacity:.6}
+#cards,#slotg{transition:opacity .4s}
+.card{fill:light-dark(#ffffffb8,#1d1315b8);stroke:var(--line);stroke-width:2}
+.cl{font:700 17px Inter,sans-serif;fill:var(--mute)}
+.stn{transition:opacity .4s}
+.stn.dim{opacity:.4}
+.stn.jump{cursor:pointer}
+#sv.ovm *{pointer-events:none!important}#sv.ovm .stn,#sv.ovm .stn *{pointer-events:auto!important}#sv.ovm #slotg,#sv.ovm .bin{opacity:0}
+.gs button.peek{background:#ffffff38;box-shadow:0 0 0 2px #fff}
+.enz{fill:url(#eg);stroke:light-dark(#0f766e,#5eead4);stroke-width:3}
+.stn.off .enz{fill:light-dark(#e4e1e1,#2c2828);stroke:#9a8a8c}
+.stn.go .enz{animation:pulse .5s ease-in-out 4 alternate}
+.stn.shake{animation:shake .35s}
+@keyframes pulse{to{stroke-width:9}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.enl{font:800 24px Archivo,Inter,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--bgmap);stroke-width:5px}
+.offl{font:800 19px Inter,sans-serif;fill:#8a7a7c;text-anchor:middle;dominant-baseline:central;pointer-events:none}.offl.on{fill:#0f766e}.stn.go .offl{opacity:0;transition:opacity .3s}
+.brk{font:700 17px Inter,sans-serif;fill:var(--acc);text-anchor:middle;text-decoration:line-through;paint-order:stroke;stroke:var(--bgmap);stroke-width:4px}
+.num circle{fill:var(--band)}.num text{font:700 13px Inter,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.slot{fill:none;stroke:light-dark(#0f766e,#5eead4);stroke-width:2;stroke-dasharray:6 5;opacity:.8}
+.slotl{font:600 16px Inter,sans-serif;fill:#c2185b;text-anchor:middle}
+.slot.r{stroke:#c2185b}
+.bd{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.bd.hl{stroke:#e0a800;stroke-width:3.6}
+.at{font:700 18px Inter,sans-serif;text-anchor:middle;dominant-baseline:central}
+.at.N{fill:var(--N)}.at.O{fill:var(--O)}.at.P{fill:var(--P)}.at.S{fill:var(--S)}.at.C{fill:var(--ink)}
+.at.hl{paint-order:stroke;stroke:#ffd23f;stroke-width:7px;stroke-linejoin:round}
+.nm{font:600 20px Inter,sans-serif;fill:var(--mute);text-anchor:middle}
+.mol{cursor:grab}.mol.docked,.mol.prod{cursor:default}
+.hit{fill:transparent}
+.bdg circle{stroke-width:2.5}.bdg text{font:700 17px Inter,sans-serif;text-anchor:middle;dominant-baseline:central}
+.b-en circle{fill:#1f1a1b;stroke:#1f1a1b}.b-en text{fill:#fff}
+.b-reg circle{fill:#ffd9e8;stroke:#c2185b}.b-reg text{fill:#7a0f3b}
+.tok text{font:800 22px Inter,sans-serif;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--bgmap);stroke-width:6px}
+.tok .N{fill:var(--N)}.tok .O{fill:var(--O)}.tok .X{fill:var(--mute)}
+.bin rect{stroke-width:3;stroke-dasharray:8 6}
+.bin.g rect{fill:light-dark(#fff6dc,#2a1f08);stroke:#b7791f}.bin.k rect{fill:light-dark(#f2ecff,#1f1633);stroke:#6d28d9}
+.bin text{font:800 18px Archivo,Inter,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bin.over rect{stroke-dasharray:none}
+.aal[hidden]{display:none!important}
+.chp{stroke-width:2}.chp.n{fill:var(--card);stroke:var(--ink)}.chp.cg{fill:#ffe6a6;stroke:#b7791f}.chp.ck{fill:#e6dcff;stroke:#6d28d9}.chp.cb{fill:url(#bg2);stroke:#7a4b8a}
+.chpt{font:600 17px Inter,sans-serif;fill:#161012;text-anchor:middle;dominant-baseline:central}.chp.n+.chpt{fill:var(--ink)}
+.chip{cursor:grab}
+.dgc,.bli{cursor:help}
+.bin2 rect{stroke-width:3;stroke-dasharray:8 6}.bin2.over rect{stroke-dasharray:none}
+.bin2.c-g rect{fill:light-dark(#fff6dc,#2a1f08);stroke:#b7791f}.bin2.c-k rect{fill:light-dark(#f2ecff,#1f1633);stroke:#6d28d9}.bin2.c-b rect{fill:light-dark(#f7f0f7,#241a24);stroke:#7a4b8a}
+.bt{font:800 17px Archivo,Inter,sans-serif;fill:var(--ink);text-anchor:middle}.bc{font:600 15px Inter,sans-serif;fill:var(--mute);text-anchor:middle}.bli{font:600 14px Inter,sans-serif;fill:var(--ink);text-anchor:middle}
+.dgn{font:800 19px Archivo,Inter,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--bgmap);stroke-width:5px}
+.dgn.glc{fill:#b7791f}.dgn.kb{fill:#6d28d9}
+.dga,.dgr{stroke:var(--mute);stroke-width:2;fill:none}
+.aal{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.aal .g{font-size:13px;font-weight:700;color:var(--mute);margin:0 2px 0 6px}.aal .g:first-child{margin-left:0}
+.aal button{min-height:32px;padding:0 10px;font-size:13px;border-radius:999px}
+.aal button.b{border-color:#0f766e}.aal button.b::after{content:" ✓";color:#0f766e}
+.aal button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mark{fill:none;stroke:var(--acc);stroke-width:4;animation:mk 1s ease-in-out infinite alternate}
+@keyframes mk{from{opacity:.25}to{opacity:1}}
+.tip{position:absolute;z-index:6;max-width:320px;font-size:15px!important;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;box-shadow:0 6px 18px #0003;pointer-events:none}
+.tip b{font-size:16px}.tip p{margin:5px 0 0}.tip .k{color:var(--mute);font-weight:700}
+.hint{display:flex;align-items:center;gap:6px;font-weight:600;min-height:44px;padding:0 6px}.hint input{width:20px;height:20px;accent-color:var(--acc)}
+.band{stroke-width:2}.band.b0{fill:light-dark(#fff3d6,#2a2008);stroke:#d9a441}.band.b1{fill:light-dark(#e3f7f3,#0c2622);stroke:#0f766e}
+.q circle{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:5 5}.q text{font:700 20px Inter,sans-serif;fill:var(--mute);text-anchor:middle;dominant-baseline:central}
+.lin{stroke:var(--mute);stroke-width:2;stroke-dasharray:3 6;opacity:.7}
+.mol.fixed{cursor:help}
+.docked .bdg~.nm{display:none}
+.synb .nm{font-size:24px}.synb .at{font-size:20px}.synb .cl{font-size:19px}
+</style>
+<style>
+/* M7 additions */
+.wrap{padding-bottom:6px}
+.card{fill:light-dark(#fffffff2,#1d1315f2)}
+[hidden]{display:none!important}
+.stg{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.stg[hidden]{display:none}
+.stg button{min-height:30px;padding:0 10px 0 8px;font-size:13px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.stg button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--line);flex:none}
+.stg button.ok::before{background:#16a34a}
+.stg button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rbc2{fill:light-dark(#e04a62,#8d1428);stroke:light-dark(#8e0f25,#ff8a9b);stroke-width:4}
+.rbc2.lysed{fill:transparent;stroke-dasharray:14 18;stroke-width:5;transition:fill .6s}
+.lysT{font:800 26px Archivo,Inter,sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#7a0f1d;stroke-width:5px}
+.frag{fill:light-dark(#e04a62,#8d1428)}
+.ann{font:700 19px Inter,sans-serif;fill:var(--mute);text-anchor:middle}
+.fb{stroke:#c2185b;stroke-width:3;stroke-dasharray:6 6;fill:none}.fbt{font:800 16px Inter,sans-serif;fill:#c2185b;text-anchor:middle;paint-order:stroke;stroke:var(--bgmap);stroke-width:4px}
+.stn1{opacity:.55}.stn1 .enz{fill:light-dark(#e4e1e1,#2c2828);stroke:#9a8a8c}.stn1 text{font:700 15px Inter,sans-serif;fill:var(--mute);text-anchor:middle}
+.tally{font:800 20px Archivo,Inter,sans-serif;fill:var(--ink);text-anchor:middle}
+.tally .n{fill:#0f766e}.tally .c{fill:var(--mute)}
+.brk{text-decoration:none!important}
+/* board text */
+.nmbig{font:800 26px Archivo,Inter,sans-serif;fill:var(--ink);text-anchor:middle}
+.nmsub{font:600 17px Inter,sans-serif;fill:var(--mute);text-anchor:middle}
+.brl{stroke:var(--mute);stroke-width:2;fill:none}.brt{font:700 15px Inter,sans-serif;fill:var(--mute);text-anchor:middle}
+.brt.b{fill:var(--N)}.brt.s{fill:light-dark(#0f766e,#5eead4)}.brt.p{fill:var(--P)}
+.asq circle{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:6 6;pointer-events:all}.asq text{font:600 17px Inter,sans-serif;fill:var(--mute);text-anchor:middle}
+.zone{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:8 6;opacity:.8}
+/* purine ring board */
+.ra{font:700 22px Inter,sans-serif;text-anchor:middle;dominant-baseline:central}
+.ra.N{fill:var(--N)}.ra.C{fill:var(--ink)}.ra.O{fill:var(--O)}
+.rh{stroke-width:3}.rh.gln{fill:light-dark(#dbe7ff,#16264a);stroke:#2563eb}.rh.gly{fill:light-dark(#dcf5e3,#0f2a19);stroke:#16a34a}.rh.thf{fill:light-dark(#ece3ff,#231a3d);stroke:#7c3aed}.rh.co2{fill:light-dark(#d9f3f0,#0b2a27);stroke:#0d9488}.rh.oth{fill:light-dark(#efeceb,#2a2526);stroke:#a8a29e;stroke-dasharray:4 4}
+.rq circle{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:5 5;pointer-events:all}.rq text{font:700 15px Inter,sans-serif;fill:var(--mute);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.lg text{font:600 15px Inter,sans-serif;fill:var(--ink);dominant-baseline:central}
+/* carbon shuffle */
+.cd{stroke:#fff;stroke-width:1.5}.cd.a{fill:#e7a21a}.cd.b{fill:#8b5cf6}.cd.c{fill:#0f9f8f}
+.cb{stroke:var(--ink);stroke-width:2.5}
+.cp_{font:700 15px Inter,sans-serif;fill:var(--P);dominant-baseline:central}
+.rn{font:800 19px Archivo,Inter,sans-serif;fill:var(--ink)}.rs{font:600 15px Inter,sans-serif;fill:var(--mute)}
+.rcn{font:800 17px Inter,sans-serif;fill:var(--mute)}
+/* pathway diagram (drugs) */
+.pn{font:800 23px Archivo,Inter,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--bgmap);stroke-width:5px}
+.pn.off{fill:light-dark(#c4b7b9,#5a4b4e)}
+.ps{font:600 16px Inter,sans-serif;fill:var(--mute);text-anchor:middle}
+.pa{stroke:var(--mute);stroke-width:2.2;fill:none}.pa.off{stroke:light-dark(#dccfd0,#3a2e30);stroke-dasharray:5 6}
+.ez rect{fill:light-dark(#e3faf6,#123a35);stroke:light-dark(#0f766e,#5eead4);stroke-width:2.5}
+.ez text{font:700 17px Inter,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.ez.blk rect{fill:light-dark(#fde8ec,#3a1218);stroke:var(--acc)}.ez.over rect{stroke-width:5}
+.xw{stroke:#fff;stroke-width:3;stroke-linecap:round}.brk{font:700 17px Inter,sans-serif;fill:var(--acc);text-anchor:middle;paint-order:stroke;stroke:var(--bgmap);stroke-width:4px}
+.dchip rect{fill:var(--card);stroke:var(--ink);stroke-width:2}.dchip text{font:700 18px Inter,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.dchip{cursor:grab}.dchip.fixed{cursor:help}
+/* compare table */
+.th{font:800 18px Archivo,Inter,sans-serif;fill:var(--ink);text-anchor:middle}
+.rl{font:700 16px Inter,sans-serif;fill:var(--mute)}
+.col rect{stroke-width:2.5;stroke-dasharray:8 6}.col.over rect{stroke-dasharray:none}
+.col.p rect{fill:light-dark(#eef4ff,#141d33);stroke:#2563eb}.col.b rect{fill:light-dark(#f7f0f7,#241a24);stroke:#7a4b8a}.col.y rect{fill:light-dark(#eefaf3,#0f2219);stroke:#16a34a}
+.rowl{stroke:var(--line);stroke-width:1.5}
+.cc rect{stroke-width:2}.cc.n rect{fill:var(--card);stroke:var(--ink)}.cc.p rect{fill:light-dark(#dbe7ff,#1c2c55);stroke:#2563eb}.cc.y rect{fill:light-dark(#dcf5e3,#123320);stroke:#16a34a}.cc.b rect{fill:light-dark(#f1e3f4,#33203a);stroke:#7a4b8a}
+.cc text{font:600 14px Inter,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.cc{cursor:grab}.cc.in{cursor:help}
+</style>
+<main class="wrap"><div class="lay">
+  <div class="stagecol"><div class="stagebox"><div class="tip" id="tip" hidden></div><div class="loc" id="loc"><svg class="mini" id="mini" viewBox="0 0 1600 1000" aria-hidden="true"></svg><span id="locl"></span><button id="mapbtn" aria-pressed="false" aria-label="Zoom out to the whole map" title="Zoom out to the whole map"></button></div><svg id="sv" viewBox="0 0 1100 684" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Interactive board"></svg></div></div>
+  <aside class="side" id="side">
+    <div class="what"><h2 id="title"></h2><p class="goal" id="goal"></p><div class="stg" id="stg" hidden></div></div>
+    <div class="opts"><label><input type="checkbox" id="hints"> Hints</label><label class="tipopt"><input type="checkbox" id="tipsc" checked> Tooltips</label></div>
+    <div class="tools2"><button id="show">Show me</button><button id="showall" hidden>Show all</button><button id="reset">Reset</button></div>
+    <div class="aal" id="aal" hidden></div>
+    <section class="card2 msg" id="msgbox" hidden aria-live="polite"><p class="mt" id="msgh"></p><p id="status"></p><dl class="det" id="detail"></dl></section>
+    <section class="card2 kp" id="res" hidden><h3 id="lr">Key points</h3><p class="eq" id="eq"></p><ul class="facts" id="facts"></ul><div class="nextrow" id="nextrow" hidden><button class="pri" id="nextb"></button></div></section>
+  </aside>
+</div></main>
+<script>
+{
+const $=s=>document.querySelector(s),sv=$('#sv'),L=26,NS='http://www.w3.org/2000/svg';
+const LS='bmsc3401-exam3-lab7';
+/* ---------- structures (same builder as the M6 lab) ---------- */
+const D=d=>[Math.cos(d*Math.PI/180),Math.sin(d*Math.PI/180)];
+const zz=i=>[i*.866,i%2?-.5:0];
+function add(m,l,x,y,t){m.a.push({l,x,y,t});return m.a.length-1}
+function bond(m,i,j,o,t){m.b.push([i,j,o||1,t])}
+function endg(m,k,g,dirs){const[l1,l2,t1,t2]=g;let p=D(dirs[0]);let j=add(m,l1,m.a[k].x+p[0],m.a[k].y+p[1],t1);bond(m,k,j,2,t1);p=D(dirs[1]);j=add(m,l2,m.a[k].x+p[0],m.a[k].y+p[1],t2);bond(m,k,j,1,t2)}
+function chain(n,o={}){const m={a:[],b:[]},v=o.v||{},t=o.t||{},bo=o.bo||{};
+ for(let i=0;i<n;i++){const[x,y]=zz(i);add(m,v[i]||'',x,y,t[i])}
+ for(let i=0;i<n-1;i++)bond(m,i,i+1,bo[i],t[i]||t[i+1]);
+ if(o.s)endg(m,0,o.s,[90,210]);
+ if(o.e){const k=n-1;endg(m,k,o.e,k%2?[270,30]:[90,330])}
+ for(const i in o.sub||{})for(const[l,ord,tg]of o.sub[i]){const p=D(+i%2?270:90);const j=add(m,l,m.a[i].x+p[0],m.a[i].y+p[1],tg);bond(m,+i,j,ord,tg)}
+ return m}
+const COO=['O','O⁻'];
+const S_={
+ glu:chain(5,{s:['O','O⁻',undefined,'s'],e:COO,sub:{3:[['NH₃⁺',1,'k']]}}),
+ gln:chain(5,{s:['O','NH₂',undefined,'s'],e:COO,sub:{3:[['NH₃⁺',1]]}}),
+ asp:chain(4,{s:['O','O⁻',undefined,'s'],e:COO,sub:{2:[['NH₃⁺',1,'g']]}}),
+ gly:chain(3,{v:{0:'H₃N⁺'},t:{0:'k'},e:COO}),
+ cp:chain(4,{v:{0:'H₂N',2:'O',3:'PO₃²⁻'},t:{0:'g',1:'g'},sub:{1:[['O',2,'g']]}}),
+ g6p:null,
+ pg6:chain(7,{s:['O','O⁻','c','c'],t:{0:'c'},v:{6:'OPO₃²⁻'},sub:{1:[['OH',1]],2:[['OH',1,'k']],3:[['OH',1]],4:[['OH',1]]}}),
+ ru5p:chain(7,{v:{0:'HO',6:'OPO₃²⁻'},sub:{2:[['O',2,'k']],3:[['OH',1]],4:[['OH',1]]}}),
+ r5p:chain(7,{v:{0:'O',6:'OPO₃²⁻'},bo:{0:2},t:{0:'k',1:'k'},sub:{2:[['OH',1,'k']],3:[['OH',1]],4:[['OH',1]]}})};
+{const m={a:[],b:[]};add(m,'O',-1,0);add(m,'C',0,0,'g');add(m,'O',1,0);bond(m,0,1,2);bond(m,1,2,2);S_.co2=m}
+S_.h2o={a:[{l:'H₂O',x:0,y:0}],b:[]};
+S_.ox={a:[{l:'HO',x:-.8,y:0,t:'o'},{l:'OH',x:.8,y:0,t:'o'}],b:[[0,1,1,'o']]};
+{const m={a:[],b:[]};const c=add(m,'',0,0,'c');let j=add(m,'O',0,-1,'c');bond(m,c,j,2,'c');j=add(m,'HO',-.866,.5);bond(m,c,j);j=add(m,'O⁻',.866,.5);bond(m,c,j);S_.hco3=m}
+{const m={a:[],b:[]};const p=add(m,'P',0,0,'p');let j=add(m,'O',0,-1);bond(m,p,j,2);j=add(m,'O⁻',0,1);bond(m,p,j);j=add(m,'HO',-1,0);bond(m,p,j);j=add(m,'O⁻',1,0);bond(m,p,j);S_.pi=m}
+// glucose 6-phosphate (pyranose ring)
+{const m={a:[],b:[]};const R=[[.866,-.5,'O'],[.866,.5,''],[0,1,''],[-.866,.5,''],[-.866,-.5,''],[0,-1,'']];const id=R.map(([x,y,l],i)=>add(m,l,x,y,i===1?'k':undefined));
+ for(let i=0;i<6;i++)bond(m,id[i],id[(i+1)%6],1,i===0||i===1?'k':undefined);
+ let j=add(m,'OH',1.732,1,'k');bond(m,id[1],j,1,'k');j=add(m,'OH',0,2);bond(m,id[2],j);j=add(m,'OH',-1.732,1);bond(m,id[3],j);j=add(m,'HO',-1.732,-1);bond(m,id[4],j);
+ const c6=add(m,'',0,-2);bond(m,id[5],c6);j=add(m,'OPO₃²⁻',.866,-2.5);bond(m,c6,j);S_.g6p=m}
+/* nucleotides: ribose furanose + base (purine or pyrimidine) + phosphates on 5' */
+const ROT=(p,a)=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);return[p[0]*c-p[1]*s,p[0]*s+p[1]*c]};
+const PURL=[[.866,.5],[0,1],[-.866,.5],[-.866,-.5],[0,-1],[.866,-.5],[1.817,-.809],[2.405,0],[1.817,.809]];// C4 N3 C2 N1 C6 C5 N7 C8 N9
+const PURB=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[5,6],[6,7],[7,8],[8,0]];
+const PYRL=[[.866,.5],[0,1],[-.866,.5],[-.866,-.5],[0,-1],[.866,-.5]];// N1 C2 N3 C4 C5 C6
+const PYRB=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0]];
+const BASES={
+ A:{pur:1,lab:['','N','','N','','','N','','N'],dbl:[[3,4],[1,2],[0,5],[6,7]],sub:[[4,'NH₂',1,[0,-2],'k']]},
+ I:{pur:1,lab:['','N','','NH','','','N','','N'],dbl:[[1,2],[0,5],[6,7]],sub:[[4,'O',2,[0,-2],'k']]},
+ G:{pur:1,lab:['','N','','NH','','','N','','N'],dbl:[[1,2],[0,5],[6,7]],sub:[[4,'O',2,[0,-2]],[2,'NH₂',1,[-1.732,1],'c2']]},
+ C:{pur:0,lab:['N','','N','','',''],dbl:[[2,3],[4,5]],sub:[[1,'O',2,[0,2]],[3,'NH₂',1,[-1.732,-1]]]},
+ U:{pur:0,lab:['N','','NH','','',''],dbl:[[4,5]],sub:[[1,'O',2,[0,2],'s'],[3,'O',2,[-1.732,-1],'s']]},
+ T:{pur:0,lab:['N','','NH','','',''],dbl:[[4,5]],sub:[[1,'O',2,[0,2]],[3,'O',2,[-1.732,-1]],[4,'CH₃',1,[0,-2],'m']]},
+ O:{pur:0,lab:['N','','NH','','',''],dbl:[[4,5]],sub:[[1,'O',2,[0,2],'r'],[3,'O',2,[-1.732,-1]]],coo:1}};
+const C1P=[.808,-.263],ANC=[1.674,-.763];// C1' and where the base's N sits
+function bxf(code){const B=BASES[code],P=B.pur?PURL:PYRL,an=B.pur?8:0,R=B.pur?78:120;return p=>{const r=ROT([p[0]-P[an][0],p[1]-P[an][1]],R);return[ANC[0]+r[0],ANC[1]+r[1]]}}
+function baseInto(m,code,A,free){const B=BASES[code],P=B.pur?PURL:PYRL,an=B.pur?8:0,T=bxf(code),RB=B.pur?PURB:PYRB;
+ const ids=P.map((p,i)=>{const[x,y]=T(p);return A(i===an&&free?'NH':B.lab[i],x,y,i===an?'n1':(B.pur&&i===2?'c2':undefined),'b')});
+ const isD=(i,j)=>B.dbl.some(([a,b])=>(a===i&&b===j)||(a===j&&b===i));
+ RB.forEach(([i,j])=>bond(m,ids[i],ids[j],isD(i,j)?2:1));
+ for(const[i,l,o,v,tg]of B.sub){const[x,y]=T(v);const k=A(l,x,y,tg,'b');bond(m,ids[i],k,o,tg)}
+ if(B.coo){const c=T([1.732,-1]);const k=A('',c[0],c[1],'c','b');bond(m,ids[5],k,1,'c');let q=T([1.732,-2]);let j=A('O',q[0],q[1],'c','b');bond(m,k,j,2,'c');q=T([2.598,-.5]);j=A('O⁻',q[0],q[1],'c','b');bond(m,k,j,1,'c')}
+ return ids[an]}
+// sub positions are in the base's own frame (before rotation)
+function nucM(code,nP,deoxy,c1){const m={a:[],b:[],part:[]};const A=(l,x,y,t,p)=>{const i=add(m,l,x,y,t);m.part[i]=p;return i};
+ const O4=A('O',0,-.85,undefined,'s'),C1=A('',C1P[0],C1P[1],'c1','s'),C2=A('',.5,.688,undefined,'s'),C3=A('',-.5,.688,undefined,'s'),C4=A('',-.808,-.263,undefined,'s');
+ bond(m,O4,C1);bond(m,C1,C2);bond(m,C2,C3);bond(m,C3,C4);bond(m,C4,O4);
+ if(!deoxy){const j=A('OH',1,1.554,'o2','s');bond(m,C2,j,1,'o2')}
+ {const j=A('HO',-1,1.554,undefined,'s');bond(m,C3,j)}
+ const C5=A('',-1.674,-.763,undefined,'s');bond(m,C4,C5);
+ if(!nP){const j=A('HO',-2.674,-.763,'o5','s');bond(m,C5,j,1,'o5')}
+ else{let x=-2.674;const O5=A('O',x,-.763,'o5','p');bond(m,C5,O5);let prev=O5;
+  for(let k=1;k<=nP;k++){x-=1;const t='p'+k,P=A('P',x,-.763,t,'p');bond(m,prev,P,1,t);let u=A('O',x,-1.763,t,'p');bond(m,P,u,2,t);u=A('O⁻',x,.237,t,'p');bond(m,P,u,1,t);x-=1;const e=A(k===nP?'O⁻':'O',x,-.763,t,'p');bond(m,P,e,1,t);prev=e}}
+ if(code){const n=baseInto(m,code,A,false);bond(m,C1,n,1)}
+ else if(c1==='OH'){const j=A('OH',ANC[0],ANC[1],'o1','s');bond(m,C1,j,1,'o1')}
+ else if(c1==='PP'){let x=ANC[0];const y=ANC[1];const o=A('O',x,y,'pp','p');bond(m,C1,o,1,'pp');let prev=o;
+  for(let k=0;k<2;k++){x+=1;const P=A('P',x,y,'pp','p');bond(m,prev,P,1,'pp');let u=A('O',x,y-1,'pp','p');bond(m,P,u,2,'pp');u=A('O⁻',x,y+1,'pp','p');bond(m,P,u,1,'pp');x+=1;const e=A(k?'O⁻':'O',x,y,'pp','p');bond(m,P,e,1,'pp');prev=e}}
+ return m}
+function freeBase(code){const m={a:[],b:[],part:[]};const A=(l,x,y,t,p)=>{const i=add(m,l,x,y,t);m.part[i]=p;return i};baseInto(m,code,A,true);return m}
+S_.rib=nucM(null,0,false,'OH');S_.r5pr=nucM(null,1,false,'OH');S_.prpp=nucM(null,1,false,'PP');S_.r5px=nucM(null,1,false,null);
+S_.imp=nucM('I',1);S_.amp=nucM('A',1);S_.gmp=nucM('G',1);S_.ump=nucM('U',1);S_.oro=freeBase('O');
+['A','G','C','U','T'].forEach(c=>S_['b'+c]=freeBase(c));
+const BADGE={atp:['ATP','en','e'],atp2:['2 ATP','en','e'],gtp:['GTP','en','e'],nadp:['NADP⁺','reg','c'],nadph:['NADPH','reg','c'],rnr:['NADPH','reg','c'],tk:['2 C','reg','s'],ta:['3 C','reg','s']};
+const NAME={glu:'Glutamate',gln:'Glutamine',asp:'Aspartate',gly:'Glycine',cp:'Carbamoyl phosphate',co2:'CO₂',h2o:'Water',ox:'Oxidant (hydrogen peroxide)',hco3:'Bicarbonate (HCO₃⁻)',pi:'Phosphate (from ATP)',
+ g6p:'Glucose 6-phosphate',pg6:'6-Phosphogluconate',ru5p:'Ribulose 5-phosphate',r5p:'Ribose 5-phosphate',r5pr:'Ribose 5-phosphate',r5px:'Ribose 5-phosphate',rib:'Ribose',
+ prpp:'PRPP (5-phosphoribosyl-1-pyrophosphate)',imp:'Inosine monophosphate (IMP)',amp:'Adenosine monophosphate (AMP)',gmp:'Guanosine monophosphate (GMP)',ump:'Uridine monophosphate (UMP)',oro:'Orotate',
+ bA:'Adenine',bG:'Guanine',bC:'Cytosine',bU:'Uracil',bT:'Thymine',atp:'',atp2:'',gtp:'',nadp:'',nadph:'',rnr:'Ribonucleotide reductase',tk:'Transketolase',ta:'Transaldolase'};
+const INFO={
+ g6p:['Glucose, phosphorylated on carbon 6 (same molecule as glycolysis step 1).','Enters the pentose phosphate pathway at glucose 6-phosphate dehydrogenase.'],
+ nadp:['The oxidized cofactor. How much is free sets the pace of the pathway.','Takes the hydrogen at each dehydrogenase. When NADPH piles up, NADP⁺ runs low and glucose 6-phosphate dehydrogenase stops: NADPH feedback.'],
+ nadph:['Made by the two oxidative dehydrogenases: 2 per glucose 6-phosphate.','Reducing power: mostly fatty acid synthesis. Keeps glutathione working in red blood cells. Ribonucleotide reductase uses it to make deoxyribose.'],
+ pg6:['Glucose 6-phosphate dehydrogenase (through a lactone and water).','6-Phosphogluconate dehydrogenase oxidizes it and cuts off carbon 1 as CO₂.'],
+ ru5p:['6-Phosphogluconate dehydrogenase: the end of the oxidative phase.','A five-carbon ketose. Becomes ribose 5-phosphate (its isomer) or xylulose 5-phosphate (its epimer).'],
+ r5p:['Ribose 5-phosphate isomerase, from ribulose 5-phosphate.','The ribose for nucleotides. It closes into a ring and is activated to PRPP.'],
+ r5pr:['Pentose phosphate pathway (ribose 5-phosphate isomerase).','The ribose for nucleotides. PRPP synthetase activates it to PRPP.'],
+ r5px:['PRPP, after glutamine\'s nitrogen replaced the pyrophosphate.','The ring is now built on this sugar, atom by atom.'],
+ ox:['Oxidative stress: fava beans, certain drugs, infection.','Damages red blood cells unless glutathione, kept working by NADPH, neutralizes it.'],
+ h2o:['Water.','What the oxidant becomes once glutathione deals with it.'],
+ atp:['Energy currency.','PRPP synthetase moves 2 phosphoryl groups from ATP onto ribose 5-phosphate. IMP → GMP is paid by ATP.'],
+ atp2:['Energy currency.','Carbamoyl phosphate synthetase II spends 2 ATP per carbamoyl phosphate.'],
+ gtp:['Energy currency (a purine nucleotide itself).','Pays for IMP → AMP. (GMP is paid by ATP: each purine pays for the other.)'],
+ prpp:['PRPP synthetase: ribose 5-phosphate + 2 phosphoryl groups from ATP.','The activated ribose for purines, pyrimidines and salvage. Its concentration (set by the ribose 5-phosphate supply) is the main control point of purine synthesis.'],
+ imp:['De novo: the ring is built on PRPP in 10 steps. Salvage: hypoxanthine + PRPP.','Inosine monophosphate (inosinate): precursor of AMP and GMP.'],
+ amp:['IMP + aspartate, paid by GTP. Salvage: adenine + PRPP.','→ ADP → ATP (and dAMP, dADP, dATP). AMP inhibits IMP synthesis. Purines are broken down to uric acid by xanthine oxidase; allopurinol blocks it (gout).'],
+ gmp:['IMP + glutamine, paid by ATP. Salvage: guanine + PRPP (hypoxanthine-guanine phosphoribosyltransferase).','→ GDP → GTP. GMP inhibits IMP synthesis. Lesch-Nyhan syndrome: that salvage enzyme is defective, so purines are broken down instead and uric acid rises.'],
+ asp:['Oxaloacetate + glutamate\'s amine (transamination).','Gives AMP its amino group. Precursor of all pyrimidines (step 2).'],
+ gln:['Glutamine synthetase: glutamate + NH₄⁺ + ATP.','Gives amino groups: purine ring nitrogens, GMP, CTP, and carbamoyl phosphate synthetase II\'s nitrogen.'],
+ glu:['Glutamine minus its amide nitrogen.','Glutamate is the source of most amino groups and is easily turned back into glutamine.'],
+ hco3:['CO₂ dissolved in water.','Carbamoyl phosphate synthetase II joins it to glutamine\'s nitrogen.'],
+ cp:['Carbamoyl phosphate synthetase II (cytosol): glutamine + HCO₃⁻ + 2 ATP.','Aspartate joins it to start the pyrimidine ring. Carbamoyl phosphate synthetase I makes a separate pool in mitochondria for the urea cycle.'],
+ oro:['Carbamoyl phosphate + aspartate, 5 steps.','The finished pyrimidine ring, no sugar yet. Joins PRPP to make UMP (its carboxyl leaves as CO₂ on the way).'],
+ ump:['Orotate + PRPP.','First pyrimidine nucleotide. → UDP → UTP → CTP, and → dUMP → TMP. UMP feedback regulates the pathway.'],
+ gly:['Serine minus one carbon.','Precursor of all purines: attached whole in step 2.'],
+ co2:['From metabolism.','Gives one purine ring carbon.']};
+const typeOf=id=>BADGE[id]?BADGE[id][2]:'s';
+const el=c=>c.includes('N')?'N':c.includes('S')?'S':c.includes('P')?'P':c.includes('O')?'O':'C';
+function nmT(n){if(n.length<=15||!n.includes(' '))return n;const m=n.length/2;let b=-1;for(let i=0;i<n.length;i++)if(n[i]===' '&&(b<0||Math.abs(i-m)<Math.abs(b-m)))b=i;return `<tspan x="0">${n.slice(0,b)}</tspan><tspan x="0" dy="1.15em">${n.slice(b+1)}</tspan>`}
+function geom(m,k=1){const xs=m.a.map(a=>a.x*L*k),ys=m.a.map(a=>a.y*L*k);return{cx:(Math.min(...xs)+Math.max(...xs))/2,cy:(Math.min(...ys)+Math.max(...ys))/2,W:Math.max(...xs)-Math.min(...xs),H:Math.max(...ys)-Math.min(...ys)}}
+function molSVG(id,hl=[],nameOverride,k=1){
+ if(BADGE[id]){const[b,c]=BADGE[id];const r=b.length>3?30:26;const nm=nameOverride!=null?nameOverride:NAME[id];return{h:`<g class="bdg b-${c}"><circle r="${r}"/><text>${b}</text></g>${nm?`<text class="nm" y="${r+20}">${nmT(nm)}</text>`:''}`,at:{}}}
+ const m=S_[id],{cx,cy,W,H}=geom(m,k);
+ const P=a=>[a.x*L*k-cx,a.y*L*k-cy],hw=a=>a.l?a.l.length*5.5+4:0;
+ const trim=(a,ux,uy)=>a.l?Math.min(hw(a)/Math.max(Math.abs(ux),.001),10/Math.max(Math.abs(uy),.001))+1:0;
+ let h='';
+ for(const[i,j,o,t]of m.b){const A=m.a[i],B=m.a[j],[x1,y1]=P(A),[x2,y2]=P(B),dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,t1=trim(A,ux,uy),t2=trim(B,ux,uy);
+  const a=[x1+ux*t1,y1+uy*t1],b=[x2-ux*t2,y2-uy*t2],cls=`bd${hl.includes(t)?' hl':''}`,tg=t?` data-t="${t}"`:'';
+  if(o===2){const nx=-uy*3,ny=ux*3;h+=`<g${tg}><line class="${cls}" x1="${a[0]+nx}" y1="${a[1]+ny}" x2="${b[0]+nx}" y2="${b[1]+ny}"/><line class="${cls}" x1="${a[0]-nx}" y1="${a[1]-ny}" x2="${b[0]-nx}" y2="${b[1]-ny}"/></g>`}
+  else h+=`<line class="${cls}"${tg} x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`}
+ const at={};
+ m.a.forEach(a=>{const[x,y]=P(a);if(a.t&&!at[a.t])at[a.t]=[x,y];if(a.l)h+=`<text class="at ${el(a.l)}${hl.includes(a.t)?' hl':''}"${a.t?` data-t="${a.t}"`:''} x="${x}" y="${y}">${a.l}</text>`});
+ const nm=nameOverride!=null?nameOverride:NAME[id];
+ return{h:`<rect class="hit" x="${-W/2-24}" y="${-H/2-20}" width="${W+48}" height="${H+52}"/>`+h+(nm?`<text class="nm" y="${H/2+37}">${nmT(nm)}</text>`:''),at,W,H}}
+/* ---------- the map: blood with a red blood cell, a liver cell (cytosol), a mitochondrion ---------- */
+const ST={g6pd:[560,190,'Glucose 6-phosphate\ndehydrogenase'],pgd:[860,190,'6-Phosphogluconate\ndehydrogenase'],rpi:[1160,190,'Ribose 5-phosphate\nisomerase'],
+ prpps:[1160,490,'Phosphoribosyl\npyrophosphate synthetase'],amp:[560,420,'Makes adenosine\nmonophosphate'],gmp:[560,650,'Makes guanosine\nmonophosphate'],
+ cps2:[560,880,'Carbamoyl phosphate\nsynthetase II'],oro:[860,880,'Ring closure\n(5 steps)'],umps:[1160,880,'Adds the sugar'],
+ gsh:[180,500,'Glutathione']};
+const MR=88;
+function blob(x,y,R,seed){let p='';for(let i=0;i<=60;i++){const th=i/60*Math.PI*2,r=R*(1+.06*Math.sin(3*th+seed)+.04*Math.sin(5*th+seed*2)+.02*Math.sin(7*th));p+=(i?'L':'M')+(x+r*Math.cos(th)).toFixed(1)+','+(y+r*Math.sin(th)).toFixed(1)}return p+'Z'}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function mapSVG(){let r='';[[110,80,20],[245,150,-25],[90,250,40],[250,860,10],[95,930,-35],[240,980,60],[120,330,70]].forEach(([x,y,a])=>r+=`<ellipse class="rbc" cx="${x}" cy="${y}" rx="22" ry="12" transform="rotate(${a} ${x} ${y})"/>`);
+ const fbOn=done.has(SI.gmp),cps1=esc('<b>Carbamoyl phosphate synthetase I</b><p>The urea cycle enzyme (Module 6): in the mitochondrion, uses NH₄⁺. Carbamoyl phosphate synthetase II is a different enzyme in the cytosol that uses glutamine, for pyrimidines. Separate compartments, separate pools of carbamoyl phosphate.</p>');
+ return `<rect class="bld" x="25" y="-20" width="310" height="1040"/>${r}<text class="ml w" x="180" y="40" text-anchor="middle">Blood</text>
+ <ellipse class="rbc2" id="rbcC" cx="180" cy="500" rx="148" ry="118"/><g id="lys"></g><text class="ml w" id="rbcL" x="180" y="660" text-anchor="middle">Red blood cell</text>
+ <rect class="liv" x="380" y="20" width="1200" height="960" rx="48"/><text class="ml" x="1555" y="62" text-anchor="end">Liver cell · cytosol</text>
+ <rect class="mo" x="1310" y="600" width="250" height="350" rx="110"/><rect class="mi" x="1324" y="614" width="222" height="322" rx="100"/><text class="ml" x="1435" y="925" text-anchor="middle" style="font-size:19px">Mitochondrion</text>
+ <g class="stn1" data-tip="${cps1}"><path class="enz" d="${blob(1435,760,62,7)}"/><text x="1435" y="752">Carbamoyl phosphate</text><text x="1435" y="772">synthetase I</text></g>
+ <path class="flow" d="M300,190 L460,190"/><path class="flow" d="M660,190 L760,190"/><path class="flow" d="M960,190 L1060,190"/><path class="flow" d="M1160,290 L1160,390"/>
+ <path class="flow" d="M1060,500 L700,535"/><path class="flow" d="M690,520 L645,470"/><path class="flow" d="M690,550 L645,600"/><path class="flow" d="M1160,590 L1160,780"/>
+ <path class="flow" d="M660,880 L760,880"/><path class="flow" d="M960,880 L1060,880"/><path class="flow" d="M1260,190 L1380,190"/>
+ <text class="ann" x="880" y="556">ring built on the sugar →</text><text class="ann" x="880" y="580">inosine monophosphate</text><text class="ann" x="1440" y="180">→ transketolase,</text><text class="ann" x="1440" y="204">transaldolase</text>
+ ${fbOn?`<path class="fb" d="M650,400 C720,380 760,440 780,520"/><path class="fb" d="M650,670 C720,690 760,620 780,560"/><text class="fbt" x="760" y="420">⊣ feedback</text><text class="fbt" x="760" y="680">⊣ feedback</text>`:''}`}
+/* ---------- steps (stages; p groups them into the step bar) ---------- */
+const STEPS=[
+ {sec:'Structure',p:'nt',pt:'Build a nucleotide',k:'Nucleotide',t:'Build a nucleotide',where:'Any cell',mode:'nt',
+  goal:'Put a base on a sugar, then add phosphates. Then make the DNA version.',eq:'Base + sugar = nucleoside. Nucleoside + phosphate = nucleotide (mono-, di-, triphosphate).',
+  facts:['Without a phosphate it is a nucleoside (adenosine). With one, two or three it is a nucleotide (AMP, ADP, ATP).','Ribose (RNA) has an OH on the 2′ carbon; deoxyribose (DNA) does not. Ribonucleotide reductase removes that oxygen with 2 H from NADPH.','Nucleic acids are built from 5′ triphosphates: two phosphates leave, one stays per nucleotide.','Nucleoside names end in ‑sine for purines, ‑dine for pyrimidines. Add deoxy‑ for deoxyribose.']},
+ {sec:'Pentose phosphate',p:'ox',pt:'Oxidative phase',k:'First NADPH',t:'Glucose 6-phosphate dehydrogenase',where:'Liver cell · cytosol',stn:'g6pd',need:['g6p','nadp'],arr:[{id:'g6p',p:[[200,190],[330,190]]}],tally:1,
+  gate:'Nothing happens. The dehydrogenase needs NADP⁺ to take the hydrogen. (When NADPH piles up, NADP⁺ runs out like this and the step stops.)',
+  ph:[{mv:[{f:['g6p','k'],to:['nadp'],l:'H'}],pr:[['pg6','g6p',['c']],['nadph','nadp',[]]]}],
+  goal:'Start the pathway: dock glucose 6-phosphate and NADP⁺.',eq:'Glucose 6-phosphate + NADP⁺ + H₂O → 6-phosphogluconate + NADPH',
+  facts:['Step 1 is the committed, rate-limiting step.','Dehydrogenation = oxidation: the hydrogen goes to NADP⁺, making the first NADPH. Carbon 1 ends up as a carboxylate.','Glucose 6-phosphate dehydrogenase is the regulating point: negative feedback by NADPH (low NADP⁺ stops it).']},
+ {sec:'Pentose phosphate',p:'ox',k:'Second NADPH',t:'6-Phosphogluconate dehydrogenase',where:'Liver cell · cytosol',stn:'pgd',need:['pg6','nadp'],tally:1,
+  gate:'Nothing happens. This dehydrogenase needs NADP⁺ too.',
+  ph:[{mv:[{f:['pg6','k'],to:['nadp'],l:'H'},{f:['pg6','c'],to:'away',l:'CO₂',d:.35}],pr:[['ru5p','pg6',['k']],['nadph','nadp',[]]]}],
+  goal:'Oxidize again and cut off a carbon.',eq:'6-Phosphogluconate + NADP⁺ → ribulose 5-phosphate + NADPH + CO₂',
+  facts:['Oxidative decarboxylation: a second NADPH, and carbon 1 leaves as CO₂.','Per glucose 6-phosphate: 2 NADPH + 1 CO₂ + ribulose 5-phosphate. All three oxidative steps are irreversible.','NADPH mostly goes to fatty acid synthesis (liver, adipose, mammary gland).']},
+ {sec:'Pentose phosphate',p:'ox',k:'Red blood cell',t:'Why red blood cells need NADPH',where:'Red blood cell',stn:'gsh',need:['ox','nadph'],
+  gate:'Nothing happens. Glutathione can only protect the cell while NADPH keeps it working.',
+  ph:[{mv:[{f:['nadph'],to:['ox','o'],l:'H'}],pr:[['h2o','ox',[]],['nadp','nadph',[]]]}],
+  goal:'An oxidant gets into a red blood cell. Neutralize it.',eq:'Oxidant → water, by glutathione kept working with NADPH',
+  facts:['The pentose phosphate pathway is the only NADPH source in red blood cells.','NADPH keeps glutathione able to protect the cell from oxidative damage.','Oxidative stress: fava beans, certain drugs, infection.']},
+ {sec:'Pentose phosphate',p:'ox',k:'Deficiency',t:'Glucose 6-phosphate dehydrogenase deficiency',where:'Red blood cell',stn:'gsh',need:['ox'],after:'lyse',
+  broken:'✕ No glucose 6-phosphate dehydrogenase: no NADPH',
+  ph:[{mv:[{f:['ox'],to:[318,540],l:'oxidant'}],pr:[]}],
+  goal:'Same oxidant, but this red blood cell can\'t make NADPH.',eq:'No glucose 6-phosphate dehydrogenase → no NADPH → glutathione fails → hemolysis',
+  facts:['Glucose 6-phosphate dehydrogenase deficiency: red blood cells undergo acute hemolysis, causing hemolytic anemia.','Attacks follow oxidative stress: fava beans, certain drugs, infection.','Red blood cells have no other NADPH source.']},
+ {sec:'Pentose phosphate',p:'rn',pt:'Ribose or NADPH?',k:'Needs ribose',t:'When the cell needs ribose',where:'Liver cell · cytosol',stn:'rpi',need:['ru5p'],
+  ph:[{mv:[{f:'enz',to:['ru5p','k'],l:'C=O → carbon 1'}],pr:[['r5p','ru5p',['k']]]}],
+  goal:'Nucleotides need ribose. Turn the ketose into an aldose.',eq:'Ribulose 5-phosphate ⇌ ribose 5-phosphate',
+  facts:['Ribose 5-phosphate isomerase is also called ribose-5-phosphate ketoisomerase or phosphopentose isomerase.','Ribose 5-phosphate is the ribose for nucleotides (next: PRPP). Dividing cells such as bone marrow need it to copy their DNA.','The non-oxidative phase is reversible.']},
+ {sec:'Pentose phosphate',p:'rn',k:'Needs NADPH',t:'When the cell needs NADPH',where:'Liver cell · cytosol',mode:'shuf',
+  goal:'The cell needs NADPH more than ribose. Recycle three pentoses: drag the right enzyme onto the circled pair.',eq:'3 C₅ ⇌ 2 C₆ + C₃ (2 fructose 6-phosphate + glyceraldehyde 3-phosphate)',
+  facts:['Transketolase moves 2 carbons, from a ketose donor to an aldose acceptor. Transaldolase moves 3.','Order: transketolase, transaldolase, transketolase.','Fructose 6-phosphate and glyceraldehyde 3-phosphate are glycolysis intermediates: this links the pathway to glycolysis and lets glucose 6-phosphate cycle back for more NADPH.','Fat-making cells (liver, adipose) need NADPH far more than nucleotides.']},
+ {sec:'Purines',p:'pu',pt:'Purines',k:'PRPP',t:'Activate the ribose: PRPP',where:'Liver cell · cytosol',stn:'prpps',need:['r5pr','atp'],
+  ph:[{mv:[{f:['atp'],to:['r5pr','o1'],l:'P–P'},{f:['atp'],to:'away',l:'AMP',d:.35}],pr:[['prpp','r5pr',['pp']]]}],
+  goal:'Put two phosphoryl groups from ATP on carbon 1 of ribose 5-phosphate.',eq:'Ribose 5-phosphate + ATP → PRPP + AMP',
+  facts:['PRPP = 5-phosphoribosyl-1-pyrophosphate: the pyrophosphate sits on carbon 1.','Purines, pyrimidines and salvage all use PRPP.','The primary regulation site of purine synthesis is the PRPP concentration, which is controlled by the availability of ribose 5-phosphate.']},
+ {sec:'Purines',p:'pu',k:'Ring',t:'Build the purine ring on the sugar',where:'Liver cell · cytosol',mode:'ring',
+  goal:'Build the ring right on PRPP\'s sugar. Drag each source onto the ring.',eq:'PRPP + glutamine, glycine, tetrahydrofolate, CO₂ → (10 steps) → IMP',
+  facts:['Glycine is the precursor for all purines (attached in step 2).','Glutamine gives the amino groups. Tetrahydrofolate (from folate, vitamin B9) gives the ring carbons.','The ring is built on the ribose. The first product is IMP (inosinate), the precursor of AMP and GMP.','Anticancer drugs that block tetrahydrofolate formation block purine synthesis.']},
+ {sec:'Purines',p:'pu',k:'AMP',t:'IMP → AMP',where:'Liver cell · cytosol',stn:'amp',need:['imp','asp','gtp'],
+  ph:[{mv:[{f:['asp','g'],to:['imp','k'],l:'NH₂'},{f:['gtp'],to:'away',l:'GDP + Pi',d:.15},{f:['asp'],to:'away',l:'fumarate',d:.55}],pr:[['amp','imp',['k']]]}],
+  goal:'Swap the C=O on IMP for an amino group.',eq:'IMP + aspartate + GTP → AMP',
+  facts:['Aspartate gives the amino group; GTP pays.','AMP → ADP → ATP, and the deoxy versions dAMP, dADP, dATP.','AMP inhibits IMP synthesis (negative feedback).']},
+ {sec:'Purines',p:'pu',k:'GMP',t:'IMP → GMP',where:'Liver cell · cytosol',stn:'gmp',need:['imp','gln','atp'],
+  ph:[{mv:[{f:['gln','s'],to:['imp','c2'],l:'NH₂'},{f:['atp'],to:'away',l:'AMP + PPi',d:.15}],pr:[['gmp','imp',['c2']],['glu','gln',['s']]]}],po:[[250,40]],
+  goal:'This time the amino group goes on carbon 2.',eq:'IMP + glutamine + ATP → GMP',
+  facts:['Glutamine gives the amino group; ATP pays. (AMP needs GTP, GMP needs ATP.)','GMP → GDP → GTP, and the deoxy versions.','AMP and GMP both inhibit IMP synthesis: negative feedback.','Salvage (mainly liver, for brain and blood cells): free base + PRPP → nucleotide + PPi. Saves ATP.']},
+ {sec:'Pyrimidines',p:'py',pt:'Pyrimidines',k:'Carbamoyl phosphate',t:'Ring first: carbamoyl phosphate',where:'Liver cell · cytosol',stn:'cps2',need:['gln','hco3','atp2'],
+  ph:[{mv:[{f:['gln','s'],to:['hco3','c'],l:'NH₂'},{f:['atp2'],to:['hco3','c'],l:'PO₃²⁻',d:.1},{f:['atp2'],to:'away',l:'2 ADP + Pi',d:.5}],pr:[['cp','hco3',['g']],['glu','gln',['s']]]}],po:[[165,55]],
+  goal:'Pyrimidines build the ring first. Make carbamoyl phosphate in the cytosol.',eq:'Glutamine + HCO₃⁻ + 2 ATP → carbamoyl phosphate',
+  facts:['Carbamoyl phosphate synthetase II: cytosol, nitrogen from glutamine.','Carbamoyl phosphate synthetase I (urea cycle): mitochondria, nitrogen from NH₄⁺. Separate compartments keep separate pools.','Purines are built on the sugar; pyrimidines build the ring first, then add it to PRPP.']},
+ {sec:'Pyrimidines',p:'py',k:'Orotate',t:'Close the ring: orotate',where:'Liver cell · cytosol',stn:'oro',need:['cp','asp'],
+  ph:[{mv:[{f:['cp','g'],to:['asp','g'],l:'H₂N–C=O'},{f:['cp'],to:'away',l:'Pi',d:.25}],pr:[['oro','asp',['r']]]}],
+  goal:'Aspartate joins carbamoyl phosphate and the ring closes.',eq:'Carbamoyl phosphate + aspartate → (5 steps) → orotate',
+  facts:['Aspartate is the precursor for all pyrimidines (attached in step 2).','Orotate is the finished ring. It has no sugar yet.']},
+ {sec:'Pyrimidines',p:'py',k:'UMP',t:'Add the sugar: UMP',where:'Liver cell · cytosol',stn:'umps',need:['oro','prpp'],
+  ph:[{mv:[{f:['prpp','pp'],to:'away',l:'PPi'},{f:['prpp'],to:['oro','n1'],l:'ribose 5-P',d:.2},{f:['oro','c'],to:'away',l:'CO₂',d:.5}],pr:[['ump','oro',[]]]}],
+  goal:'Now put the finished ring on PRPP.',eq:'Orotate + PRPP → UMP + PPi',
+  facts:['UMP is the first pyrimidine nucleotide and the precursor of the others.','UMP → UDP → UTP. UTP + glutamine (ATP) → CTP.','Regulation: PRPP supply and UMP feedback.']},
+ {sec:'Pyrimidines',p:'py',k:'Drugs',t:'TMP and anticancer drugs',where:'Dividing cell · cytosol',mode:'drug',
+  goal:'Dividing cells need TMP for new DNA. Drop each drug on the enzyme it blocks.',eq:'UMP → dUMP → TMP needs ribonucleotide reductase, thymidylate synthase and tetrahydrofolate',
+  facts:['Methotrexate blocks dihydrofolate reductase: no tetrahydrofolate, so no TMP in dividing cells (and fewer purines).','5-Fluorouracil blocks thymidylate synthase (dUMP → TMP).','Hydroxyurea blocks ribonucleotide reductase: no deoxyribonucleotides for DNA.','These drugs hit dividing cells hardest, because those cells are making new DNA.']},
+ {sec:'Pyrimidines',p:'cm',pt:'Purine vs pyrimidine',k:'Compare',t:'Purine vs pyrimidine synthesis',where:'Liver cell · cytosol',mode:'cmp',
+  goal:'Drag each card into Purines, Both or Pyrimidines.',eq:'Purines: ring built on PRPP, glycine, IMP. Pyrimidines: ring first, aspartate, carbamoyl phosphate synthetase II, UMP.',
+  facts:['Both: ribose from PRPP, amino groups from glutamine, controlled by PRPP.','Feedback: AMP and GMP (purines); UMP (pyrimidines).','Carbamoyl phosphate synthetase II: cytosol, glutamine. Carbamoyl phosphate synthetase I: mitochondria, NH₄⁺, urea cycle.']}];
+const WHY={g6pd:{g6p:'The sugar to oxidize: carbon 1 gives up a hydrogen.',nadp:'Takes that hydrogen and becomes NADPH.'},
+ pgd:{pg6:'Oxidized again at carbon 3, and carbon 1 leaves as CO₂.',nadp:'Takes the hydrogen: the second NADPH.'},
+ gsh:{ox:'Hydrogen peroxide, from oxidative stress.',nadph:'Keeps glutathione working: it hands over hydrogen and becomes NADP⁺.'},
+ rpi:{ru5p:'The ketose from the oxidative phase. The isomerase moves its C=O to carbon 1, making an aldose.'},
+ prpps:{r5pr:'The sugar to activate.',atp:'Hands two phosphoryl groups to carbon 1 and becomes AMP.'},
+ amp:{imp:'Its C=O on carbon 6 becomes an amino group.',asp:'Gives the amino group.',gtp:'Pays for this step.'},
+ gmp:{imp:'Carbon 2 gets an amino group.',gln:'Gives the amino group.',atp:'Pays for this step.'},
+ cps2:{gln:'Gives the nitrogen (in the cytosol it comes from glutamine, not free NH₄⁺).',hco3:'Gives the carbon.',atp2:'Two ATP: one for each phosphate transfer.'},
+ oro:{cp:'Brings the carbamoyl group (H₂N–C=O).',asp:'Precursor of all pyrimidines: most of the ring.'},
+ umps:{oro:'The finished ring.',prpp:'The activated sugar: its pyrophosphate leaves and the ring takes its place.'}};
+STEPS.forEach(s=>{if(s.stn&&WHY[s.stn])s.why=WHY[s.stn]});
+const SI={};STEPS.forEach((s,i)=>{if(s.stn&&SI[s.stn]==null)SI[s.stn]=i;if(s.mode)SI[s.mode]=i});
+const PILLS=[...new Set(STEPS.map(s=>s.p))];
+const pillOf=p=>STEPS.map((s,i)=>s.p===p?i:-1).filter(i=>i>=0);
+const ptitle=p=>STEPS.find(s=>s.p===p&&s.pt).pt;
+const SECS=[...new Set(STEPS.map(x=>x.sec))];
+const PK={nt:'Nucleotide',ox:'Oxidative phase',rn:'Ribose or NADPH?',pu:'Build purines',py:'Build pyrimidines',cm:'Compare'};
+/* ---------- frame layout (camera-local) ---------- */
+let port=false,LY;
+function layout(n){port=sv.clientWidth<639;
+ if(!port)return{FW:1100,FH:684,SL:[550,350],ts:.8,tray:i=>[137,n<2?340:n===2?[210,480][i]:[130,340,550][i]],away:[550,730],out:[700,360],tc:[10,10,254,664]};
+ return{FW:500,FH:905,SL:[250,525],ts:.72,tray:i=>[125+(i%2)*250,70+Math.floor(i/2)*120],away:[460,920],out:[400,560],tc:[8,8,484,(n>2?262:146)]}}
+function frameO(s,ly){const p=ST[s.stn];return[p[0]-ly.SL[0],port?p[1]-ly.SL[1]:Math.max(-20,Math.min(1020-ly.FH,p[1]-ly.SL[1]))]}
+const prodPos=i=>{const s=st(),[x,y]=ST[s.stn];if(s.po&&s.po[i]){const q=s.po[i];return[x+q[0],y+q[1]]}return port?[x-120+(i%2)*240,y+250+Math.floor(i/2)*100]:[x+265,y-120+i*150]};
+const SLOTS={1:[[0,0]],2:[[0,-62],[0,68]],3:[[0,-95],[0,0],[0,95]]};
+const bOff=t=>t==='e'?[MR*1.05,MR*.8]:[-MR*1.05,-MR*.75];
+/* ---------- state ---------- */
+let parked={},si=0,M={},busy=false,done=new Set(),slots=[],lastAct=Date.now(),ghostOn=null,O=[0,0],ov=false,vb=[0,0,1600,1000],cam=[0,0,900,560];
+const st=()=>STEPS[si];
+const F=(p)=>[O[0]+p[0],O[1]+p[1]];
+const BRD=()=>st().mode?BD[st().mode]:null;
+function setStatusH(h){$('#msgh').textContent='';$('#detail').innerHTML='';const s=$('#status');s.innerHTML=h;s.classList.remove('bad');$('#msgbox').hidden=!h}
+function setStatus(t,bad){$('#msgh').textContent='';$('#detail').innerHTML='';const s=$('#status');s.textContent=t||'';s.classList.toggle('bad',!!bad);$('#msgbox').hidden=!t}
+function showDetail(title,text,rows){$('#msgh').textContent=title;const s=$('#status');s.textContent=text||'';s.classList.remove('bad');$('#detail').innerHTML=(rows||[]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');$('#msgbox').hidden=false}
+let kpPrev=-1;
+function showKP(){const i=done.has(si)?si:(st().mode!=='cmp'&&kpPrev===si-1&&done.has(kpPrev)?kpPrev:-1),r=$('#res');if(i<0){r.hidden=true;return}const s=STEPS[i];
+ const cur=i===si;r.classList.toggle('prev',!cur);$('#lr').textContent=cur?'Key points':'Previous step: '+s.t;
+ const nr=$('#nextrow');nr.hidden=!(cur&&si<STEPS.length-1);if(!nr.hidden){const N=STEPS[si+1];$('#nextb').textContent='Next: '+(N.p!==s.p?ptitle(N.p):N.t)+' →'}
+ $('#eq').textContent=s.eq;$('#facts').innerHTML=s.facts.map(f=>`<li>${f}</li>`).join('');r.hidden=false;
+ if(cur)requestAnimationFrame(()=>{const sd=$('#side'),a=sd.getBoundingClientRect(),b=r.getBoundingClientRect();if(sd.scrollHeight>sd.clientHeight+2&&b.bottom>a.bottom)sd.scrollTop+=Math.min(b.top-a.top,b.bottom-a.bottom)})}
+const apply=o=>{o.g.setAttribute('transform',`translate(${o.x.toFixed(1)},${o.y.toFixed(1)}) scale(${o.s.toFixed(3)})`);o.g.style.opacity=o.o};
+const ease=u=>u<.5?2*u*u:1-((-2*u+2)**2)/2;
+let FAST=false;
+function tw(o,to,ms,fn){if(FAST)ms*=.3;const f={};for(const k in to)f[k]=o[k];const t0=performance.now();return new Promise(r=>{const step=now=>{let u=Math.min(1,(now-t0)/ms),e=ease(u);for(const k in to)o[k]=f[k]+(to[k]-f[k])*e;fn?fn(o,e):apply(o);u<1?requestAnimationFrame(step):r()};requestAnimationFrame(step)})}
+function along(o,pts,ms,to){if(!pts.length)return tw(o,{s:to&&to.s!=null?to.s:o.s},250);const P=[[o.x,o.y],...pts];const seg=[];let tot=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);seg.push(d);tot+=d}const s0=o.s,o0=o.o;
+ return tw(o,{u:1},ms,(o,e)=>{let d=e*tot,i=0;while(i<seg.length-1&&d>seg[i]){d-=seg[i];i++}const r=seg[i]?Math.min(1,d/seg[i]):1;o.x=P[i][0]+(P[i+1][0]-P[i][0])*r;o.y=P[i][1]+(P[i+1][1]-P[i][1])*r;if(to){if(to.s!=null)o.s=s0+(to.s-s0)*e;if(to.o!=null)o.o=o0+(to.o-o0)*e}apply(o)})}
+const wait=ms=>new Promise(r=>setTimeout(r,FAST?ms*.3:ms));
+function mk(id,x,y,hl,cls='mol',key=id,nm,k){const d=molSVG(id,hl,nm,k);const g=document.createElementNS(NS,'g');g.setAttribute('class',cls);g.dataset.id=key;g.dataset.m=id;g.innerHTML=d.h;$('#mols').appendChild(g);const o={id,key,g,x,y,s:1,hs:1,o:1,home:[x,y],at:d.at,slot:-1,u:0};apply(o);return o}
+function world(o,tag){const a=tag&&o.at&&o.at[tag];return a?[o.x+a[0]*o.s,o.y+a[1]*o.s]:[o.x,o.y]}
+function hide(o,tag){(tag?o.g.querySelectorAll(`[data-t="${tag}"]`):[o.g]).forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:280,fill:'forwards'}))}
+function token(l,a,b,via,ms=1000){const g=document.createElementNS(NS,'g');g.setAttribute('class','tok');const c=/N/.test(l)?'N':l==='O'||l==='OH'||l==='H₂O'?'O':'X';g.innerHTML=`<text class="${c}">${l==='O'?'=O':l}</text>`;$('#toks').appendChild(g);
+ const o={g,x:a[0],y:a[1],s:1.15,o:1,u:0};apply(o);const mid=via||[(a[0]+b[0])/2+(b[1]-a[1])*.25,(a[1]+b[1])/2-(b[0]-a[0])*.25-30];
+ return tw(o,{u:1},ms,(o,u)=>{const q=1-u;o.x=q*q*a[0]+2*q*u*mid[0]+u*u*b[0];o.y=q*q*a[1]+2*q*u*mid[1]+u*u*b[1];apply(o)}).then(()=>o)}
+const pulse=g=>g.querySelectorAll('.hl').forEach(h=>h.animate([{opacity:.3},{opacity:1}],{duration:400,iterations:4,direction:'alternate'}));
+const DEFS=`<defs><radialGradient id="eg" cx=".4" cy=".35" r=".8"><stop offset="0" style="stop-color:light-dark(#e3faf6,#123a35)"/><stop offset="1" style="stop-color:light-dark(#b9ece4,#0b2a26)"/></radialGradient><marker id="dgm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="var(--mute)"/></marker></defs>`;
+function stationsSVG(){let h='',k=0;const s=st();
+ for(const key in ST){const[x,y,nm]=ST[key];const cur=!s.mode&&key===s.stn;const steps=STEPS.map((q,i)=>q.stn===key?i:-1).filter(i=>i>=0);
+  h+=`<g class="stn${cur?'':' dim'}" id="stn-${key}" data-step="${steps[0]}" data-steps="${steps.join(',')}"${cur?` data-tip="${esc(`<b>${nm.replace(/\n/g,' ')}</b><p>${s.goal}</p>`)}"`:''}><path class="enz" d="${blob(x,y,MR,++k)}"/>${nm.split('\n').reverse().map((ln,q)=>`<text class="enl" x="${x}" y="${y-MR-18-q*27}">${ln}</text>`).join('')}`+
+   (cur&&s.broken?`<text class="brk" x="${x}" y="${y-MR-58}">${s.broken}</text>`:'')+`</g>`}
+ return h}
+let gen=0;
+function render(hand={}){const s=st(),my=++gen;busy=false;M={};ghostKill();hideTip();ov=false;$('#mapbtn').setAttribute('aria-pressed','false');sv.classList.remove('ovm');
+ if(s.mode){BD[s.mode].render();return}
+ const items=s.need;LY=layout(items.length);
+ const stn=ST[s.stn];O=frameO(s,LY);cam=[O[0],O[1],LY.FW,LY.FH];
+ let h=DEFS+`<g id="map">${mapSVG()}${stationsSVG()}</g>`;
+ const ns=s.need.filter(i=>typeOf(i)==='s').length;let j=0;
+ slots=s.need.map(id=>{const t=typeOf(id);const off=t==='s'?SLOTS[ns][j++]:bOff(t);return{t,x:stn[0]+off[0],y:stn[1]+off[1],id:null}});
+ h+='<g id="slotg">'+slots.map((q,i)=>q.t==='s'?`<rect class="slot" data-tip="1" data-si="${i}" x="${q.x-75}" y="${q.y-34}" width="150" height="68" rx="16"/>`:`<circle class="slot r" data-tip="1" data-si="${i}" cx="${q.x}" cy="${q.y}" r="30"/><text class="slotl" id="slt${i}" x="${q.x}" y="${q.y+46}">${q.t==='e'?'energy':'cofactor'}</text>`).join('')+'</g>';
+ const card=(r,l)=>{const[x,y]=F([r[0],r[1]]);return `<rect class="card" x="${x}" y="${y}" width="${r[2]}" height="${r[3]}" rx="16"/><text class="cl" x="${x+14}" y="${y+22}">${l}</text>`};
+ h+=`<g id="cards">${card(LY.tc,'pieces')}</g><g id="tly"></g><g id="mols"></g><g id="toks"></g>`;
+ sv.innerHTML=h;drawTally();
+ if(done.has(si)&&!Object.keys(hand).length){busy=true;$('#cards').style.opacity=0;$('#slotg').style.opacity=0;const pos={},prods={},repl=new Set();
+  s.ph.forEach(ph=>ph.pr.forEach(([,at])=>repl.add(at)));
+  s.need.forEach((id,i)=>{pos[id]=[slots[i].x,slots[i].y];const ty=typeOf(id);if(ty!=='s'&&ty!=='e'&&!repl.has(id))M[id]=mk(id,slots[i].x,slots[i].y,[],'mol docked')});
+  s.ph.forEach(ph=>ph.pr.forEach(([pid,at,hl])=>{const p=pos[at];pos[pid]=p;if(at!==pid)delete prods[at];prods[pid]=[p,hl]}));
+  const allPr=s.ph.flatMap(ph=>ph.pr.map(q=>q[0]));let sj=0;
+  for(const pid in prods){let[[x,y],hl]=prods[pid];if(allPr.indexOf(pid)>0&&!BADGE[pid]){[x,y]=prodPos(sj++)}const o=mk(pid,x,y,hl,'mol prod','p_'+pid);o.s=BADGE[pid]?1:.85;apply(o);M[pid]=o}
+  if(s.after==='lyse')lyse(true);
+  head(s);aal();setHints(hintsOn);setStatus('');lastAct=Date.now();return}
+ const arr={};(s.arr||[]).forEach(a=>arr[a.id]=a.p);let pend=0;const ready=()=>{if(gen===my&&--pend<=0)busy=false};
+ for(const id in parked)if(!items.includes(id)){const[x,y]=parked[id];const o=mk(id,x,y,[],'mol prod','pk_'+id);o.s=.6;o.o=.85;apply(o)}
+ items.forEach((id,i)=>{const[x,y]=F(LY.tray(i));const o=M[id]=mk(id,x,y,[]);o.s=o.hs=BADGE[id]?1:LY.ts;
+  let start=null,path=[];
+  if(hand[id]){start=hand[id]}else if(parked[id]){start=[...parked[id],.6];delete parked[id]}else if(arr[id]){start=[...arr[id][0],.6];path=arr[id].slice(1)}
+  if(start){o.x=start[0];o.y=start[1];o.s=start[2]||.6;apply(o);busy=true;pend++;wait(200).then(()=>{if(gen!==my)return;along(o,[...path,[x,y]],1300,{s:o.hs,o:1}).then(ready)})}
+  else{o.x=x-(port?0:150);o.y=port?y-60:y;o.o=0;apply(o);busy=true;pend++;wait(350+i*120).then(()=>gen===my&&tw(o,{x,y,o:1},650).then(ready))}});
+ head(s);aal();setHints(hintsOn);setStatus('');lastAct=Date.now()}
+function slotTip(i){const s=st(),q=slots[i];if(!q||q.id)return'';const nid=s.need[i],nm=(NAME[nid]||(BADGE[nid]&&BADGE[nid][0])),kind={s:'A substrate',e:'An energy source',c:'A cofactor'}[q.t];
+ const why=(s.why&&s.why[nid])||'',lc=x=>/^[A-Z][a-z]/.test(x)?x.charAt(0).toLowerCase()+x.slice(1):x;return `<b>${kind} docks here</b>${why?`<p>${why}</p>`:''}<p>${hintsOn?'<span class="k">Next move:</span> drop '+nm.charAt(0).toLowerCase()+nm.slice(1)+' here.':'Turn on Hints to see which piece.'}</p>`}
+function drawTally(){const g=$('#tly'),s=st();if(!g||!s.tally)return;const a=SI.g6pd,n=(done.has(a)?1:0)+(done.has(a+1)?1:0),c=done.has(a+1)?1:0;const[x,y]=F([LY.FW/2+(port?0:60),port?(LY.tc[3]+40):36]);
+ g.innerHTML=`<text class="tally" x="${x}" y="${y}">Per glucose 6-phosphate: <tspan class="n">NADPH ${n}</tspan> <tspan class="c">·</tspan> CO₂ ${c}</text>`}
+function lyse(instant){const c=$('#rbcC');if(!c)return Promise.resolve();c.classList.add('lysed');const g=$('#lys');let h='';
+ for(let i=0;i<10;i++){const a=i*36+10,x=180+Math.cos(a*Math.PI/180)*(150+(i%3)*12),y=500+Math.sin(a*Math.PI/180)*(122+(i%2)*10);h+=`<ellipse class="frag" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${12+(i%3)*4}" ry="6" transform="rotate(${a+90} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}
+ g.innerHTML=h+'<text class="lysT" x="180" y="662">Hemolysis</text>';const l=$('#rbcL');if(l)l.textContent='';
+ if(instant)return Promise.resolve();return new Promise(r=>{g.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'scale(1)'}],{duration:FAST?200:800,fill:'none'}).onfinish=r})}
+function head(s){$('#title').textContent=s.t;$('#goal').textContent=s.goal;
+ $('#track').innerHTML=SECS.map(sec=>`<div class="grp"><span class="gl">${sec}</span><div class="gs">`+PILLS.filter(p=>STEPS.find(x=>x.p===p).sec===sec).map(p=>{const ix=pillOf(p),ok=ix.every(i=>done.has(i));return `<button data-i="${ix[0]}" data-p="${p}" aria-current="${s.p===p}" class="${ok?'ok':''}" title="${ptitle(p)}">${PK[p]}</button>`}).join('')+`</div></div>`).join('');
+ const ix=pillOf(s.p),g=$('#stg');g.hidden=ix.length<2;g.innerHTML=ix.length<2?'':ix.map(i=>`<button data-i="${i}" aria-current="${i===si}" class="${done.has(i)?'ok':''}" title="${STEPS[i].t}">${STEPS[i].k}</button>`).join('');
+ updLoc();showKP()}
+function setHints(v){$('#hints').checked=!!v}
+let tipsOn=true;try{tipsOn=localStorage.getItem(LS+'tips')!=='0'}catch(_){}
+let hintsOn=true;try{hintsOn=localStorage.getItem(LS+'hints')!=='0'}catch(_){}
+function updLoc(){const s=st(),m=$('#mini'),map=!s.mode;$('#loc').hidden=!map;if(!map)return;
+ {const w=ov?'Whole map':s.where,m2=w.match(/^(.*?)\s*(?:·\s*(.+)|\((.+)\))$/);$('#locl').innerHTML=m2?`${m2[1]}<small>${m2[2]||m2[3]}</small>`:w}
+ $('#mapbtn').innerHTML=ov?'<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6M10.5 7.5v6"/></svg>':'<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg>';
+ $('#mapbtn').title=$('#mapbtn').ariaLabel=ov?'Back to this step':'Zoom out to the whole map';
+ const p=ST[s.stn];
+ m.innerHTML=`<rect class="mb" x="25" y="0" width="310" height="1000"/><ellipse class="mn" cx="180" cy="500" rx="148" ry="118"/><rect class="ml_" x="380" y="20" width="1200" height="960" rx="48"/><rect class="mm" x="1310" y="600" width="250" height="350" rx="110"/>`+(ov?'':`<rect class="mv" x="${Math.max(10,cam[0])}" y="${Math.max(10,cam[1])}" width="${Math.min(cam[2],1590-Math.max(10,cam[0]))}" height="${Math.min(cam[3],990-Math.max(10,cam[1]))}" rx="20"/>`)+`<circle class="md" cx="${p[0]}" cy="${p[1]}" r="46"/>`}
+/* fit: the whole lab fits the window on desktop. --avail is the usable height, passed in by the study guide. */
+function fit(){const box=$('.stagebox'),side=$('#side');if(!box)return;const W=document.documentElement.clientWidth;if(W<700){box.style.maxWidth='';side.style.height='';return}
+ const av=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--avail'))||innerHeight;
+ const top=$('.bar').getBoundingClientRect().top,st0=box.getBoundingClientRect().top;const h=Math.max(380,av-(st0-top)-14);
+ box.style.maxWidth=Math.max(660,Math.floor(h*1100/684))+'px';requestAnimationFrame(()=>{side.style.height=W>=1080?Math.round(box.getBoundingClientRect().height)+'px':''})}
+addEventListener('resize',fit);try{document.fonts.ready.then(fit)}catch(_){}
+function aal(){const s=st(),el=$('#aal');$('#showall').hidden=!s.mode;requestAnimationFrame(fit);const B=BRD();el.hidden=!(B&&B.picker);if(!el.hidden)el.innerHTML=B.picker()}
+/* ---------- tooltips and tap-to-explain ---------- */
+function explain(g){const B=BRD();if(B){B.explain(g);return}
+ const id=g.dataset.m;if(!id)return;const inf=INFO[id],nm=NAME[id]||(BADGE[id]&&BADGE[id][0])||id;if(!inf)return;
+ showDetail(nm,'',[['Where it comes from',inf[0]],['What it does',inf[1]]])}
+let tipFor=null;const showTip=g=>explain(g);
+function stnTip(g){const ix=(g.dataset.steps||'').split(',').filter(Boolean).map(Number);if(!ix.length)return'';const k=g.id.slice(4),nm=ST[k][2].replace(/\n/g,' ');
+ return `<b>${nm}</b><p>${STEPS[ix[0]].where}</p>`+ix.map(i=>`<p><span class="k">${PK[STEPS[i].p]}: </span>${STEPS[i].t}${STEPS[i].eq?'<br>'+STEPS[i].eq:''}</p>`).join('')}
+function peek(g){document.querySelectorAll('#track button.peek').forEach(b=>b.classList.remove('peek'));if(!g)return;(g.dataset.steps||'').split(',').filter(Boolean).forEach(i=>$(`#track button[data-p="${STEPS[+i].p}"]`)?.classList.add('peek'))}
+function tipHTML(g){if(ov&&g.classList.contains('stn'))return stnTip(g);if(g.dataset.si!=null)return slotTip(+g.dataset.si);const B=BRD();if(B){const t=B.tip(g);if(t!=null)return t}if(g.dataset.tip)return g.dataset.tip;
+ const id=g.dataset.m;if(!id)return'';const inf=INFO[id],nm=NAME[id]||(BADGE[id]&&BADGE[id][0])||id;if(!inf)return'';
+ return `<b>${nm}</b><p><span class="k">From:</span> ${inf[0]}</p><p><span class="k">Role:</span> ${inf[1]}</p>`}
+function hoverTip(g){if(!tipsOn)return;const html=tipHTML(g),tip=$('#tip');if(!html){hideTip();return}tip.innerHTML=html;tip.hidden=false;tipFor=g;
+ const box=$('.stagebox').getBoundingClientRect(),r=g.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+ let x=r.left-box.left+r.width/2-w/2,y=r.top-box.top-h-8;if(y<6)y=r.bottom-box.top+8;if(y+h>box.height-4)y=Math.max(6,box.height-h-6);x=Math.max(6,Math.min(box.width-w-6,x));tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){$('#tip').hidden=true;tipFor=null}
+const TIPSEL='.mol,.dchip,[data-tip],[data-x]';
+sv.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||drag)return;if(ov){const g=e.target.closest('.stn');if(g&&g!==tipFor){peek(g);hoverTip(g)}return}const g=e.target.closest(TIPSEL);if(g&&g!==tipFor)hoverTip(g)});
+sv.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;if(ov){const g=e.target.closest('.stn');if(g&&!g.contains(e.relatedTarget)){peek();hideTip()}return}const g=e.target.closest(TIPSEL);if(g&&!g.contains(e.relatedTarget))hideTip()});
+/* camera */
+function camTick(){const t=ov?[0,0,1600,1000]:cam;vb=vb.map((v,i)=>v+(t[i]-v)*.09);sv.setAttribute('viewBox',vb.map(v=>v.toFixed(1)).join(' '));requestAnimationFrame(camTick)}
+/* ---------- interaction ---------- */
+const pt=e=>{const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(sv.getScreenCTM().inverse())};
+function zoneAt(x,y){const[ex,ey]=ST[st().stn];return Math.hypot(x-ex,y-ey)<MR+70?'enz':null}
+let drag=null;
+function cloneOf(o){const g=o.g.cloneNode(true);g.dataset.id='drag';$('#mols').appendChild(g);const c={...o,g,key:'drag',clone:1};apply(c);return c}
+sv.addEventListener('pointerdown',e=>{if(ov){const g=e.target.closest('.stn');if(g){go(+g.dataset.step)}return}
+ const B=BRD();
+ if(B){const g=e.target.closest('.mol,.cc,.dchip,[data-x]');if(!g)return;hideTip();const key=g.dataset.id,o=key&&M[key];
+  if(busy||!o||!B.canDrag(key)){drag={g,tap:1,x0:e.clientX,y0:e.clientY,moved:false};return}
+  ghostKill();const p=pt(e),d=o.supply?cloneOf(o):o;if(!o.supply)$('#mols').appendChild(o.g);
+  drag={o:d,src:o,board:1,dx:p.x-d.x,dy:p.y-d.y,x0:e.clientX,y0:e.clientY,moved:false};sv.setPointerCapture(e.pointerId);e.preventDefault();return}
+ const g=e.target.closest('.mol');if(!g)return;hideTip();
+ if(busy){drag={g,tap:1,x0:e.clientX,y0:e.clientY,moved:false};return}const o=M[g.dataset.id];if(!o||o.slot>=0||g.classList.contains('prod')){drag={g,tap:1,x0:e.clientX,y0:e.clientY,moved:false};return}ghostKill();
+ const p=pt(e);drag={o,dx:p.x-o.x,dy:p.y-o.y,x0:e.clientX,y0:e.clientY,moved:false};sv.setPointerCapture(e.pointerId);$('#mols').appendChild(o.g);e.preventDefault()});
+sv.addEventListener('pointermove',e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>5)drag.moved=true;if(!drag.moved||drag.tap)return;const p=pt(e);drag.o.x=p.x-drag.dx;drag.o.y=p.y-drag.dy;drag.o.s=drag.o.hs*1.06;apply(drag.o);
+ const B=BRD();if(B&&B.over)B.over(p.x,p.y)});
+const tapToggle=g=>{explain(g);if(tipFor===g)hideTip();else hoverTip(g)};
+const up=async e=>{if(!drag)return;const d=drag,{o,moved}=d;drag=null;const B=BRD();if(B&&B.over)B.over(-1e4,-1e4);
+ if(d.tap){if(!d.moved)tapToggle(d.g);return}
+ if(d.board){if(!moved){if(o.clone)o.g.remove();else{o.s=o.hs;apply(o)}tapToggle(d.src.g);return}
+  const p=pt(e),g0=gen;let ok;try{ok=await B.drop(o,p.x,p.y,d.src)}catch(err){if(gen===g0)throw err;return}if(gen!==g0)return;if(!ok){await tw(o,{x:d.src.home[0],y:d.src.home[1],s:d.src.hs},320);if(o.clone)o.g.remove()}return}
+ if(!moved){o.s=o.hs;apply(o);tapToggle(o.g);return}
+ const p=pt(e),z=zoneAt(p.x,p.y);if(!z||!(await attempt(o.key,z)))tw(o,{x:o.home[0],y:o.home[1],s:o.hs},320)};
+sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+function shake(){const z=$('#stn-'+st().stn);if(!z)return;z.classList.remove('shake');void z.getBoundingClientRect();z.classList.add('shake')}
+async function attempt(id,zone){const s=st(),o=M[id];lastAct=Date.now();
+ if(!s.need.includes(id)){setStatus('Not part of this reaction.',true);shake();return false}
+ const i=slots.findIndex(q=>q.t===typeOf(id)&&!q.id);if(i<0)return false;
+ slots[i].id=id;o.slot=i;$('#slt'+i)?.remove();o.g.classList.add('docked');
+ const my=gen;await tw(o,{x:slots[i].x,y:slots[i].y,s:typeOf(id)==='s'?.8:1},380);if(gen!==my)return true;
+ check();return true}
+function check(){const s=st();if(slots.every(q=>q.id)){react();return}
+ if(slots.every(q=>q.id||q.t==='c')){setStatus(s.gate||'Something is still missing.',true);shake()}else setStatus('')}
+/* ---------- reaction ---------- */
+async function react(){const s=st(),my=gen;busy=true;setStatus('');const sg=$('#stn-'+s.stn);sg.classList.add('go');
+ const[ex,ey]=ST[s.stn];
+ await Promise.all(s.need.filter(i=>typeOf(i)==='s').map(i=>{const o=M[i];return tw(o,{x:o.x+(ex-o.x)*.2,y:o.y+(ey-o.y)*.2},400)}));if(gen!==my)return;
+ for(const ph of s.ph){const toks=[];
+  await Promise.all(ph.mv.map((mv,k)=>wait((mv.d||0)*1000).then(async()=>{
+   if(gen!==my)return;let a;if(mv.f==='enz')a=[ex,ey-MR*.9];else{const o=M[mv.f[0]];if(!o)return;a=world(o,mv.f[1]);hide(o,mv.f[1])}
+   const tgo=Array.isArray(mv.to)&&typeof mv.to[0]!=='number'?M[mv.to[0]]:null;if(Array.isArray(mv.to)&&typeof mv.to[0]!=='number'&&!tgo)return;const b=mv.to==='away'?F(LY.away):mv.to==='out'?F(LY.out):typeof mv.to[0]==='number'?mv.to:world(tgo,mv.to[1]);
+   const tk=await token(mv.l,a,b,null,1000);toks[k]=tk;
+   if(mv.to==='away'||typeof mv.to[0]==='number')tw(tk,{o:0},350)})));
+  if(gen!==my)return;await wait(150);if(gen!==my)return;
+  const fresh=[];
+  for(const[pid,at,hl]of ph.pr){const x=M[at].x,y=M[at].y;const o=mk(pid,x,y,hl,'mol prod','p_'+pid);o.o=0;o.s=.6;apply(o);fresh.push(o)}
+  toks.forEach(t=>t&&tw(t,{o:0},300).then(()=>t.g.remove()));
+  ph.pr.forEach(([,at])=>{if(M[at])tw(M[at],{o:0},350)});
+  await Promise.all(fresh.map(o=>tw(o,{o:1,s:BADGE[o.id]?1:.85},450)));if(gen!==my)return;
+  ph.pr.forEach(([,at])=>{if(M[at]){M[at].g.remove();delete M[at]}});
+  fresh.forEach(o=>{M[o.id]=o;pulse(o.g)});
+  const side=fresh.filter((o,j)=>j>0&&!BADGE[o.id]);if(side.length){await wait(250);if(gen!==my)return;await Promise.all(side.map((o,j)=>{const[x,y]=prodPos(j);return tw(o,{x,y},700)}))}
+  await wait(500)}
+ if(gen!==my)return;sg.classList.remove('go');
+ if(s.after==='lyse'){await lyse(false);if(gen!==my)return}
+ await wait(300);if(gen!==my)return;
+ finish()}
+let justDone=-1;
+function finish(){busy=true;['#slotg','#cards'].forEach(q=>{const e=$(q);if(e&&!st().mode)e.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'})});done.add(si);head(st());kpPrev=si;showKP();justDone=si;if(!st().mode)setStatus('');drawTally();if(st().mode)busy=false}
+$('#nextb').onclick=()=>{if(si>=STEPS.length-1)return;ghostKill();hideTip();const s=st(),N=STEPS[si+1];
+ if(justDone===si&&!s.mode&&!N.mode){justDone=-1;advance()}else{justDone=-1;go(si+1)}};
+async function advance(){const s=st(),n=si+1,N=STEPS[n],my=gen;{const ly=layout(N.need.length),o=frameO(N,ly);cam=[o[0],o[1],ly.FW,ly.FH]}
+ const cur=$('#stn-'+s.stn),nx=$('#stn-'+N.stn);if(cur&&N.stn!==s.stn)cur.classList.add('dim');if(nx)nx.classList.remove('dim');
+ ['#cards','#slotg','#tly'].forEach(q=>{const e=$(q);if(e)e.style.opacity=0});
+ const hand={},jobs=[];
+ for(const o of Object.values(M)){
+  if(o.g.classList.contains('prod')&&N.need.includes(o.id))jobs.push(along(o,[],300,{s:.6}).then(()=>{hand[o.id]=[o.x,o.y,o.s]}));
+  else jobs.push(tw(o,{o:0},400))}
+ await Promise.all(jobs);if(gen!==my)return;go(n,hand)}
+/* ---------- hints ---------- */
+function nextPiece(){const s=st();return s.need.find(id=>!slots.some(q=>q.id===id))}
+function targetOf(id){const q=slots.find(q=>q.t===typeOf(id)&&!q.id);return q?[q.x,q.y,typeOf(id)==='s'?.8:1]:null}
+async function ghost(){if(busy||ghostOn||drag||ov)return;let o,t;const B=BRD();
+ if(B){if(!B.hints)return;const r=B.next&&B.next();if(!r)return;o=r.o;t=r.t}
+ else{if(!hintsOn)return;const id=nextPiece();if(!id)return;o=M[id];t=targetOf(id)}if(!o||!t)return;
+ const g=o.g.cloneNode(true);g.style.pointerEvents='none';g.classList.remove('mol');$('#toks').appendChild(g);const q={g,x:o.x,y:o.y,s:o.s,o:0};ghostOn=q;apply(q);
+ await tw(q,{o:.35},250);if(ghostOn!==q)return;await tw(q,{x:t[0],y:t[1],s:t[2]||o.s},1200);if(ghostOn!==q)return;await tw(q,{o:0},400);g.remove();if(ghostOn===q){ghostOn=null;lastAct=Date.now()-1800}}
+function ghostKill(){lastAct=Date.now();if(ghostOn){ghostOn.g.remove();ghostOn=null}}
+setInterval(()=>{if(Date.now()-lastAct>3200&&!document.hidden)ghost()},300);
+/* ---------- controls ---------- */
+$('#show').onclick=async()=>{if(busy||ov)return;ghostKill();const B=BRD();if(B){if(B.running)return;B.running=true;const g0=gen;try{await B.show()}catch(err){if(gen===g0)throw err}finally{B.running=false}return}busy=true;let id;const my=gen;
+ while(gen===my&&(id=nextPiece())){const o=M[id];if(!o)break;if(!targetOf(id))break;$('#mols').appendChild(o.g);busy=false;const ok=await attempt(id,'enz');if(!ok||busy)break;busy=true;await wait(200)}};
+$('#showall').onclick=()=>{if(busy||ov)return;const B=BRD();if(!B)return;ghostKill();hideTip();B.all()};
+$('#reset').onclick=()=>{if(ov)return;parked={};done.delete(si);if(kpPrev===si)kpPrev=-1;const B=BRD();if(B)B.reset();setStatus('');render()};
+$('#mapbtn').onclick=()=>{ov=!ov;ghostKill();hideTip();$('#mapbtn').setAttribute('aria-pressed',ov);
+ sv.classList.toggle('ovm',ov);peek();document.querySelectorAll('.stn').forEach(g=>{g.classList.toggle('jump',ov);if(ov)g.classList.remove('dim');else if(g.id!=='stn-'+st().stn)g.classList.add('dim')});
+ ['#cards','#mols','#toks','#slotg','#tly'].forEach(q=>{const e=$(q);if(e)e.style.opacity=ov?0:1});
+ setStatus('');updLoc()};
+const go=(i,hand)=>{if(i<0||i>=STEPS.length)return;if(!hand)parked={};si=i;render(hand||{});try{history.replaceState(null,'','#step-'+(i+1))}catch(_){}};
+$('#tipsc').checked=tipsOn;$('#tipsc').onchange=()=>{tipsOn=$('#tipsc').checked;if(!tipsOn)hideTip();try{localStorage.setItem(LS+'tips',tipsOn?'1':'0')}catch(_){}};
+$('#hints').onchange=()=>{ghostKill();const v=$('#hints').checked,B=BRD();if(B){B.hints=v;if(B.onHints)B.onHints();return}hintsOn=v;try{localStorage.setItem(LS+'hints',hintsOn?'1':'0')}catch(_){}};
+$('#aal').onclick=e=>{const b=e.target.closest('button');const B=BRD();if(b&&!busy&&B&&B.pick)B.pick(b.dataset.v)};
+$('#track').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+$('#stg').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+/* ---------- boards (off the map, like the M6 build and sort boards) ---------- */
+const BD={};
+function boardFrame(FW,FH){LY={FW,FH};O=[0,1100];cam=[0,1100,FW,FH];return DEFS+`<g id="map">${mapSVG()}${stationsSVG()}</g><rect x="0" y="1100" width="${FW}" height="${FH}" fill="var(--bgmap)"/>`}
+const cardS=(r,l)=>{const[x,y]=F([r[0],r[1]]);return `<rect class="card" x="${x}" y="${y}" width="${r[2]}" height="${r[3]}" rx="16"/>${l?`<text class="cl" x="${x+14}" y="${y+22}">${l}</text>`:''}`};
+function boardEnd(B){head(st());aal();setHints(B.hints);lastAct=Date.now()}
+function wrapT(t,n){const w=t.split(' '),ls=[];let c='';for(const x of w){if(c&&(c+' '+x).length>n){ls.push(c);c=x}else c=c?c+' '+x:x}if(c)ls.push(c);return ls}
+function tspans(t,n,lh=1.15){const ls=wrapT(t,n);return ls.map((l,i)=>`<tspan x="0" dy="${i?lh+'em':(-(ls.length-1)*lh/2)+'em'}">${l}</tspan>`).join('')}
+const lc=x=>/^[A-Z][a-z]/.test(x)?x.charAt(0).toLowerCase()+x.slice(1):x;
+/* ===== 1. build a nucleotide ===== */
+const BN={A:['Adenine','Adenosine','A',1],G:['Guanine','Guanosine','G',1],C:['Cytosine','Cytidine','C',0],U:['Uracil','Uridine','U',0],T:['Thymine','Thymidine','T',0]};
+const NT={b:'A',hb:false,hs:false,nP:0,deo:false,built:new Set()};
+const NTL={L:{FW:1100,FH:684,card:[10,10,254,664],pc:{base:[137,125],rib:[137,315],pi:[137,470],rnr:[137,595]},ps:.78,c:[690,285],sc:1.3,nm:[690,58],sub:[690,90],R:280},
+ P:{FW:500,FH:905,card:[8,8,484,262],pc:{base:[125,92],rib:[375,92],pi:[125,200],rnr:[375,200]},ps:.72,c:[250,560],sc:.82,nm:[250,318],sub:[250,348],R:210}};
+const ntL=()=>NTL[sv.clientWidth<639?'P':'L'];
+function ntName(){const B=BN[NT.b];if(!NT.hb&&!NT.hs)return['',''];if(!NT.hs)return[B[0],`${B[3]?'Purine':'Pyrimidine'} base: no sugar yet`];if(!NT.hb)return['Ribose','Pentose sugar: no base yet'];
+ const ns=NT.deo?'Deoxy'+B[1].toLowerCase():B[1];if(!NT.nP)return[ns,'Nucleoside: base + sugar, no phosphate'];
+ return[`${ns} ${['mono','di','tri'][NT.nP-1]}phosphate (${NT.deo?'d':''}${B[2]}${'MDT'[NT.nP-1]}P)`,`Nucleotide: base + ${NT.deo?'deoxyribose':'ribose'} + ${NT.nP} phosphate${NT.nP>1?'s':''} · ${NT.deo?'DNA':'RNA'} building block`]}
+function ntAsm(){S_.asm=NT.hb&&NT.hs?nucM(NT.b,NT.nP,NT.deo):NT.hs?S_.rib:freeBase(NT.b);NAME.asm=''}
+const ntKey=()=>!NT.hs?'rib':!NT.hb?'base':NT.nP<3?'pi':!NT.deo?'rnr':null;
+BD.nt={hints:false,
+ render(){const P=ntL();port=P===NTL.P;let h=boardFrame(P.FW,P.FH)+cardS(P.card,'pieces');const[cx,cy]=F(P.c);
+  h+=`<text class="nmbig" id="ntn" x="${F(P.nm)[0]}" y="${F(P.nm)[1]}"></text><text class="nmsub" id="nts" x="${F(P.sub)[0]}" y="${F(P.sub)[1]}"></text><g id="ntb"></g>`;
+  h+=`<g class="asq" id="asq" data-x="q"${NT.hb||NT.hs?' style="display:none"':''}><circle cx="${cx}" cy="${cy}" r="${70*P.sc}"/><text x="${cx}" y="${cy+6}">drop here</text></g><g id="mols"></g><g id="toks"></g>`;
+  sv.innerHTML=h;M={};
+  const pc=(k,id)=>{const[x,y]=F(P.pc[k]);const o=M[k]=mk(id,x,y,[],'mol',k);o.s=o.hs=BADGE[id]?1:P.ps;o.supply=k==='pi';apply(o)};
+  if(!NT.hb)pc('base','b'+NT.b);if(!NT.hs)pc('rib','rib');pc('pi','pi');if(!NT.deo)pc('rnr','rnr');
+  if(NT.hb||NT.hs){ntAsm();const o=M.asm=mk('asm',cx,cy,[],'mol fixed','asm','',P.sc);o.k=P.sc;apply(o)}
+  this.upd();boardEnd(this)},
+ upd(){const[n,s]=ntName();const a=$('#ntn'),b=$('#nts');if(a)a.innerHTML=port&&n.length>26?wrapT(n,26).map((l,i)=>`<tspan x="${a.getAttribute('x')}" dy="${i?'1.1em':'-.55em'}">${l}</tspan>`).join(''):n;if(b)b.innerHTML=port?wrapT(s,44).map((l,i)=>`<tspan x="${b.getAttribute('x')}" dy="${i?'1.2em':0}">${l}</tspan>`).join(''):s;
+  for(const k of['base','rib','pi','rnr'])if(M[k])M[k].g.classList.toggle('fixed',!this.canDrag(k));this.brackets()},
+ brackets(){const g=$('#ntb');if(!g)return;g.innerHTML='';const o=M.asm;if(!o||!(NT.hb&&NT.hs))return;const m=S_.asm,k=o.k||1,{cx,cy,H}=geom(m,k),ext={};
+  m.a.forEach((a,i)=>{const p=m.part[i];if(!p)return;const x=a.x*L*k-cx;ext[p]=ext[p]||[1e9,-1e9];ext[p][0]=Math.min(ext[p][0],x-12);ext[p][1]=Math.max(ext[p][1],x+12)});
+  const X=v=>o.x+v*o.s,y0=o.y+(H/2+26)*o.s,step=port?52:50;let h='';
+  const le=[-1e9,-1e9];const br=(a,b,y,l,c)=>{const cx=(X(a)+X(b))/2,hw=l.length*4.8;let dy=27;if(y===y0){const r=cx-hw>le[0]+6?0:cx-hw>le[1]+6?1:0;dy=r?45:27;le[r]=cx+hw}h+=`<path class="brl" d="M${X(a)},${y} L${X(a)},${y+8} L${X(b)},${y+8} L${X(b)},${y}"/><text class="brt ${c||''}" x="${cx}" y="${y+dy}">${l}</text>`};
+  if(NT.nP)br(ext.p[0],ext.p[1],y0,NT.nP>1?NT.nP+' phosphates':'phosphate','p');br(ext.s[0],ext.s[1],y0,NT.deo?'deoxyribose':'ribose','s');br(ext.b[0],ext.b[1],y0,'base','b');
+  br(ext.s[0],ext.b[1],y0+step,'nucleoside');if(NT.nP)br(ext.p[0],ext.b[1],y0+step*2,'nucleotide');g.innerHTML=h},
+ canDrag(k){if(k==='base')return!NT.hb;if(k==='rib')return!NT.hs;if(k==='pi')return NT.hb&&NT.hs&&NT.nP<3;if(k==='rnr')return NT.hb&&NT.hs&&NT.nP>0&&!NT.deo;return false},
+ async swap(hl,fromTok){const P=ntL(),[cx,cy]=F(P.c),old=M.asm;ntAsm();const o=mk('asm',cx,cy,hl,'mol fixed','asm','',P.sc);o.k=P.sc;o.o=0;apply(o);
+  if(old)tw(old,{o:0},300).then(()=>old.g.remove());$('#asq').style.display='none';await tw(o,{o:1},400);M.asm=o;pulse(o.g);this.upd()},
+ async drop(o,x,y,src){const P=ntL(),[cx,cy]=F(P.c);if(Math.hypot(x-cx,y-cy)>P.R*(port?1:1))return false;const k=src.key,B=BN[NT.b];if(!this.canDrag(k))return false;busy=true;lastAct=Date.now();
+  if(k==='base'||k==='rib'){const first=!NT.hb&&!NT.hs;await tw(o,{x:cx,y:cy,s:1,o:first?1:.4},380);
+   if(k==='base')NT.hb=true;else NT.hs=true;o.g.remove();delete M[k];
+   if(first){await this.swap([]);setStatus(k==='base'?`${B[0]}: a ${B[3]?'purine (two rings, 9 atoms)':'pyrimidine (one 6-atom ring)'}. It goes on carbon 1′ of the sugar.`:'Ribose, a five-carbon sugar. The base goes on carbon 1′, phosphates on carbon 5′.')}
+   else{const tk=await token('H₂O',[cx,cy],F([P.c[0]+(port?150:240),P.c[1]+(port?150:180)]),null,800);tw(tk,{o:0},300).then(()=>tk.g.remove());await this.swap(['n1','c1']);setStatus(`${B[0]} + ribose = ${B[1].toLowerCase()}, a nucleoside: base + sugar, no phosphate.`)}}
+  else if(k==='pi'){const a=M.asm,t=world(a,NT.nP?'p'+NT.nP:'o5');await tw(o,{x:t[0]-30,y:t[1],s:P.ps*.8},380);o.g.remove();NT.nP++;await this.swap(['p'+NT.nP]);const n=lc(ntName()[0]);
+   setStatus(NT.nP===1?`One phosphate on the 5′ carbon: ${n}, a nucleotide.`:NT.nP===2?`Two phosphates: ${n}.`:`Three phosphates: ${n}. Nucleic acids are built from 5′ triphosphates like this: two phosphates leave, one stays per nucleotide.`)}
+  else if(k==='rnr'){const a=M.asm,t=world(a,'o2');await tw(o,{x:t[0]+40,y:t[1]+30},420);const tk=await token('O → H₂O',t,F([P.c[0]+(port?160:260),P.c[1]+(port?200:200)]),null,900);tw(tk,{o:0},300).then(()=>tk.g.remove());
+   o.g.innerHTML=molSVG('nadp').h;await wait(250);tw(o,{o:0},350).then(()=>o.g.remove());delete M.rnr;NT.deo=true;await this.swap([]);
+   setStatus(`Ribonucleotide reductase removed the oxygen at the 2′ carbon, using 2 H from NADPH (the oxygen leaves as water). Deoxyribose: ${lc(ntName()[0])} is a DNA building block.${NT.b==='U'?' (DNA uses thymine in place of uracil.)':''}`)}
+  busy=false;if(NT.nP===3&&NT.deo&&!done.has(si)){NT.built.add(NT.b);finish();aal()}else if(NT.nP===3&&NT.deo){NT.built.add(NT.b);aal()}return true},
+ next(){const k=ntKey();if(!k)return null;const o=M[k],P=ntL(),c=F(P.c);return o?{o,t:[c[0],c[1],o.s]}:null},
+ async show(){let k;const my=gen;while(gen===my&&(k=ntKey())&&!busy){const o=M[k];if(!o)break;const P=ntL(),[cx,cy]=F(P.c);const d=o.supply?cloneOf(o):o;$('#mols').appendChild(d.g);await tw(d,{x:cx,y:cy-20},500);await this.drop(d,cx,cy,o);await wait(250)}},
+ all(){NT.hb=NT.hs=true;NT.nP=3;NT.deo=true;NT.built.add(NT.b);render();finish();setStatus('')},
+ reset(){Object.assign(NT,{hb:false,hs:false,nP:0,deo:false})},
+ picker(){return `<p class="aah">Base</p>`+[['Purines',['A','G']],['Pyrimidines',['C','U','T']]].map(([g,ids])=>`<span class="g">${g}</span>`+ids.map(c=>`<button data-v="${c}" class="${NT.built.has(c)?'b':''}" aria-pressed="${NT.b===c}">${BN[c][0]}</button>`).join('')).join('')},
+ pick(v){if(v===NT.b)return;NT.b=v;this.reset();setStatus('');render()},
+ info(g){const k=g.dataset.id;const B=BN[NT.b];
+  if(g.dataset.x==='q')return['Start here','Drop the sugar or the base here. Then join the other one to it.'];
+  if(k==='base')return[B[0],`${B[3]?'A purine: a six-atom ring fused to a five-atom ring (9 atoms, 2 shared).':'A pyrimidine: one six-atom ring.'} Its ring nitrogen bonds to carbon 1′ of the sugar.${B[2]==='U'?' Uracil is in RNA only.':B[2]==='T'?' Thymine is in DNA only.':''}`];
+  if(k==='rib')return['Ribose','A five-carbon sugar (pentose). The 2′ carbon has an OH (that makes it ribose, for RNA). Base on carbon 1′, phosphates on carbon 5′.'];
+  if(k==='pi')return['Phosphate','Cells get it from ATP. It bonds to the 5′ carbon: one = monophosphate, up to three = triphosphate.'+(this.canDrag('pi')||NT.nP===3?'':' First join a base and the sugar: a sugar with a phosphate but no base is ribose 5-phosphate, not a nucleotide.')];
+  if(k==='rnr')return['Ribonucleotide reductase','Removes the oxygen at the 2′ carbon of a nucleotide, using 2 H from NADPH: ribose becomes deoxyribose (DNA).'+(this.canDrag('rnr')?'':' It works on nucleotides, so build one first (base + sugar + phosphate).')];
+  if(k==='asm'){const[n,s]=ntName();return[n,s+'.'+(ntKey()&&this.hints?` Next move: drag ${{rib:'the ribose',base:'the base',pi:'a phosphate',rnr:'ribonucleotide reductase (NADPH)'}[ntKey()]} onto it.`:'')]}
+  return null},
+ tip(g){const r=this.info(g);return r?`<b>${r[0]}</b><p>${r[1]}</p>`:''},
+ explain(g){const r=this.info(g);if(r)showDetail(r[0],r[1])}};
+/* ===== 3b. non-oxidative phase: carbon shuffle ===== */
+const SHN={X5P:'Xylulose 5-phosphate',R5P:'Ribose 5-phosphate',S7P:'Sedoheptulose 7-phosphate',G3P:'Glyceraldehyde 3-phosphate',E4P:'Erythrose 4-phosphate',F6P:'Fructose 6-phosphate'};
+const SHX=[{e:'tk',d:0,a:1,n:2,after:{0:'G3P',1:'S7P'},ok:'Transketolase moved 2 carbons from xylulose 5-phosphate (ketose donor) to ribose 5-phosphate (aldose acceptor): C₅ + C₅ → C₃ + C₇.'},
+ {e:'ta',d:1,a:0,n:3,after:{0:'F6P',1:'E4P'},ok:'Transaldolase moved 3 carbons: C₇ + C₃ → C₄ + C₆. The C₆ is fructose 6-phosphate.'},
+ {e:'tk',d:2,a:1,n:2,after:{1:'F6P',2:'G3P'},ok:'Transketolase again: C₅ + C₄ → C₃ + C₆. Net: 3 C₅ → 2 fructose 6-phosphate + glyceraldehyde 3-phosphate, all glycolysis intermediates.'}];
+const SH={r:0,rows:null,nm:null};
+function shInit(){SH.r=0;SH.rows=[['a','a','a','a','a'],['b','b','b','b','b'],['c','c','c','c','c']];SH.nm=['X5P','R5P','X5P']}
+shInit();
+const SHL={L:{FW:1100,FH:684,card:[10,10,254,664],pc:{tk:[137,230],ta:[137,450]},x0:330,sp:54,ry:[175,355,535],lx:740,hy:62,fy:650},
+ P:{FW:500,FH:905,card:[8,8,484,170],pc:{tk:[150,92],ta:[350,92]},x0:46,sp:42,ry:[330,545,760],lx:28,hy:205,fy:885}};
+const shL=()=>SHL[sv.clientWidth<639?'P':'L'];
+const SRC={a:'the first xylulose 5-phosphate',b:'ribose 5-phosphate',c:'the second xylulose 5-phosphate'};
+BD.shuf={hints:false,
+ render(){const P=shL();port=P===SHL.P;let h=boardFrame(P.FW,P.FH)+cardS(P.card,'enzymes');
+  const[hx,hy]=F([port?250:715,P.hy]);h+=`<text class="nmsub" id="shh" x="${hx}" y="${hy}"></text>`;const[gx,gy]=F([port?250:715,P.hy+(port?44:26)]);
+  h+=`<g class="lg">`+[['a','1st xylulose 5-P'],['b','ribose 5-P'],['c','2nd xylulose 5-P']].map(([c,t],i)=>{const x=gx-(port?225:250)+i*(port?160:175);return `<circle class="cd ${c}" cx="${x}" cy="${gy}" r="8"/><text x="${x+14}" y="${gy}" style="font-size:${port?13:15}px">${t}</text>`}).join('')+`</g>`;
+  h+=`<g id="zone"></g><g id="rows"></g>`;const[fx,fy]=F([port?250:715,P.fy]);h+=`<text class="tally" id="shf" x="${fx}" y="${fy}"></text><g id="mols"></g><g id="toks"></g>`;
+  sv.innerHTML=h;M={};
+  for(const k of['tk','ta']){const[x,y]=F(P.pc[k]);const o=M[k]=mk(k,x,y,[],'mol',k);o.supply=1;o.s=o.hs=1.15;apply(o)}
+  this.draw();boardEnd(this)},
+ draw(){const P=shL(),g=$('#rows');if(!g)return;let h='';
+  SH.rows.forEach((r,i)=>{const[x0,y]=F([P.x0,P.ry[i]]);for(let j=0;j<r.length-1;j++)h+=`<line class="cb" x1="${x0+j*P.sp}" y1="${y}" x2="${x0+(j+1)*P.sp}" y2="${y}"/>`;
+   const xe=x0+(r.length-1)*P.sp;h+=`<line class="cb" x1="${xe}" y1="${y}" x2="${xe+P.sp*.7}" y2="${y}"/><text class="cp_" x="${xe+P.sp*.7+4}" y="${y}">P</text>`;
+   r.forEach((c,j)=>h+=`<circle class="cd ${c}" data-x="c${i}_${j}" cx="${x0+j*P.sp}" cy="${y}" r="${port?13:15}"/>`);
+   const act=SH.r<3&&(SHX[SH.r].d===i||SHX[SH.r].a===i),R=SH.r<3?SHX[SH.r]:null,role=!R?'':R.d===i?`${R.e==='tk'?'ketose donor':'donor'}: gives ${R.n} carbons`:R.a===i?'acceptor (aldose)':'';
+   const sub=act?role:SH.r===0?(i===1?'isomer of ribulose 5-phosphate':'epimer of ribulose 5-phosphate'):SH.r===3?'→ glycolysis':'';
+   const[lx,ly]=port?F([P.lx,P.ry[i]+40]):F([P.lx,P.ry[i]-6]);
+   h+=`<g data-x="r${i}"><text class="rn" x="${lx}" y="${ly}">${SHN[SH.nm[i]]} <tspan class="rcn">(C${['₀','₁','₂','₃','₄','₅','₆','₇'][r.length]})</tspan></text><text class="rs" x="${lx}" y="${ly+22}">${sub}</text></g>`});
+  g.innerHTML=h;const z=$('#zone');z.innerHTML='';
+  if(SH.r<3){const R=SHX[SH.r],ys=[P.ry[R.d],P.ry[R.a]],[x0,y0]=F([P.x0-36,Math.min(...ys)-44]),w=(port?P.sp*8.6:P.sp*8.3),hh=Math.abs(ys[0]-ys[1])+(port?100:88);z.innerHTML=`<rect class="zone" id="zr" data-x="z" x="${x0}" y="${y0}" width="${w}" height="${hh}" rx="18"/>`}
+  const hh=$('#shh');if(hh)hh.textContent=SH.r===0?'Three ribulose 5-phosphate from the oxidative phase became:':SH.r<3?'Dot color = where each carbon started:':'All 15 carbons are still here, rearranged:';const f=$('#shf');if(f)f.textContent=SH.r===3?'3 C₅ (15 C) → 2 C₆ + C₃ (15 C)':`${SH.rows.reduce((a,r)=>a+r.length,0)} carbons`},
+ zoneHit(x,y){const r=$('#zr');if(!r)return false;const X=+r.getAttribute('x'),Y=+r.getAttribute('y');return x>=X-30&&x<=X+(+r.getAttribute('width'))+30&&y>=Y-30&&y<=Y+(+r.getAttribute('height'))+30},
+ canDrag(k){return SH.r<3&&(k==='tk'||k==='ta')},
+ async drop(o,x,y,src){if(!this.zoneHit(x,y))return false;const R=SHX[SH.r];lastAct=Date.now();
+  if(src.key!==R.e){setStatus(R.e==='tk'?`Transaldolase moves 3 carbons. Here the ketose (${SHN[SH.nm[R.d]].toLowerCase()}) hands over 2: that's transketolase.`:'Transketolase moves 2 carbons. Here sedoheptulose 7-phosphate hands 3 carbons to glyceraldehyde 3-phosphate: that\'s transaldolase.',true);return false}
+  busy=true;const P=shL();const zr=$('#zr');await tw(o,{x:+zr.getAttribute('x')+(port?28:-20),y:+zr.getAttribute('y')+(+zr.getAttribute('height'))/2,s:1},300);
+  // animate the moving carbons
+  const cs=[...document.querySelectorAll('#rows circle')];const at=(i,j)=>cs.find(c=>c.dataset.x===`c${i}_${j}`);
+  const moves=[];const[, yd]=F([0,P.ry[R.d]]),[, ya]=F([0,P.ry[R.a]]);const x0=F([P.x0,0])[0];
+  for(let j=0;j<R.n;j++){const c=at(R.d,j);moves.push(tw({u:0},{u:1},900,(q,e)=>{c.setAttribute('cx',x0+j*P.sp);c.setAttribute('cy',yd+(ya-yd)*e-Math.sin(e*Math.PI)*40)}))}
+  SH.rows[R.a].forEach((_,j)=>{const c=at(R.a,j);moves.push(tw({u:0},{u:1},900,(q,e)=>c.setAttribute('cx',x0+(j+R.n*e)*P.sp)))});
+  SH.rows[R.d].slice(R.n).forEach((_,j)=>{const c=at(R.d,j+R.n);moves.push(tw({u:0},{u:1},900,(q,e)=>c.setAttribute('cx',x0+(j+R.n-R.n*e)*P.sp)))});
+  document.querySelectorAll('#rows line,#rows text').forEach(e=>e.style.opacity=.25);
+  await Promise.all(moves);const mv=SH.rows[R.d].slice(0,R.n);SH.rows[R.a]=[...mv,...SH.rows[R.a]];SH.rows[R.d]=SH.rows[R.d].slice(R.n);for(const i in R.after)SH.nm[i]=R.after[i];
+  if(o.clone)o.g.remove();SH.r++;this.draw();setStatus(R.ok);busy=false;if(SH.r===3)finish();return true},
+ over(x,y){const r=$('#zr');if(r)r.style.strokeDasharray=this.zoneHit(x,y)?'none':''},
+ next(){if(SH.r>=3)return null;const R=SHX[SH.r],o=M[R.e],zr=$('#zr');if(!o||!zr)return null;return{o,t:[+zr.getAttribute('x')+40,+zr.getAttribute('y')+(+zr.getAttribute('height'))/2,1]}},
+ async show(){const r=this.next();if(!r)return;const d=cloneOf(r.o);await tw(d,{x:r.t[0],y:r.t[1]},500);if(!(await this.drop(d,r.t[0],r.t[1],r.o)))d.g.remove()},
+ all(){while(SH.r<3){const R=SHX[SH.r];const mv=SH.rows[R.d].slice(0,R.n);SH.rows[R.a]=[...mv,...SH.rows[R.a]];SH.rows[R.d]=SH.rows[R.d].slice(R.n);for(const i in R.after)SH.nm[i]=R.after[i];SH.r++}render();finish();setStatus('')},
+ reset(){shInit()},
+ info(g){const x=g.dataset.x,k=g.dataset.id;
+  if(k==='tk')return['Transketolase','Moves 2 carbons at a time, from a ketose donor to an aldose acceptor.'];
+  if(k==='ta')return['Transaldolase','Moves 3 carbons at a time.'];
+  if(!x)return null;
+  if(x==='z'){const R=SHX[SH.r];return['Next reaction',`${SHN[SH.nm[R.d]]} (C${SH.rows[R.d].length}) gives carbons to ${SHN[SH.nm[R.a]].toLowerCase()} (C${SH.rows[R.a].length}).`+(this.hints?` Next move: drag ${R.e==='tk'?'transketolase (moves 2 C)':'transaldolase (moves 3 C)'} here.`:' Which enzyme moves that many?')]}
+  if(x[0]==='c'){const[i,j]=x.slice(1).split('_').map(Number);return['Carbon',`This carbon started in ${SRC[SH.rows[i][j]]}.`]}
+  if(x[0]==='r'){const i=+x[1],n=SH.nm[i];const d={X5P:'A five-carbon ketose: the epimer of ribulose 5-phosphate.',R5P:'A five-carbon aldose: the isomer of ribulose 5-phosphate (the nucleotide sugar).',S7P:'A seven-carbon ketose made by transketolase.',G3P:'A three-carbon glycolysis intermediate.',E4P:'A four-carbon aldose (also the skeleton for tyrosine on the Module 6 map).',F6P:'A six-carbon glycolysis intermediate. It can go back to glucose 6-phosphate for more NADPH.'};return[SHN[n],d[n]]}
+  return null},
+ tip(g){const r=this.info(g);return r?`<b>${r[0]}</b><p>${r[1]}</p>`:''},
+ explain(g){const r=this.info(g);if(r)showDetail(r[0],r[1])}};
+/* ===== 4b. purine ring built on the sugar ===== */
+const RSRC=['gly','gln','thf','oth','co2','gly','gly','thf','gln'];// by PURL index: C4 N3 C2 N1 C6 C5 N7 C8 N9
+const RLAB=['C','N','C','N','C','C','N','C','N'];
+const RNOTE=['Glycine (attached whole in step 2).','Glutamine gives this nitrogen (an amino group).','Tetrahydrofolate gives this carbon.','Its source isn\'t covered in the lecture.','CO₂ gives this carbon.','Glycine (attached whole in step 2).','Glycine\'s nitrogen (attached whole in step 2).','Tetrahydrofolate gives this carbon.','Glutamine\'s amide nitrogen, step 1: it replaces the pyrophosphate on carbon 1.'];
+const RSN={gln:'Glutamine',gly:'Glycine',thf:'Tetrahydrofolate',co2:'CO₂',oth:'Not in the lecture'};
+const RG={f:new Set()};
+const RGL={L:{FW:1100,FH:684,card:[10,10,254,664],pc:{gln:[137,115],gly:[137,280],thf:[137,440],co2:[137,580]},ps:.8,sug:[560,480],sc:2.05,nm:[690,52],lg:[940,520]},
+ P:{FW:500,FH:905,card:[8,8,484,208],pc:{gln:[72,95],gly:[195,95],thf:[318,95],co2:[436,95]},ps:.58,sug:[150,660],sc:1.75,nm:[250,262],lg:[330,790]}};
+const rgL=()=>RGL[sv.clientWidth<639?'P':'L'];
+BADGE.thf=['THF','reg','s'];NAME.thf='Tetrahydrofolate (folate, vitamin B9)';
+function rgPos(i){const o=M.sug,c1=world(o,'c1'),T=bxf('I');const p=i==='O'?T([0,-2]):T(PURL[i]);return[c1[0]+(p[0]-C1P[0])*L*o.k,c1[1]+(p[1]-C1P[1])*L*o.k]}
+const rgNext=()=>!RG.f.has(8)?['gln',8]:!RG.f.has(5)?['gly',5]:!RG.f.has(7)?['thf',7]:!RG.f.has(1)?['gln',1]:!RG.f.has(4)?['co2',4]:!RG.f.has(2)?['thf',2]:null;
+const rgDone=()=>RG.f.size===9;
+BD.ring={hints:false,
+ render(){const P=rgL();port=P===RGL.P;let h=boardFrame(P.FW,P.FH)+cardS(P.card,'sources');
+  h+=`<text class="nmbig" id="rgn" x="${F(P.nm)[0]}" y="${F(P.nm)[1]}"></text><g id="mols"></g><g id="rg"></g><g id="toks"></g>`;
+  const[lx,ly]=F(P.lg);h+=`<g class="lg" transform="translate(${lx},${ly})">`+['gln','gly','thf','co2','oth'].map((k,i)=>`<circle class="rh ${k}" cx="0" cy="${i*28}" r="10"/><text x="18" y="${i*28}">${RSN[k]}</text>`).join('')+'</g>';
+  sv.innerHTML=h;M={};
+  for(const k of['gln','gly','thf','co2']){const[x,y]=F(P.pc[k]);const o=M[k]=mk(k,x,y,[],'mol',k);o.supply=1;o.s=o.hs=BADGE[k]?1:P.ps;apply(o)}
+  this.placeSugar(RG.f.has(8)?'r5px':'prpp');this.draw();boardEnd(this)},
+ placeSugar(id){const P=rgL(),[sx,sy]=F(P.sug);const old=M.sug;let c1=old?world(old,'c1'):null;const o=mk(id,sx,sy,[],'mol fixed','sug','',P.sc);o.k=P.sc;
+  if(c1){o.x=c1[0]-o.at.c1[0]*o.s;o.y=c1[1]-o.at.c1[1]*o.s}else{o.x=sx;o.y=sy}apply(o);if(old)old.g.remove();M.sug=o;const mols=$('#mols');mols.insertBefore(o.g,mols.firstChild)},
+ draw(){const g=$('#rg');if(!g)return;const r=port?13:15,f=RG.f,fin=rgDone();let h='';const pos=i=>rgPos(i);
+  const ln=(a,b,o2)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),u=[dx/l,dy/l],A=[a[0]+u[0]*r,a[1]+u[1]*r],B=[b[0]-u[0]*r,b[1]-u[1]*r];if(o2){const n=[-u[1]*3.2,u[0]*3.2];return `<line class="bd" x1="${A[0]+n[0]}" y1="${A[1]+n[1]}" x2="${B[0]+n[0]}" y2="${B[1]+n[1]}"/><line class="bd" x1="${A[0]-n[0]}" y1="${A[1]-n[1]}" x2="${B[0]-n[0]}" y2="${B[1]-n[1]}"/>`}return `<line class="bd" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}"/>`};
+  const dbl=fin?[[1,2],[0,5],[6,7]]:[];const isD=(i,j)=>dbl.some(([a,b])=>(a===i&&b===j)||(a===j&&b===i));
+  if(f.has(8)){const c1=world(M.sug,'c1'),n9=pos(8),dx=n9[0]-c1[0],dy=n9[1]-c1[1],l=Math.hypot(dx,dy);h+=`<line class="bd" x1="${c1[0]}" y1="${c1[1]}" x2="${n9[0]-dx/l*r}" y2="${n9[1]-dy/l*r}"/>`}
+  PURB.forEach(([i,j])=>{if(f.has(i)&&f.has(j))h+=ln(pos(i),pos(j),isD(i,j))});
+  if(fin){const o=pos('O');h+=ln(pos(4),o,1).replace(/class="bd"/g,'class="bd"');h+=`<text class="ra O" x="${o[0]}" y="${o[1]}">O</text>`}
+  for(let i=0;i<9;i++){const[x,y]=pos(i);if(f.has(i)){const src=RSRC[i];h+=`<g data-x="a${i}"><circle class="rh ${src}" cx="${x}" cy="${y}" r="${r+3}"/><text class="ra ${RLAB[i]}" x="${x}" y="${y}">${fin&&i===3?'NH':RLAB[i]}</text></g>`}
+   else if(f.has(8)||i===8)h+=`<g class="rq" data-x="q${i}"><circle cx="${x}" cy="${y}" r="${r+2}"/><text x="${x}" y="${y}">?</text></g>`}
+  g.innerHTML=h;const n=$('#rgn');if(n){const t=fin?'Inosine monophosphate (IMP, inosinate)':f.has(8)?'The ring, built on the sugar':'PRPP (5-phosphoribosyl-1-pyrophosphate)';n.innerHTML=port&&t.length>24?wrapT(t,24).map((l,i)=>`<tspan x="${n.getAttribute('x')}" dy="${i?'1.1em':'-.55em'}">${l}</tspan>`).join(''):t}
+  for(const k of['gln','gly','thf','co2'])if(M[k])M[k].g.classList.toggle('fixed',!this.canDrag(k))},
+ canDrag(k){const f=RG.f;if(k==='gln')return!f.has(8)||(f.has(5)&&!f.has(1));if(k==='gly')return f.has(8)&&!f.has(5);if(k==='thf')return f.has(5)&&(!f.has(7)||!f.has(2));if(k==='co2')return f.has(5)&&!f.has(4);return false},
+ center(){const ps=[0,1,2,3,4,5,6,7,8].map(i=>rgPos(i));return[ps.reduce((a,p)=>a+p[0],0)/9,ps.reduce((a,p)=>a+p[1],0)/9]},
+ async drop(o,x,y,src){const c=this.center();if(Math.hypot(x-c[0],y-c[1])>(port?150:200))return false;const k=src.key,f=RG.f;lastAct=Date.now();
+  let fill=null,msg='';
+  if(k==='gln'){if(!f.has(8)){fill=[8];msg='Step 1: glutamine\'s amide nitrogen replaces the pyrophosphate on carbon 1 of PRPP. The ring is built on this nitrogen.'}else if(!f.has(5)){setStatus('Glycine comes next: step 2. It is the precursor for all purines.',true);return false}else if(!f.has(1)){fill=[1];msg='Glutamine gives another ring nitrogen (an amino group).'}else return false}
+  else if(k==='gly'){if(!f.has(8)){setStatus('First, glutamine\'s nitrogen goes on carbon 1 of the sugar (step 1). Glycine attaches to that nitrogen.',true);return false}if(f.has(5))return false;fill=[0,5,6];msg='Step 2: glycine attaches whole (its 2 carbons and its nitrogen). Glycine is the precursor for all purines.'}
+  else if(k==='thf'||k==='co2'){if(!f.has(5)){setStatus(f.has(8)?'Glycine goes on first (step 2). Everything else is added around it.':'First, glutamine\'s nitrogen goes on carbon 1 of the sugar (step 1).',true);return false}
+   if(k==='thf'){if(!f.has(7)){fill=[7];msg='Tetrahydrofolate gives a ring carbon.'}else if(!f.has(2)){fill=[2];msg='Tetrahydrofolate gives the second ring carbon. (This is the step anticancer drugs hit when they block tetrahydrofolate formation.)'}else return false}
+   else{if(f.has(4))return false;fill=[4];msg='CO₂ gives a ring carbon.'}}
+  if(!fill)return false;busy=true;
+  const tg=fill.map(i=>rgPos(i)),mid=[tg.reduce((a,p)=>a+p[0],0)/tg.length,tg.reduce((a,p)=>a+p[1],0)/tg.length];
+  await tw(o,{x:mid[0],y:mid[1],s:o.s*.7,o:.3},450);if(o.clone)o.g.remove();
+  if(fill[0]===8){const pp=world(M.sug,'pp');const tk=token('PPi',pp,F([rgL().sug[0]+(port?200:420),rgL().sug[1]+(port?60:120)]),null,800);this.placeSugar('r5px');tk.then(t=>tw(t,{o:0},300).then(()=>t.g.remove()))}
+  fill.forEach(i=>f.add(i));this.draw();fill.forEach(i=>{const e=$(`#rg [data-x="a${i}"]`);if(e)e.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}],{duration:450,easing:'ease-out'})});
+  setStatus(msg);
+  if(f.size===8){await wait(700);f.add(3);this.draw();const e=$('#rg [data-x="a3"]');if(e)e.animate([{opacity:0},{opacity:1}],{duration:500});setStatus('The last nitrogen (grey: its source isn\'t covered in the lecture) closes the ring: inosine monophosphate (IMP, inosinate), the first purine, built right on the ribose.');busy=false;finish();return true}
+  busy=false;return true},
+ next(){const n=rgNext();if(!n)return null;const o=M[n[0]];const p=rgPos(n[1]);return o?{o,t:[p[0],p[1],o.s*.8]}:null},
+ async show(){const n=rgNext();if(!n||busy)return;const o=M[n[0]],d=cloneOf(o),p=rgPos(n[1]);await tw(d,{x:p[0],y:p[1]},500);if(!(await this.drop(d,p[0],p[1],o)))d.g.remove()},
+ all(){for(let i=0;i<9;i++)RG.f.add(i);render();finish();setStatus('')},
+ reset(){RG.f.clear()},
+ info(g){const x=g.dataset.x,k=g.dataset.id;
+  if(k==='gln')return['Glutamine','Gives amino groups: two of the ring nitrogens (the first one in step 1).'];
+  if(k==='gly')return['Glycine','The precursor for all purines: attached whole in step 2 (two carbons and a nitrogen).'];
+  if(k==='thf')return['Tetrahydrofolate','From folate (vitamin B9). Gives two of the ring carbons. Blocking its formation blocks purine synthesis.'];
+  if(k==='co2')return['CO₂','Gives one ring carbon.'];
+  if(k==='sug')return RG.f.has(8)?['Ribose 5-phosphate','The ring is built right on this sugar, at carbon 1.']:['PRPP','5-Phosphoribosyl-1-pyrophosphate: activated ribose. In step 1 glutamine\'s nitrogen replaces its pyrophosphate.'];
+  if(!x)return null;const i=+x.slice(1),lab=RLAB[i]==='N'?'Nitrogen':'Carbon';
+  if(x[0]==='a')return[`${lab} from ${RSN[RSRC[i]].toLowerCase().replace('co₂','CO₂')}`,RNOTE[i]];
+  if(x[0]==='q'){const src=RSRC[i],first=!RG.f.has(8)?'glutamine\'s nitrogen (step 1)':!RG.f.has(5)?'glycine (step 2)':'';let t=src==='oth'?'This nitrogen closes the ring last. Its source isn\'t covered in the lecture.':RNOTE[i];
+   if(first&&i!==8&&!(i===0||i===5||i===6)&&src!=='oth')t+=` Build first: ${first}.`;else if(first&&(i===0||i===5||i===6)&&!RG.f.has(8))t+=' Build first: glutamine\'s nitrogen (step 1).';
+   const n=rgNext();if(this.hints&&n)t+=` Next move: drag ${RSN[n[0]].toLowerCase()} onto the ring.`;
+   return[`${lab} ${src==='oth'?'(last)':'from '+RSN[src].toLowerCase().replace('co₂','CO₂')}`,t]}
+  return null},
+ tip(g){const r=this.info(g);return r?`<b>${r[0]}</b><p>${r[1]}</p>`:''},
+ explain(g){const r=this.info(g);if(r)showDetail(r[0],r[1])}};
+/* ===== 5d. TMP and anticancer drugs ===== */
+const DRN={ump:['UMP','uridine monophosphate'],udp:['UDP','uridine diphosphate'],utp:['UTP','uridine triphosphate'],ctp:['CTP','cytidine triphosphate'],dump:['dUMP','deoxyuridine monophosphate'],tmp:['TMP','thymidine monophosphate'],ttp:['TTP','thymidine triphosphate'],dna:['DNA','new DNA'],thf:['Tetrahydrofolate','carbon donor (also for the purine ring)'],dhf:['Dihydrofolate','']};
+const DRI={ump:'The first pyrimidine nucleotide (orotate + PRPP).',udp:'UMP + a phosphate.',utp:'UDP + a phosphate. UTP + glutamine (ATP) → CTP.',ctp:'Made from UTP with glutamine\'s nitrogen (ATP).',dump:'UMP reduced by ribonucleotide reductase (deoxy: no oxygen on the 2′ carbon).',tmp:'dUMP + a carbon from tetrahydrofolate (thymidylate synthase). Thymine\'s extra methyl group.',ttp:'TMP → TDP → TTP: the form DNA is built from.',dna:'Dividing cells copy their DNA, so they need a steady supply of TTP.',thf:'From folate (vitamin B9). Gives the carbon for TMP, and the carbons of the purine ring.',dhf:'What is left of tetrahydrofolate after it gives its carbon. Dihydrofolate reductase turns it back into tetrahydrofolate.'};
+const DEZ={rnr:['Ribonucleotide reductase','Turns ribonucleotides into deoxyribonucleotides, using NADPH (UMP → dUMP).'],ts:['Thymidylate synthase','Adds a carbon from tetrahydrofolate to dUMP: TMP.'],dhfr:['Dihydrofolate reductase','Regenerates tetrahydrofolate from dihydrofolate.']};
+const DRG={hu:{n:'Hydroxyurea',t:'rnr',off:['dump','tmp','ttp','dna'],ok:'Hydroxyurea blocks ribonucleotide reductase: ribonucleotides can\'t be reduced to the deoxyribonucleotides DNA is built from.',no:'Hydroxyurea stops ribonucleotides from becoming deoxyribonucleotides. Find that enzyme.',d:'Anticancer drug.'},
+ fu:{n:'5-Fluorouracil',t:'ts',off:['tmp','ttp','dna'],ok:'5-Fluorouracil blocks thymidylate synthase: dUMP can\'t become TMP, so dividing cells run out of TMP for new DNA.',no:'5-Fluorouracil looks like uracil. It blocks the enzyme that turns dUMP into TMP.',d:'Anticancer drug: a uracil look-alike.'},
+ mtx:{n:'Methotrexate',t:'dhfr',off:['thf','tmp','ttp','dna'],ok:'Methotrexate blocks dihydrofolate reductase: no tetrahydrofolate is regenerated, so there is no carbon for TMP (and less for the purine ring). Dividing cells can\'t make DNA.',no:'Methotrexate is a folate look-alike. It blocks the enzyme that makes tetrahydrofolate.',d:'Anticancer drug: a folate look-alike.'}};
+const DORD=['hu','fu','mtx'];
+const DR={};
+const DRL={L:{FW:1100,FH:684,card:[10,10,254,664],chips:{hu:[137,170],fu:[137,330],mtx:[137,490]},cw:216,ch:54,sub:1,
+  nodes:{ump:[380,80],udp:[570,80],utp:[760,80],ctp:[985,80],dump:[380,400],tmp:[750,400],ttp:[910,400],dna:[1040,400],thf:[470,575],dhf:[930,575]},
+  ez:{rnr:[380,240,250],ts:[565,400,224],dhfr:[700,640,240]},
+  ar:[['ump','udp'],['udp','utp'],['utp','ctp','+ glutamine, ATP'],['ump','rnr'],['rnr','dump'],['dump','ts'],['ts','tmp'],['tmp','ttp','via TDP'],['ttp','dna'],['thf','ts'],['ts','dhf'],['dhf','dhfr'],['dhfr','thf']]},
+ P:{FW:500,FH:905,card:[8,8,484,140],chips:{hu:[87,78],fu:[250,78],mtx:[413,78]},cw:152,ch:50,sub:0,
+  nodes:{ump:[62,225],udp:[180,225],utp:[300,225],ctp:[435,225],dump:[62,445],tmp:[420,445],ttp:[420,560],dna:[420,665],thf:[110,640],dhf:[300,800]},
+  ez:{rnr:[100,335,190],ts:[240,445,170],dhfr:[110,800,180]},
+  ar:[['ump','udp'],['udp','utp'],['utp','ctp'],['ump','rnr'],['rnr','dump'],['dump','ts'],['ts','tmp'],['tmp','ttp'],['ttp','dna'],['thf','ts'],['ts','dhf'],['dhf','dhfr'],['dhfr','thf']]}};
+const drL=()=>DRL[sv.clientWidth<639?'P':'L'];
+const drOff=()=>{const s=new Set();for(const k in DRG)if(DR[k])DRG[k].off.forEach(x=>s.add(x));return s};
+BD.drug={hints:false,
+ render(){const P=drL();port=P===DRL.P;let h=boardFrame(P.FW,P.FH)+cardS(P.card,'drugs')+`<g id="dg"></g><g id="mols"></g><g id="toks"></g>`;sv.innerHTML=h;M={};
+  for(const k of DORD){if(DR[k])continue;const[x,y]=F(P.chips[k]);const g=document.createElementNS(NS,'g');g.setAttribute('class','dchip');g.dataset.id=k;g.innerHTML=`<rect x="${-P.cw/2}" y="${-P.ch/2}" width="${P.cw}" height="${P.ch}" rx="${P.ch/2}"/><text>${DRG[k].n}</text>`;$('#mols').appendChild(g);const o={id:k,key:k,g,x,y,s:1,hs:1,o:1,home:[x,y]};apply(o);M[k]=o}
+  this.draw();boardEnd(this)},
+ bb(k){const P=drL();if(P.ez[k]){const[x,y,w]=P.ez[k];const[X,Y]=F([x,y]);return{x:X,y:Y,w:w/2,h:21}}const[x,y]=F(P.nodes[k]);const w=Math.max(28,DRN[k][0].length*(k==='thf'||k==='dhf'?7:8.5));return{x,y,w,h:16,hd:P.sub&&DRN[k][1]?(k==='thf'?44:62):16}},
+ draw(){const P=drL(),g=$('#dg');if(!g)return;const off=drOff(),blk=new Set(Object.keys(DR).filter(k=>DR[k]).map(k=>DRG[k].t));let h='';
+  const edge=(a,b)=>{const A=this.bb(a),B=this.bb(b),dx=B.x-A.x,dy=B.y-A.y,l=Math.hypot(dx,dy),u=[dx/l,dy/l];const hA=u[1]>0?(A.hd||A.h):A.h,hB=u[1]<0?(B.hd||B.h):B.h,tA=Math.min(A.w/Math.max(Math.abs(u[0]),.01),hA/Math.max(Math.abs(u[1]),.01))+6,tB=Math.min(B.w/Math.max(Math.abs(u[0]),.01),hB/Math.max(Math.abs(u[1]),.01))+8;return[A.x+u[0]*tA,A.y+u[1]*tA,B.x-u[0]*tB,B.y-u[1]*tB]};
+  for(const[a,b,lab]of P.ar){const[x1,y1,x2,y2]=edge(a,b);const isOff=off.has(b)||(blk.has(a))||(DEZ[b]&&blk.has(b)&&false);h+=`<line class="pa${isOff?' off':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#dgm)"/>`;if(lab)h+=`<text class="ps" x="${(x1+x2)/2}" y="${(y1+y2)/2-10}">${lab}</text>`}
+  for(const k in P.nodes){const[x,y]=F(P.nodes[k]);h+=`<g data-x="n_${k}"><text class="pn${off.has(k)?' off':''}" x="${x}" y="${y}">${DRN[k][0]}</text>${P.sub&&DRN[k][1]?`<text class="ps" x="${x}" y="${y+30}">${wrapT(DRN[k][1],k==='thf'?40:14).map((l,i)=>`<tspan x="${x}" dy="${i?'1.15em':0}">${l}</tspan>`).join('')}</text>`:''}</g>`}
+  for(const k in P.ez){const[x,y,w]=P.ez[k];const[X,Y]=F([x,y]),b=blk.has(k),by=Object.keys(DR).find(d=>DR[d]&&DRG[d].t===k);
+   h+=`<g class="ez${b?' blk':''}" id="ez-${k}" data-x="e_${k}"><rect x="${X-w/2}" y="${Y-21}" width="${w}" height="42" rx="21"/><text x="${X}" y="${Y+1}">${port&&w<200?tspansAt(DEZ[k][0],16,X):DEZ[k][0]}</text>${b?`<g transform="translate(${X+w/2},${Y-17})"><circle r="13" fill="var(--acc)"/><path class="xw" d="M-5,-5L5,5M5,-5L-5,5"/></g><text class="brk" x="${X}" y="${Y-30}">✕ ${DRG[by].n}</text>`:''}</g>`}
+  g.innerHTML=h;for(const k in M)M[k].g.classList.toggle('fixed',!this.canDrag(k))},
+ ezAt(x,y){const P=drL();for(const k in P.ez){const[ex,ey,w]=P.ez[k],[X,Y]=F([ex,ey]);if(Math.abs(x-X)<=w/2+20&&Math.abs(y-Y)<=40)return k}return null},
+ over(x,y){const k=this.ezAt(x,y);document.querySelectorAll('.ez').forEach(e=>e.classList.toggle('over',e.id==='ez-'+k))},
+ canDrag(k){return DRG[k]&&!DR[k]},
+ async drop(o,x,y,src){const e=this.ezAt(x,y);if(!e)return false;const d=DRG[src.key];lastAct=Date.now();
+  if(e!==d.t){setStatus(d.no,true);return false}
+  busy=true;const P=drL(),[X,Y]=F(P.ez[e]);await tw(o,{x:X,y:Y,s:.6,o:0},380);o.g.remove();delete M[src.key];DR[src.key]=true;this.draw();
+  const z=$('#ez-'+e);if(z)z.animate([{opacity:.3},{opacity:1}],{duration:300,iterations:3,direction:'alternate'});setStatus(d.ok);busy=false;
+  if(DORD.every(k=>DR[k]))finish();return true},
+ next(){const k=DORD.find(k=>!DR[k]);if(!k)return null;const P=drL(),[X,Y]=F(P.ez[DRG[k].t]);return{o:M[k],t:[X,Y,1]}},
+ async show(){const r=this.next();if(!r||busy)return;await tw(r.o,{x:r.t[0],y:r.t[1]},550);if(!(await this.drop(r.o,r.t[0],r.t[1],r.o)))tw(r.o,{x:r.o.home[0],y:r.o.home[1]},300)},
+ all(){DORD.forEach(k=>DR[k]=true);render();finish();setStatus('')},
+ reset(){DORD.forEach(k=>DR[k]=false)},
+ info(g){const x=g.dataset.x,k=g.dataset.id;
+  if(DRG[k])return[DRG[k].n,DRG[k].d+(this.hints?` Next move: drop it on ${DEZ[DRG[k].t][0].toLowerCase()}.`:'')];
+  if(!x)return null;
+  if(x.startsWith('n_')){const n=x.slice(2);return[DRN[n][0]===DRN[n][1]||!DRN[n][1]||n==='thf'||n==='dhf'||n==='dna'?DRN[n][0]:`${DRN[n][0]} (${DRN[n][1]})`,DRI[n]+(drOff().has(n)?' Blocked by the drug upstream.':'')]}
+  if(x.startsWith('e_')){const e=x.slice(2),by=Object.keys(DR).find(d=>DR[d]&&DRG[d].t===e);return[DEZ[e][0],DEZ[e][1]+(by?` Blocked by ${DRG[by].n.toLowerCase().replace('5-f','5-F')}.`:'')]}
+  return null},
+ tip(g){const r=this.info(g);return r?`<b>${r[0]}</b><p>${r[1]}</p>`:''},
+ explain(g){const r=this.info(g);if(r)showDetail(r[0],r[1])}};
+function tspansAt(t,n,x){const ls=wrapT(t,n);return ls.map((l,i)=>`<tspan x="${x}" dy="${i?'1.1em':(-(ls.length-1)*.55)+'em'}">${l}</tspan>`).join('')}
+/* ===== 6. purine vs pyrimidine sorter ===== */
+const CMP=[['pb','p',0,'Adenine, guanine','Purines are adenine and guanine: shorter name, larger molecule.'],['yb','y',0,'Cytosine, thymine, uracil','Pyrimidines are cytosine, thymine and uracil: longer name, smaller molecule.'],
+ ['ps','p',1,'Two rings, 9 atoms','A six-atom ring fused to a five-atom ring: 9 atoms, 2 shared.'],['ys','y',1,'One ring, 6 atoms','A single six-atom ring.'],
+ ['po','p',2,'Ring built on the ribose','Purines: PRPP first, then 10 steps build the ring on its sugar.'],['bo','b',2,'Ribose from PRPP','Both get their ribose from ribose 5-phosphate (pentose phosphate pathway), activated as PRPP.'],['yo','y',2,'Ring built first, then put on PRPP','Pyrimidines: the ring (orotate) is made first, then added to PRPP.'],
+ ['pp','p',3,'Glycine is the precursor','Glycine is the precursor for all purines (step 2).'],['bp','b',3,'Amino groups from glutamine','Both get amino groups from glutamine.'],['yp','y',3,'Aspartate is the precursor','Aspartate is the precursor for all pyrimidines (step 2 of 5).'],
+ ['pf','p',4,'First product: IMP','IMP (inosinate) → AMP and GMP.'],['yf','y',4,'First product: UMP','UMP → UDP → UTP → CTP, and UMP → dUMP → TMP.'],
+ ['pr','p',5,'Feedback: AMP and GMP','AMP and GMP inhibit IMP synthesis.'],['br','b',5,'Controlled by PRPP supply','PRPP control affects both purine and pyrimidine synthesis.'],['yr','y',5,'Feedback: UMP','UMP adds negative feedback.'],
+ ['px','p',6,'Tetrahydrofolate gives ring carbons','Tetrahydrofolate gives the carbons of the purine ring. Blocking tetrahydrofolate formation blocks purine synthesis.'],['yx','y',6,'Uses carbamoyl phosphate synthetase II','Carbamoyl phosphate synthetase II (cytosol) makes carbamoyl phosphate from glutamine, CO₂ and 2 ATP. Purines don\'t use it.']];
+const CMR=['Bases','Ring','Ring order','Precursor','First product','Regulation','Special'],CMC={p:'Purines',b:'Both',y:'Pyrimidines'};
+const CS={};const CORD=['pb','yb','ps','ys','po','yo','bo','pp','yp','bp','pf','yf','pr','yr','br','px','yx'];
+const CML={L:{FW:1100,FH:684,tray:i=>[90+(i%2)*162,42+Math.floor(i/2)*75],tw:154,th:66,tn:15,lab:[340,110],cols:{p:[456,206],b:[667,206],y:[878,214]},y0:8,hh:40,rh:89,cw:196,chh:78,cn:20,fs:16.5},
+ P:{FW:500,FH:905,tray:i=>[85+(i%3)*165,34+Math.floor(i/3)*58],tw:156,th:52,tn:19,lab:null,cols:{p:[6,160],b:[170,160],y:[334,160]},y0:366,hh:34,rh:71,cw:152,chh:64,cn:19,fs:14}};
+const cmL=()=>CML[sv.clientWidth<639?'P':'L'];
+const cmById=id=>CMP.find(c=>c[0]===id);
+BD.cmp={hints:false,
+ render(){const P=cmL();port=P===CML.P;let h=boardFrame(P.FW,P.FH);
+  for(const c of['p','b','y']){const[x,w]=P.cols[c],[X,Y]=F([x,P.y0]);h+=`<g class="col ${c}" id="col-${c}"><rect x="${X}" y="${Y}" width="${w}" height="${P.hh+P.rh*7+8}" rx="14"/><text class="th" x="${X+w/2}" y="${Y+26}">${CMC[c]}</text></g>`}
+  for(let r=0;r<7;r++){const y=F([0,P.y0+P.hh+r*P.rh])[1];if(r)h+=`<line class="rowl" x1="${F([P.lab?P.lab[0]:6,0])[0]}" y1="${y}" x2="${F([P.FW-6,0])[0]}" y2="${y}"/>`;if(P.lab){const[x]=F([P.lab[0],0]);h+=`<text class="rl" x="${x}" y="${y+P.rh/2+5}">${CMR[r]}</text>`}}
+  h+='<g id="mols"></g><g id="toks"></g>';sv.innerHTML=h;M={};
+  CORD.forEach((id,i)=>{const c=cmById(id);if(CS[id])this.place(id,true);else{const[x,y]=F(P.tray(i));this.chip(id,x,y,'n',P.tw,P.th,P.tn,P.fs)}});
+  boardEnd(this)},
+ chip(id,x,y,cls,w,hh,n,fs){const c=cmById(id),g=document.createElementNS(NS,'g');g.setAttribute('class','cc '+cls+(cls!=='n'?' in':''));g.dataset.id=cls==='n'?id:'in_'+id;if(cls!=='n')g.dataset.x=id;
+  g.innerHTML=`<rect x="${-w/2}" y="${-hh/2}" width="${w}" height="${hh}" rx="12"/><text style="font-size:${cls==='n'?fs-1.5:fs}px">${tspans(c[3],n)}</text>`;$('#mols').appendChild(g);const o={id,key:g.dataset.id,g,x,y,s:1,hs:1,o:1,home:[x,y]};apply(o);M[o.key]=o;return o},
+ cell(id){const P=cmL(),c=cmById(id),[x,w]=P.cols[c[1]];return F([x+w/2,P.y0+P.hh+c[2]*P.rh+P.rh/2])},
+ place(id){const P=cmL(),c=cmById(id),[x,y]=this.cell(id);return this.chip(id,x,y,c[1],P.cw,P.chh,P.cn,P.fs)},
+ colAt(x,y){const P=cmL();for(const c of['p','b','y']){const[cx,w]=P.cols[c],[X,Y]=F([cx,P.y0]);if(x>=X&&x<=X+w&&y>=Y&&y<=Y+P.hh+P.rh*7+8)return c}return null},
+ over(x,y){const k=this.colAt(x,y);document.querySelectorAll('.col').forEach(e=>e.classList.toggle('over',e.id==='col-'+k))},
+ canDrag(k){return!!cmById(k)&&!CS[k]},
+ async drop(o,x,y,src){const k=this.colAt(x,y);if(!k)return false;const c=cmById(src.key);lastAct=Date.now();
+  if(c[1]!==k){setStatus(`${c[4]} So it belongs under ${CMC[c[1]]}.`.replace('Both.','Both.'),true);return false}
+  busy=true;const[X,Y]=this.cell(c[0]);await tw(o,{x:X,y:Y},350);o.g.remove();delete M[c[0]];CS[c[0]]=1;const n=this.place(c[0]);n.g.animate([{opacity:.4},{opacity:1}],{duration:400});
+  setStatus(c[4]);busy=false;if(CORD.every(i=>CS[i]))finish();return true},
+ next(){const id=CORD.find(i=>!CS[i]);if(!id)return null;const[X,Y]=this.cell(id);return{o:M[id],t:[X,Y,1]}},
+ async show(){const r=this.next();if(!r||busy)return;await tw(r.o,{x:r.t[0],y:r.t[1]},500);await this.drop(r.o,r.t[0],r.t[1],r.o)},
+ all(){CORD.forEach(i=>CS[i]=1);render();finish();setStatus('')},
+ reset(){CORD.forEach(i=>delete CS[i])},
+ info(g){const x=g.dataset.x;if(!x)return null;const c=cmById(x);return c?[c[3],c[4]]:null},
+ tip(g){if(!g.dataset.x)return '';const r=this.info(g);return r?`<b>${r[0]}</b><p>${r[1]}</p>`:''},
+ explain(g){const r=this.info(g);if(r)showDetail(r[0],r[1]);else if(g.dataset.id&&cmById(g.dataset.id))setStatus('Drag it into Purines, Both or Pyrimidines.')}};
+/* ---------- start ---------- */
+let pw=null;new ResizeObserver(()=>{const w=sv.clientWidth<639;if(pw!==null&&w!==pw)render();pw=w}).observe(sv);
+const h0=/^#step-(\d+)$/.exec(location.hash);si=h0?Math.max(0,Math.min(STEPS.length,+h0[1])-1):0;render();vb=[cam[0]-200,cam[1]-120,cam[2]+400,cam[3]+240];camTick();
+window.__lab7={STEPS,done,go:i=>go(i),st:()=>si,fast:v=>FAST=v,busy:()=>busy};
+}
+</script>
+</body>
+</html>

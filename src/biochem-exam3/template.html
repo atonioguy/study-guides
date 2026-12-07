@@ -16,7 +16,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .brand{font-weight:600;font-size:15px;margin-right:auto}
 .brand span{font-weight:400;color:var(--mut)}
 nav{display:flex;gap:2px;flex-wrap:wrap}
-#labhost{max-width:1320px;margin:0 auto;padding:6px 0 24px}#labf{display:block;width:100%;height:900px;border:0;background:transparent}body[data-tab=lab] main{display:none}body[data-tab=lab] #aa-chart-toggle{display:none}
+#labhost{max-width:1320px;margin:0 auto;padding:6px 0 24px}#labf{display:block;width:100%;height:900px;border:0;background:transparent}body[data-tab=lab] main{display:none}body[data-tab=lab] #aa-chart-toggle{display:none}#lab7host{max-width:1320px;margin:0 auto;padding:6px 0 24px}#lab7f{display:block;width:100%;height:900px;border:0;background:transparent}body[data-tab=lab7] main{display:none}body[data-tab=lab7] #aa-chart-toggle{display:none}
 nav button{font:inherit;font-size:15px;background:none;border:0;padding:7px 10px;border-radius:6px;color:var(--mut);cursor:pointer}
 nav button.on{color:var(--fg);background:var(--soft);font-weight:600}
 /* reserve the bold width so the active tab doesn't widen and push its neighbours */
@@ -381,11 +381,11 @@ footer{padding-bottom:64px}
 <header><div class="hin">
 <div class="brand">BMSC 3401 · Exam 3 <span id="modlist"></span></div>
 <nav id="nav">
-<button data-t="mock" data-l="Mock exam">Mock exam</button><button data-t="practice" data-l="Practice">Practice</button><button data-t="sheet" data-l="Study guide">Study guide</button><button data-t="lab" data-l="M6 visualizer">M6 visualizer</button>
+<button data-t="mock" data-l="Mock exam">Mock exam</button><button data-t="practice" data-l="Practice">Practice</button><button data-t="sheet" data-l="Study guide">Study guide</button><button data-t="lab" data-l="M6 visualizer">M6 visualizer</button><button data-t="lab7" data-l="M7 visualizer">M7 visualizer</button>
 </nav>
 <button id="thm" class="thm" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="knob"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button></div></header>
 <main id="main"></main>
-<div id="labhost" hidden><iframe id="labf" title="M6 visualizer: interactive amino acid metabolism"></iframe></div>
+<div id="labhost" hidden><iframe id="labf" title="M6 visualizer: interactive amino acid metabolism"></iframe></div><div id="lab7host" hidden><iframe id="lab7f" title="M7 visualizer: interactive nucleotide metabolism"></iframe></div>
 <footer>__VERSION__ · Progress is saved in this browser. <button class="btn link" id="reset">Reset progress</button></footer>
 <button id="aa-chart-toggle" class="btn" type="button" aria-controls="aa-chart" aria-expanded="false">Amino acid chart</button>
 <section class="aa-chart-panel" id="aa-chart" role="dialog" aria-labelledby="aa-chart-title" hidden>
@@ -1761,6 +1761,13 @@ tabs.lab={cleanup(){document.getElementById("labhost").hidden=true;},render(){co
     new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
     const vh=()=>{d.documentElement.style.setProperty("--avail",(innerHeight-document.querySelector("header").offsetHeight-14)+"px");try{f.contentWindow.dispatchEvent(new Event("resize"))}catch(e){}};vh();addEventListener("resize",vh);const fit=()=>{f.style.height=Math.max(400,d.body.offsetHeight)+"px";};new ResizeObserver(fit).observe(d.body);fit();});
   f.srcdoc=LAB_SRC.replace('<html lang="en">','<html lang="en" data-theme="'+(document.documentElement.dataset.theme||"light")+'">');}};
+/* M7 visualizer: src/biochem-exam3/lab7.html, inlined by build.py as LAB7_SRC. Same iframe host contract as the M6 tab. */
+tabs.lab7={cleanup(){document.getElementById("lab7host").hidden=true;},render(){const host=document.getElementById("lab7host"),f=document.getElementById("lab7f");host.hidden=false;
+  if(f.dataset.on)return;f.dataset.on="1";
+  f.addEventListener("load",()=>{const d=f.contentDocument;if(!d)return;const sync=()=>{d.documentElement.dataset.theme=document.documentElement.dataset.theme||"light";};sync();
+    new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+    const vh=()=>{d.documentElement.style.setProperty("--avail",(innerHeight-document.querySelector("header").offsetHeight-14)+"px");try{f.contentWindow.dispatchEvent(new Event("resize"))}catch(e){}};vh();addEventListener("resize",vh);const fit=()=>{f.style.height=Math.max(400,d.body.offsetHeight)+"px";};new ResizeObserver(fit).observe(d.body);fit();});
+  f.srcdoc=LAB7_SRC.replace('<html lang="en">','<html lang="en" data-theme="'+(document.documentElement.dataset.theme||"light")+'">');}};
 tabs.sheet={cleanup(){if(io){io.disconnect();io=null;}},
 park(){if(!main.querySelector(".gwrap")||!SHEET)return;const sd=main.querySelector(".gside");SHEET.sideY=sd?sd.scrollTop:0;const f=document.createDocumentFragment();while(main.firstChild)f.append(main.firstChild);SHEET.frag=f;},
 render(){
