@@ -456,7 +456,7 @@ const ENM={pyr:'pyruvate',oaa:'oxaloacetate',fum:'fumarate',succ:'succinyl CoA',
 const BIN={g:'Glucogenic only',b:'Both',k:'Ketogenic only'};
 const DGN={pyr:[120,250,'Pyruvate'],acoa:[320,230,'Acetyl CoA'],aacoa:[490,230,'Acetoacetyl CoA'],oaa:[167,418,'Oxaloacetate'],cit:[352,332,'Citrate'],akg:[407,483,'α-Ketoglutarate'],succ:[290,565,'Succinyl CoA'],fum:[194,520,'Fumarate'],glc:[52,330,'Glucose'],kb:[490,330,'Ketone bodies']};
 const DGS={pyr:[120,212,0,-23],acoa:[320,192,0,-23],aacoa:[490,192,0,-23],oaa:[62,420,0,23],fum:[78,520,0,23],succ:[290,603,0,23],akg:[515,470,0,23]};
-let sorted2={},SO=null;
+let sorted2={},SO=null,sortHints=false;
 function sortLayout(){port=sv.clientWidth<639;return port?{FW:500,FH:905,chip:i=>[62+(i%4)*125,26+Math.floor(i/4)*37],cw:116,ch:30,fs:13,
   bins:{g:[8,214,158,66],b:[171,214,158,66],k:[334,214,158,66]},dg:[0,300,.86],list:0}
  :{FW:1100,FH:684,chip:i=>[90+(i%2)*160,40+Math.floor(i/2)*63],cw:148,ch:40,fs:15,bins:{g:[345,10,165,214],b:[345,234,165,214],k:[345,458,165,216]},dg:[525,0,1],list:1}}
@@ -476,7 +476,7 @@ function renderSort(){const s=st();SO=sortLayout();LY={FW:SO.FW,FH:SO.FH};O=[0,1
  sv.innerHTML=h;
  AAS.forEach((id,i)=>{if(sorted2[id])return;const[x,y]=F(SO.chip(i));const g=document.createElementNS(NS,'g');g.setAttribute('class','mol chip');g.dataset.id='c_'+id;g.dataset.m=id;g.innerHTML=chipSVG(id,'n',SO.cw,SO.ch,SO.fs);$('#mols').appendChild(g);const o={id,key:'c_'+id,g,x,y,s:1,hs:1,o:1,home:[x,y]};apply(o);M['c_'+id]=o});
  for(const id of AAS)if(sorted2[id])fillSort(id,true);
- head(s);aal();$('#hints').checked=hintsOn;sortStatus();lastAct=Date.now()}
+ head(s);aal();$('#hints').checked=sortHints;sortStatus();lastAct=Date.now()}
 function sortStatus(m){const n=Object.keys(sorted2).length;setStatus(n===20?(m||'All 20 sorted. The diagram shows where each one enters.'):(m?m+' ':'')+`(${n} of 20 sorted)`);
  for(const k of['g','b','k']){const e=$('#bc-'+k);if(e)e.textContent=`${AAS.filter(a=>sorted2[a]&&CAT(a)===k).length} of ${AAS.filter(a=>CAT(a)===k).length}`}}
 function binAt(x,y){for(const k of['g','b','k']){const[bx,by,w,h]=SO.bins[k],[X,Y]=F([bx,by]);if(x>=X&&x<=X+w&&y>=Y&&y<=Y+h)return k}return null}
@@ -597,8 +597,8 @@ async function advance(){const s=st(),n=si+1,N=STEPS[n],my=gen;{const ly=layout(
 /* ---------- hints ---------- */
 function nextPiece(){const s=st();if(s.sort)return Object.keys(s.sort).find(k=>!sorted[k]);return s.need.find(id=>!slots.some(q=>q.id===id))}
 function targetOf(id){const s=st();if(s.sort){const k=Object.values(sorted).filter(v=>v===s.sort[id]).length;return[...F(LY.stack(LY.bins[s.sort[id]],k)),LY.ss]}const q=slots.find(q=>q.t===typeOf(id)&&!q.id);return q?[q.x,q.y,typeOf(id)==='s'?.8:1]:null}
-async function ghost(){if(busy||ghostOn||drag||ov||(!st().syn&&!hintsOn))return;let o,t;
- if(st().sort2){const id=sortNext();if(!id)return;o=M['c_'+id];const k=CAT(id),[bx,by,w,h]=SO.bins[k],q=F([bx+w/2,by+h/2]);t=[q[0],q[1],.7]}
+async function ghost(){if(busy||ghostOn||drag||ov||(!st().syn&&!st().sort2&&!hintsOn))return;let o,t;
+ if(st().sort2){const id=sortNext();if(!id||!sortHints)return;o=M['c_'+id];const k=CAT(id),[bx,by,w,h]=SO.bins[k],q=F([bx+w/2,by+h/2]);t=[q[0],q[1],.7]}
  else if(st().syn){const r=selAA?planFor(selAA):(synHints?synNext():null);if(!r)return;o=synSrc(r.p.find(p=>synSrc(p)));const tg=M['n_'+r.t]||M['b_'+r.t];const q=tg?[tg.x,tg.y]:qp(r.t);t=[q[0],q[1],o.s]}
  else{const id=nextPiece();if(!id)return;o=M[id];t=targetOf(id)}if(!o||!t)return;
  const g=o.g.cloneNode(true);g.style.pointerEvents='none';g.classList.remove('mol');$('#toks').appendChild(g);const q={g,x:o.x,y:o.y,s:o.s,o:0};ghostOn=q;apply(q);
@@ -615,7 +615,7 @@ $('#mapbtn').onclick=()=>{ov=!ov;ghostKill();$('#mapbtn').setAttribute('aria-pre
  ['#cards','#mols','#toks'].forEach(q=>{const e=$(q);if(e)e.style.opacity=ov?0:1});
  setStatus(ov?'The whole map. Tap any enzyme to go to its step.':st().goal)};
 const go=(i,hand)=>{if(i<0||i>=STEPS.length)return;if(!hand)parked={};si=i;render(hand||{});try{history.replaceState(null,'','#step-'+(i+1))}catch(_){}};
-$('#hints').checked=hintsOn;$('#hints').onchange=e=>{ghostKill();if(st().syn){synHints=e.target.checked;return}hintsOn=e.target.checked;try{localStorage.setItem('bmsc3401-exam3-labhints',hintsOn?'1':'0')}catch(_){}};
+$('#hints').checked=hintsOn;$('#hints').onchange=e=>{ghostKill();if(st().syn){synHints=e.target.checked;return}if(st().sort2){sortHints=e.target.checked;return}hintsOn=e.target.checked;try{localStorage.setItem('bmsc3401-exam3-labhints',hintsOn?'1':'0')}catch(_){}};
 $('#aal').onclick=e=>{const b=e.target.closest('button');if(b&&!busy)pickAA(b.dataset.aa)};
 $('#prev').onclick=()=>go(si-1);$('#next').onclick=()=>go(si+1);
 $('#rail').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
