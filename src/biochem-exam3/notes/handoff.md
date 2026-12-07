@@ -212,3 +212,6 @@ Antonio: the longest option was too often the right one, and right answers read 
 
 ## v1.13 (Dec 6)
 - Sort step: "Watch why" button (also "Watch the carbons" in the detail card of any ketogenic or "both" amino acid) opens an overlay (`#why`, `playWhy()`) that counts carbons as dots on two citric acid cycles: acetyl CoA (2 C) joins oxaloacetate, two CO2 leave, net 0 oxaloacetate; glutamate's α-ketoglutarate (5 C) loses one CO2 and becomes a second oxaloacetate that leaves for glucose. `whyGen` cancels a running play; leaving the step closes it.
+
+## v1.14 (Dec 6)
+- No more auto-advance. `finish()` stops on the finished frame; the key points card gets a "Next: <step> →" button (`#nextb`). It plays the product hand-off (`advance()`) right after finishing a map step, otherwise jumps with `go(si+1)`. On the following step the previous step's key points stay but are greyed (`.res.prev`) and labelled "Previous step: …".

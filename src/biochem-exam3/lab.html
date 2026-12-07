@@ -125,6 +125,10 @@ dl.det{margin:4px 0 0}dl.det dt{font-size:12.5px;font-weight:700;color:var(--mut
 .res{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px 28px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
 @media(max-width:800px){.res{grid-template-columns:minmax(0,1fr)}}
 .res[hidden]{display:none}
+.res.prev{opacity:.42;filter:grayscale(1);border-style:dashed}.res.prev #lr{font-style:italic}
+.nextrow{grid-column:1/-1;display:flex;justify-content:flex-end}.nextrow[hidden]{display:none}
+#nextb{min-height:42px;padding:0 18px;font-weight:700;border-radius:10px;background:var(--acc,#7a1f3d);color:#fff;border:0;cursor:pointer}
+#nextb:hover{filter:brightness(1.1)}
 .lr{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--mute)}
 .eq{font-size:clamp(17px,2vw,20px);font-weight:700;margin:0}
 .facts{margin:0;padding-left:1.2em}.facts li{margin:0 0 6px}
@@ -209,7 +213,7 @@ dl.det{margin:4px 0 0}dl.det dt{font-size:12.5px;font-weight:700;color:var(--mut
     <div class="tools2"><button id="show">Show me</button><button id="showall" hidden>Show all</button><button id="whybtn" hidden>Watch why</button><button id="reset">Reset</button><button id="hints" aria-pressed="true">Hints</button></div>
     <div class="aal" id="aal" hidden></div>
     <section class="card2 msg" id="msgbox" hidden aria-live="polite"><p class="mt" id="msgh"></p><p id="status"></p><dl class="det" id="detail"></dl></section>
-    <section class="card2 kp" id="res" hidden><h3 id="lr">Key points</h3><p class="eq" id="eq"></p><ul class="facts" id="facts"></ul></section>
+    <section class="card2 kp" id="res" hidden><h3 id="lr">Key points</h3><p class="eq" id="eq"></p><ul class="facts" id="facts"></ul><div class="nextrow" id="nextrow" hidden><button class="pri" id="nextb"></button></div></section>
   </aside>
 </div></main>
 
@@ -407,7 +411,8 @@ function setStatus(t,bad){$('#msgh').textContent='';$('#detail').innerHTML='';co
 function showDetail(title,text,rows){$('#msgh').textContent=title;const s=$('#status');s.textContent=text||'';s.classList.remove('bad');$('#detail').innerHTML=(rows||[]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');$('#msgbox').hidden=false}
 let kpPrev=-1;
 function showKP(){const i=done.has(si)?si:(kpPrev===si-1&&done.has(kpPrev)?kpPrev:-1),r=$('#res');if(i<0){r.hidden=true;return}const s=STEPS[i];
- $('#lr').textContent=i===si?'Key points':'Just finished: '+s.t;$('#eq').textContent=s.eq;$('#facts').innerHTML=s.facts.map(f=>`<li>${f}</li>`).join('');r.hidden=false}
+ const cur=i===si;r.classList.toggle('prev',!cur);$('#lr').textContent=cur?'Key points':'Previous step: '+s.t;
+ const nr=$('#nextrow');nr.hidden=!(cur&&si<STEPS.length-1);if(!nr.hidden)$('#nextb').textContent='Next: '+STEPS[si+1].t+' →';$('#eq').textContent=s.eq;$('#facts').innerHTML=s.facts.map(f=>`<li>${f}</li>`).join('');r.hidden=false}
 const apply=o=>{o.g.setAttribute('transform',`translate(${o.x.toFixed(1)},${o.y.toFixed(1)}) scale(${o.s.toFixed(3)})`);o.g.style.opacity=o.o};
 const ease=u=>u<.5?2*u*u:1-((-2*u+2)**2)/2;
 let FAST=false,resFor=-1,resSel=0;
@@ -731,7 +736,10 @@ async function react(){const s=st(),my=gen;busy=true;setStatus('Reacting…');co
  finish()}
 function finish(){const s=st();busy=true;done.add(si);head(st());
  kpPrev=si;showKP();
- if(si<STEPS.length-1){setStatus(`Done. Moving on to: ${STEPS[si+1].t}…`);const my=gen;auto=setTimeout(()=>{if(gen===my)advance()},2600)}else setStatus('Done. That\'s every step.')}
+ justDone=si;setStatus(si<STEPS.length-1?'Done. Read the key points, then go to the next step when you\'re ready.':'Done. That\'s every step.')}
+let justDone=-1;
+$('#nextb').onclick=()=>{if(si>=STEPS.length-1)return;ghostKill();hideTip();const s=st(),N=STEPS[si+1];
+ if(justDone===si&&!s.syn&&!s.sort2&&!N.syn&&!N.sort2){justDone=-1;advance()}else{justDone=-1;go(si+1)}};
 async function advance(){const s=st(),n=si+1,N=STEPS[n],my=gen;{const ly=layout((N.sort?Object.keys(N.sort):N.need||[]).length,!!N.sort),o=frameO(N,ly);cam=[o[0],o[1],ly.FW,ly.FH]}
  const cur=s.stn&&$('#stn-'+s.stn),nx=N.stn&&$('#stn-'+N.stn);if(cur&&N.stn!==s.stn)cur.classList.add('dim');if(nx)nx.classList.remove('dim');
  ['#cards','#slotg'].forEach(q=>{const e=$(q);if(e)e.style.opacity=0});
