@@ -1759,7 +1759,7 @@ tabs.lab={cleanup(){document.getElementById("labhost").hidden=true;},render(){co
   if(f.dataset.on)return;f.dataset.on="1";
   f.addEventListener("load",()=>{const d=f.contentDocument;if(!d)return;const sync=()=>{d.documentElement.dataset.theme=document.documentElement.dataset.theme||"light";};sync();
     new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-    const fit=()=>{f.style.height=Math.max(400,d.body.offsetHeight)+"px";};new ResizeObserver(fit).observe(d.body);fit();});
+    const vh=()=>d.documentElement.style.setProperty("--vh",innerHeight+"px");vh();addEventListener("resize",vh);const fit=()=>{f.style.height=Math.max(400,d.body.offsetHeight)+"px";};new ResizeObserver(fit).observe(d.body);fit();});
   f.srcdoc=LAB_SRC.replace('<html lang="en">','<html lang="en" data-theme="'+(document.documentElement.dataset.theme||"light")+'">');}};
 tabs.sheet={cleanup(){if(io){io.disconnect();io=null;}},
 park(){if(!main.querySelector(".gwrap")||!SHEET)return;const sd=main.querySelector(".gside");SHEET.sideY=sd?sd.scrollTop:0;const f=document.createDocumentFragment();while(main.firstChild)f.append(main.firstChild);SHEET.frag=f;},
