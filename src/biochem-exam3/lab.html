@@ -672,7 +672,8 @@ $('#side').addEventListener('click',e=>{if(e.target.closest('[data-why]'))playWh
 const sortNext=()=>AAS.find(a=>!sorted2[a]);
 const canDrag=(id,key)=>(key.startsWith('pc_')||(key.startsWith('b_')&&(id==='glu'||id==='gln')))&&REC.some(r=>r.p.includes(key.startsWith('pc_')?key.slice(3):id)&&!built.has(r.out));
 function updDrag(){for(const k in M){const o=M[k];if(!o||!o.g||!st().syn)continue;o.g.classList.toggle('fixed',!canDrag(o.id,k))}}
-const synNext=()=>REC.find(r=>!built.has(r.out)&&r.p.some(p=>synSrc(p))&&(PRE.includes(r.t)||built.has(r.t)||r.t===r.out));
+const SORD=['glu','gln','ala','asp','asn','ser','gly','cys','pro','arg','tyr'];
+const synNext=()=>SORD.map(o=>REC.find(r=>r.out===o)).find(r=>!built.has(r.out)&&r.p.some(p=>synSrc(p))&&(PRE.includes(r.t)||built.has(r.t)||r.t===r.out));
 /* ---------- tooltips ---------- */
 function explain(g){if(g.dataset.aa){const id=g.dataset.aa,c=CAT(id),e=ENT[id].map(x=>ENM[x]).join(', ');
   const at=g.dataset.at;showDetail(NAME[id],`${BIN[c]}. Carbons enter at ${e}.`,[...(at&&ENM[at]?[['At '+ENM[at],ATX(id,at)]]:[]),['Why',c==='b'?BOTH(id)+' Only the glucogenic pieces add a new oxaloacetate.':c==='g'?'Every piece can become a new oxaloacetate, so it can make glucose.':'It only reaches acetyl CoA / acetoacetyl CoA, which can\'t make net glucose: ketone bodies or fat only.']]);if(c!=='g')$('#status').insertAdjacentHTML('beforeend',SEEWHY);return}

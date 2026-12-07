@@ -235,3 +235,6 @@ Antonio: the longest option was too often the right one, and right answers read 
 
 ## v1.18 (Dec 7)
 - Sorter: category boxes (`.bin2`) no longer have tooltips; only the sorted amino acids inside them do.
+
+## v1.19 (Dec 7)
+- Build: Show me (with nothing selected) follows `SORD`: glutamate, glutamine, alanine, aspartate, asparagine, serine, glycine, cysteine, proline, arginine, tyrosine.
