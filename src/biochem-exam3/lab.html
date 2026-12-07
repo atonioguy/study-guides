@@ -111,6 +111,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .chp{stroke-width:2}.chp.n{fill:var(--card);stroke:var(--ink)}.chp.cg{fill:#ffe6a6;stroke:#b7791f}.chp.ck{fill:#e6dcff;stroke:#6d28d9}.chp.cb{fill:url(#bg2);stroke:#7a4b8a}
 .chpt{font:600 15px Inter,sans-serif;fill:#161012;text-anchor:middle;dominant-baseline:central}.chp.n+.chpt{fill:var(--ink)}
 .chip{cursor:grab}
+.dgc,.bli{cursor:help}
 .bin2 rect{stroke-width:3;stroke-dasharray:8 6}.bin2.over rect{stroke-dasharray:none}
 .bin2.c-g rect{fill:light-dark(#fff6dc,#2a1f08);stroke:#b7791f}.bin2.c-k rect{fill:light-dark(#f2ecff,#1f1633);stroke:#6d28d9}.bin2.c-b rect{fill:light-dark(#f7f0f7,#241a24);stroke:#7a4b8a}
 .bt{font:800 15px Archivo,Inter,sans-serif;fill:var(--ink);text-anchor:middle}.bc{font:600 13px Inter,sans-serif;fill:var(--mute);text-anchor:middle}.bli{font:600 13px Inter,sans-serif;fill:var(--ink);text-anchor:middle}
@@ -136,7 +137,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
   <div class="head"><h2><span id="title"></span><span class="where" id="where"></span></h2><div class="nav"><button id="prev">◀ Back</button><button id="next">Skip ▶</button></div></div>
   <div class="aal" id="aal" hidden></div>
   <div class="stagebox"><div class="tip" id="tip" hidden></div><svg id="sv" viewBox="0 0 1100 684" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Body map with enzyme stations"></svg></div>
-  <div class="under"><div class="status" id="status" aria-live="polite"></div><div class="tools"><label class="hint"><input type="checkbox" id="hints" checked> Hints</label><button id="mapbtn" aria-pressed="false">Map</button><button id="show">Show me</button><button id="reset">Reset</button></div></div>
+  <div class="under"><div class="status" id="status" aria-live="polite"></div><div class="tools"><label class="hint"><input type="checkbox" id="hints" checked> Hints</label><button id="mapbtn" aria-pressed="false">Map</button><button id="show">Show me</button><button id="showall" hidden>Show all</button><button id="reset">Reset</button></div></div>
   <section class="res" id="res" hidden><div><p class="lr">Last reaction</p><p class="eq" id="eq"></p></div><ul class="facts" id="facts"></ul></section>
 </main>
 
@@ -332,10 +333,11 @@ const F=(p)=>[O[0]+p[0],O[1]+p[1]];
 function setStatus(t,bad){const s=$('#status');s.textContent=t;s.classList.toggle('bad',!!bad)}
 const apply=o=>{o.g.setAttribute('transform',`translate(${o.x.toFixed(1)},${o.y.toFixed(1)}) scale(${o.s.toFixed(3)})`);o.g.style.opacity=o.o};
 const ease=u=>u<.5?2*u*u:1-((-2*u+2)**2)/2;
-function tw(o,to,ms,fn){const f={};for(const k in to)f[k]=o[k];const t0=performance.now();return new Promise(r=>{const step=now=>{let u=Math.min(1,(now-t0)/ms),e=ease(u);for(const k in to)o[k]=f[k]+(to[k]-f[k])*e;fn?fn(o,e):apply(o);u<1?requestAnimationFrame(step):r()};requestAnimationFrame(step)})}
+let FAST=false;
+function tw(o,to,ms,fn){if(FAST)ms*=.3;const f={};for(const k in to)f[k]=o[k];const t0=performance.now();return new Promise(r=>{const step=now=>{let u=Math.min(1,(now-t0)/ms),e=ease(u);for(const k in to)o[k]=f[k]+(to[k]-f[k])*e;fn?fn(o,e):apply(o);u<1?requestAnimationFrame(step):r()};requestAnimationFrame(step)})}
 function along(o,pts,ms,to){if(!pts.length)return tw(o,{s:to&&to.s!=null?to.s:o.s},250);const P=[[o.x,o.y],...pts];const seg=[];let tot=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);seg.push(d);tot+=d}const s0=o.s,o0=o.o;
  return tw(o,{u:1},ms,(o,e)=>{let d=e*tot,i=0;while(i<seg.length-1&&d>seg[i]){d-=seg[i];i++}const r=seg[i]?Math.min(1,d/seg[i]):1;o.x=P[i][0]+(P[i+1][0]-P[i][0])*r;o.y=P[i][1]+(P[i+1][1]-P[i][1])*r;if(to){if(to.s!=null)o.s=s0+(to.s-s0)*e;if(to.o!=null)o.o=o0+(to.o-o0)*e}apply(o)})}
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const wait=ms=>new Promise(r=>setTimeout(r,FAST?ms*.3:ms));
 function mk(id,x,y,hl,cls='mol',key=id){const d=molSVG(id,hl);const g=document.createElementNS(NS,'g');g.setAttribute('class',cls);g.dataset.id=key;g.dataset.m=id;g.innerHTML=d.h;$('#mols').appendChild(g);const o={id,key,g,x,y,s:1,hs:1,o:1,home:[x,y],at:d.at,slot:-1,u:0};apply(o);return o}
 let gen=0;
 function render(hand={}){const s=st(),my=++gen;clearTimeout(auto);busy=false;sorted={};M={};ghostKill();hideTip();ov=false;$('#mapbtn').setAttribute('aria-pressed','false');
@@ -429,7 +431,7 @@ async function synBuild(r,src){busy=true;const tgt=M['n_'+r.t]||M['b_'+r.t],par=
  await tw(o,{x,y,s:Q.sc,o:1},850);o.hs=Q.sc;M['b_'+r.out]=o;built.add(r.out);addLin(r.out);
  o.g.querySelectorAll('.hl').forEach(h=>h.animate([{opacity:.3},{opacity:1}],{duration:400,iterations:4,direction:'alternate'}));
  busy=false;lastAct=Date.now();if(selAA&&built.has(selAA)){synStatus(r.e+' Pick another amino acid above.');selAA=null}else if(selAA)synStatus(r.e+' Next: '+planText(selAA));else synStatus(r.e);aal();markSel();
- if(built.size===OUT.length){done.add(si);$('#rail').querySelector(`[data-i="${si}"]`).classList.add('ok');const s=st();$('#eq').textContent=s.eq;$('#facts').innerHTML=s.facts.map(f=>`<li>${f}</li>`).join('');$('#res').hidden=false;synStatus('All 11 built. Hover any of them to review where it came from.')}}
+ if(built.size===OUT.length){done.add(si);$('#rail').querySelector(`[data-i="${si}"]`).classList.add('ok');const s=st();$('#eq').textContent=s.eq;$('#facts').innerHTML=s.facts.map(f=>`<li>${f}</li>`).join('');$('#res').hidden=false;synStatus('All 11 built. Tap or hover any of them to see how it was made.')}}
 let synHints=false,selAA=null;
 const AAG=[['Glycolysis',['ser','gly','cys','tyr','ala']],['Citric acid cycle',['asp','asn','glu','gln','pro','arg']]];
 function planFor(aa,d=0){if(!aa||built.has(aa)||d>5)return null;const r=REC.find(q=>q.out===aa);
@@ -440,7 +442,7 @@ function planText(aa){const r=planFor(aa);if(!r)return`${NAME[aa]} is built.`;co
  const sn=src==='don'?'the glutamate amine donor':src==='glu'?'your built glutamate':src==='gln'?'your built glutamine':NAME[src];
  const tn=r.t===r.out?`the ringed empty spot`:NAME[r.t];
  const lc=x=>x.charAt(0).toLowerCase()+x.slice(1);return(r.out!==aa?`${NAME[aa]} needs ${lc(NAME[r.out])} first. Drag`:`${NAME[aa]}: drag`)+` ${sn} onto ${r.t===r.out?tn:lc(tn)}.`}
-function aal(){const el=$('#aal'),s=st();el.hidden=!s.syn;document.body.classList.toggle('syn',!!s.syn);if(!s.syn)return;
+function aal(){const el=$('#aal'),s=st();$('#showall').hidden=!(s.syn||s.sort2);el.hidden=!s.syn;document.body.classList.toggle('syn',!!s.syn);if(!s.syn)return;
  el.innerHTML=AAG.map(([g,ids])=>`<span class="g">${g}</span>`+ids.map(id=>`<button data-aa="${id}" class="${built.has(id)?'b':''}" aria-pressed="${selAA===id}">${NAME[id]}</button>`).join('')).join('')}
 function markSel(){const g=$('#mark');if(!g)return;g.innerHTML='';const r=planFor(selAA);if(!r)return;const tg=M['n_'+r.t]||M['b_'+r.t],q=tg?[tg.x,tg.y]:qp(r.t);
  g.innerHTML=`<circle class="mark" cx="${q[0]}" cy="${q[1]}" r="${port?46:58}"/>`}
@@ -481,10 +483,10 @@ function sortStatus(m){const n=Object.keys(sorted2).length;setStatus(n===20?(m||
  for(const k of['g','b','k']){const e=$('#bc-'+k);if(e)e.textContent=`${AAS.filter(a=>sorted2[a]&&CAT(a)===k).length} of ${AAS.filter(a=>CAT(a)===k).length}`}}
 function binAt(x,y){for(const k of['g','b','k']){const[bx,by,w,h]=SO.bins[k],[X,Y]=F([bx,by]);if(x>=X&&x<=X+w&&y>=Y&&y<=Y+h)return k}return null}
 function fillSort(id,instant,from){const cat=CAT(id),cls={g:'cg',k:'ck',b:'cb'}[cat];
- if(SO.list){const k=cat,el=$('#bl-'+k),[bx,by,w]=SO.bins[k],[X,Y]=F([bx,by]),n=el.children.length;const one=k==='b';el.insertAdjacentHTML('beforeend',`<text class="bli" x="${X+(one?w/2:n%2?w*.74:w*.27)}" y="${Y+70+(one?n:Math.floor(n/2))*20}">${NAME[id]}</text>`)}
+ if(SO.list){const k=cat,el=$('#bl-'+k),[bx,by,w]=SO.bins[k],[X,Y]=F([bx,by]),n=el.children.length;const one=k==='b';el.insertAdjacentHTML('beforeend',`<text class="bli" data-aa="${id}" x="${X+(one?w/2:n%2?w*.74:w*.27)}" y="${Y+70+(one?n:Math.floor(n/2))*20}">${NAME[id]}</text>`)}
  const used={};document.querySelectorAll('#dgl [data-at]').forEach(e=>used[e.dataset.at]=(used[e.dataset.at]||0)+1);
  ENT[id].forEach((en,j)=>{const[x,y,dx,dy]=DGS[en],n=used[en]||0,sc=SO.dg[2],[X,Y]=dgP(x+dx*n,y+dy*n),w=(NAME[id].length*7.4+18)*sc,hh=20*sc;
-  const g=document.createElementNS(NS,'g');g.dataset.at=en;g.setAttribute('class','dgc');g.innerHTML=`<rect class="chp ${cls}" x="${X-w/2}" y="${Y-hh/2}" width="${w}" height="${hh}" rx="${hh/2}"/><text class="chpt" x="${X}" y="${Y+1}" style="font-size:${Math.round(13*sc)}px">${NAME[id]}</text>`;$('#dgl').appendChild(g);
+  const g=document.createElementNS(NS,'g');g.dataset.at=en;g.dataset.aa=id;g.setAttribute('class','dgc');g.innerHTML=`<rect class="chp ${cls}" x="${X-w/2}" y="${Y-hh/2}" width="${w}" height="${hh}" rx="${hh/2}"/><text class="chpt" x="${X}" y="${Y+1}" style="font-size:${Math.round(13*sc)}px">${NAME[id]}</text>`;$('#dgl').appendChild(g);
   if(!instant){g.style.opacity=0;const o={g,x:0,y:0,s:1,o:0};const f=from||[X,Y];g.setAttribute('transform',`translate(${f[0]-X},${f[1]-Y})`);
    setTimeout(()=>{const st_={u:0};tw(st_,{u:1},700,(_,e)=>{g.setAttribute('transform',`translate(${(f[0]-X)*(1-e)},${(f[1]-Y)*(1-e)})`);g.style.opacity=Math.min(1,e*2)})},j*250)}})}
 function sortWrong(id,k){const c=CAT(id),e=ENT[id],gl=e.filter(x=>x!=='acoa'&&x!=='aacoa').map(x=>ENM[x]).join(' and '),ke=e.filter(x=>x==='acoa'||x==='aacoa').map(x=>ENM[x]).join(' and '),n=NAME[id];
@@ -496,20 +498,25 @@ async function sortDrop(o,k){const id=o.id;if(CAT(id)!==k){sortStatus(sortWrong(
  fillSort(id,false,[X,Y]);const c=CAT(id),e=ENT[id].map(x=>ENM[x]).join(', ');
  sortStatus(`${NAME[id]} → ${e}. ${c==='b'?'One piece makes glucose, one makes ketones.':c==='g'?'Can become glucose.':'Ketone bodies only.'}`);
  busy=false;lastAct=Date.now();
- if(Object.keys(sorted2).length===20){done.add(si);$('#rail').querySelector(`[data-i="${si}"]`).classList.add('ok');const s=st();$('#eq').textContent=s.eq;$('#facts').innerHTML=s.facts.map(f=>`<li>${f}</li>`).join('');$('#res').hidden=false}
+ if(Object.keys(sorted2).length===20){sortStatus('All 20 sorted. Tap or hover any name to see why it belongs there.');done.add(si);$('#rail').querySelector(`[data-i="${si}"]`).classList.add('ok');const s=st();$('#eq').textContent=s.eq;$('#facts').innerHTML=s.facts.map(f=>`<li>${f}</li>`).join('');$('#res').hidden=false}
  return true}
 const sortNext=()=>AAS.find(a=>!sorted2[a]);
 const synNext=()=>REC.find(r=>!built.has(r.out)&&r.p.some(p=>synSrc(p))&&(PRE.includes(r.t)||built.has(r.t)||r.t===r.out));
 /* ---------- tooltips ---------- */
 let tipFor=null;
-function showTip(g){const id=g.dataset.m;if(!id)return;const inf=INFO[id],tip=$('#tip');if(!inf){hideTip();return}
- const nm=NAME[id]||(BADGE[id]&&BADGE[id][0])||id;const sort=st().sort;
- tip.innerHTML=`<b>${nm}</b><p><span class="k">From:</span> ${inf[0]}</p>${sort?'':`<p><span class="k">Role:</span> ${inf[1]}</p>`}`;
+function sortTip(id){const c=CAT(id),e=ENT[id].map(x=>ENM[x]).join(', ');
+ return `<b>${NAME[id]}</b><p><span class="k">Group:</span> ${BIN[c]}</p><p><span class="k">Carbons enter at:</span> ${e}.</p><p>${c==='b'?'One piece can become glucose (via a new oxaloacetate); the other only becomes ketone bodies.':c==='g'?'Every piece can become a new oxaloacetate, so it can make glucose.':'It only reaches acetyl CoA / acetoacetyl CoA, which can\'t make net glucose: ketone bodies or fat only.'}</p>`}
+function showTip(g){const tip=$('#tip');let html;
+ if(g.dataset.aa){html=sortTip(g.dataset.aa)}
+ else{const id=g.dataset.m;if(!id)return;const inf=INFO[id];if(!inf){hideTip();return}
+  const nm=NAME[id]||(BADGE[id]&&BADGE[id][0])||id;const sort=st().sort,r=st().syn&&built.has(id)&&g.dataset.id==='b_'+id&&REC.find(q=>q.out===id);
+  html=`<b>${nm}</b>${r?`<p><span class="k">How it was built:</span> ${r.e}</p>`:`<p><span class="k">From:</span> ${inf[0]}</p>`}${sort?'':`<p><span class="k">Role:</span> ${inf[1]}</p>`}`}
+ tip.innerHTML=html;
  tip.hidden=false;tipFor=g;const box=$('.stagebox').getBoundingClientRect(),r=g.getBoundingClientRect(),tw_=tip.offsetWidth,th=tip.offsetHeight;
  let x=r.left-box.left+r.width/2-tw_/2,y=r.top-box.top-th-8;if(y<6)y=r.bottom-box.top+8;x=Math.max(6,Math.min(box.width-tw_-6,x));tip.style.left=x+'px';tip.style.top=y+'px'}
 function hideTip(){const t=$('#tip');if(t)t.hidden=true;tipFor=null}
-sv.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||drag)return;const g=e.target.closest('.mol');if(g&&g!==tipFor)showTip(g)});
-sv.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const g=e.target.closest('.mol');if(g&&!g.contains(e.relatedTarget))hideTip()});
+sv.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||drag)return;const g=e.target.closest('.mol,[data-aa]');if(g&&g!==tipFor)showTip(g)});
+sv.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const g=e.target.closest('.mol,[data-aa]');if(g&&!g.contains(e.relatedTarget))hideTip()});
 /* camera */
 function camTick(){const t=ov?[0,0,1600,1000]:cam;vb=vb.map((v,i)=>v+(t[i]-v)*.09);sv.setAttribute('viewBox',vb.map(v=>v.toFixed(1)).join(' '));requestAnimationFrame(camTick)}
 /* ---------- interaction ---------- */
@@ -518,6 +525,7 @@ function zoneAt(x,y){const s=st();if(s.sort){for(const b of['g','k']){const r=LY
  const[ex,ey]=ST[s.stn];return Math.hypot(x-ex,y-ey)<MR+70?'enz':null}
 let drag=null;
 sv.addEventListener('pointerdown',e=>{if(ov){const g=e.target.closest('.stn');if(g){go(+g.dataset.step)}return}
+ const pl=e.target.closest('[data-aa]');if(pl){tipFor===pl?hideTip():showTip(pl);return}
  const g=e.target.closest('.mol');if(!g)return;hideTip();
  if(st().sort2){const o=M[g.dataset.id];if(!o||busy)return;ghostKill();const p=pt(e);drag={o,sort2:1,dx:p.x-o.x,dy:p.y-o.y,x0:e.clientX,y0:e.clientY,moved:false};sv.setPointerCapture(e.pointerId);$('#mols').appendChild(o.g);e.preventDefault();return}
  if(st().syn){const src=M[g.dataset.id];if(!src)return;ghostKill();const p=pt(e);
@@ -609,6 +617,10 @@ setInterval(()=>{if(Date.now()-lastAct>3200&&!document.hidden)ghost()},300);
 /* ---------- controls ---------- */
 $('#show').onclick=async()=>{if(busy||ov)return;ghostKill();if(st().sort2){const id=sortNext();if(id){const o=M['c_'+id],k=CAT(id),[bx,by,w,h]=SO.bins[k],q=F([bx+w/2,by+h/2]);await tw(o,{x:q[0],y:q[1]},500);await sortDrop(o,k)}return}if(st().syn){if(selAA){const want=selAA;let r;while(!built.has(want)&&(r=planFor(want))){const src=synSrc(r.p.find(p=>synSrc(p)));const o=mk(src.id,src.x,src.y,[],'mol','drag');o.s=src.s;apply(o);const tg=M['n_'+r.t]||M['b_'+r.t];const q=tg?[tg.x,tg.y]:qp(r.t);await tw(o,{x:q[0],y:q[1]},600);await synBuild(r,o);await wait(250)}return}const r=synNext();if(r){const src=synSrc(r.p.find(p=>synSrc(p)));const o=mk(src.id,src.x,src.y,[],'mol','drag');o.s=src.s;apply(o);const tg=M['n_'+r.t]||M['b_'+r.t];const q=tg?[tg.x,tg.y]:qp(r.t);await tw(o,{x:q[0],y:q[1]},600);await synBuild(r,o)}return}busy=true;let id;
  while((id=nextPiece())){const o=M[id];if(!targetOf(id))break;$('#mols').appendChild(o.g);busy=false;const ok=await attempt(id,st().sort?st().sort[id]:'enz');if(!ok||busy)break;busy=true;await wait(200)}};
+$('#showall').onclick=async()=>{if(busy||ov)return;ghostKill();hideTip();const me=gen;FAST=true;$('#showall').disabled=true;
+ try{if(st().sort2){let id;while(gen===me&&(id=sortNext())){const o=M['c_'+id],k=CAT(id),[bx,by,w,h]=SO.bins[k],q=F([bx+w/2,by+h/2]);await tw(o,{x:q[0],y:q[1]},400);await sortDrop(o,k)}}
+  else if(st().syn){selAA=null;let r;while(gen===me&&(r=synNext())){const src=synSrc(r.p.find(p=>synSrc(p)));const o=mk(src.id,src.x,src.y,[],'mol','drag');o.s=src.s;apply(o);const tg=M['n_'+r.t]||M['b_'+r.t];const q=tg?[tg.x,tg.y]:qp(r.t);await tw(o,{x:q[0],y:q[1]},500);await synBuild(r,o)}}}
+ finally{FAST=false;$('#showall').disabled=false}};
 $('#reset').onclick=()=>{parked={};if(st().syn){built.clear();selAA=null}if(st().sort2)sorted2={};render()};
 $('#mapbtn').onclick=()=>{ov=!ov;ghostKill();$('#mapbtn').setAttribute('aria-pressed',ov);
  document.querySelectorAll('.stn').forEach(g=>{g.classList.toggle('jump',ov);if(ov)g.classList.remove('dim');else if(g.id!=='stn-'+st().stn)g.classList.add('dim')});
