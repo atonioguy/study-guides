@@ -326,6 +326,7 @@ mark.lwhl{background:#fff4b8;box-shadow:0 0 0 3px #fff4b8;color:inherit;border-r
 .tut{position:absolute;z-index:45;width:min(300px,calc(100vw - 16px));background:var(--bg);border:1px solid var(--acc);border-radius:8px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.15);font-size:14px;line-height:1.4;cursor:pointer}
 .tut::before{content:"";position:absolute;top:-7px;left:calc(var(--ax,50%) - 7px);width:12px;height:12px;background:var(--bg);border-left:1px solid var(--acc);border-top:1px solid var(--acc);transform:rotate(45deg)}
 .tut p{margin:6px 0 4px}.tutmk svg{display:block;width:132px;height:72px}.tutx{color:var(--acc);font-weight:600}
+.star{color:#c98a00;margin-right:4px;font-size:.95em}[data-theme=dark] .star{color:#f0b43c}
 /* theme switch */
 .brand{order:1}nav{order:2}.thm{order:3}
 .thm{flex:none;position:relative;width:44px;height:24px;border-radius:12px;border:1px solid var(--bd);background:var(--soft);padding:0;cursor:pointer;transition:background .2s,border-color .2s}
@@ -488,7 +489,8 @@ function loTipOpen(t){const lo=t.dataset.lo;if(LOTIP&&LOTIP.t===t)return loTipCl
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".lot");
   if(t){e.preventDefault();e.stopPropagation();loTipOpen(t);}else if(LOTIP&&!e.target.closest(".lotip"))loTipClose();},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")loTipClose();else if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("lot")){e.preventDefault();loTipOpen(e.target);}});
-function loLabel(q,btn){const tag=loTag(q.lo);if(!btn||!q.lec||!q.mod.lecture)return h("span",null,tag," · "+q.mod.short+" "+q.src);return h("span",null,tag," · ",lecBtn(q));}
+function starTag(q){return q.star?h("span",{class:"star",title:"High-yield: a topic a TA said came up on the exam"},"★"):null;}
+function loLabel(q,btn){const tag=loTag(q.lo);if(!btn||!q.lec||!q.mod.lecture)return h("span",null,starTag(q),tag," · "+q.mod.short+" "+q.src);return h("span",null,starTag(q),tag," · ",lecBtn(q));}
 const FLAG_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path class="fl" d="M5 4h12l-2.5 4.5L17 13H5"/></svg>';
 const BMK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path class="fl" d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
 function bmkBtn(id){const b=h("button",{class:"flagi",type:"button",html:BMK_SVG});const p=()=>{const on=!!S.saved[id];b.classList.toggle("on",on);b.querySelector(".fl").setAttribute("fill",on?"currentColor":"none");const t=on?"Remove bookmark":"Bookmark this lesson";b.title=t;b.setAttribute("aria-label",t);b.setAttribute("aria-pressed",on?"true":"false");};b.addEventListener("click",e=>{e.stopPropagation();if(S.saved[id])delete S.saved[id];else S.saved[id]=1;save();document.querySelectorAll('[data-bmk="'+id+'"]').forEach(x=>x.dispatchEvent(new Event("bmk")));});b.dataset.bmk=id;b.addEventListener("bmk",p);p();return b;}
@@ -736,7 +738,7 @@ function loMigrate(v){const ids=LOS.map(l=>l.id);if(Array.isArray(v))return v.fi
   if(v.startsWith("mod:")){const m=MODS.find(m=>m.id===v.slice(4));return m?m.los.map(l=>l.id):[];}return ids.includes(v)?[v]:[];}
 
 // ===== PRACTICE (full list) =====
-const PF=Object.assign({lo:[],ty:"",missed:false,flag:false,un:false,show:false,shuf:false,rep:false},S.set.pf||{});PF.ty="";PF.lo=loMigrate(PF.lo);
+const PF=Object.assign({lo:[],ty:"",star:false,missed:false,flag:false,un:false,show:false,shuf:false,rep:false},S.set.pf||{});PF.ty="";PF.lo=loMigrate(PF.lo);
 // shuffled full-list order is saved (S.set.pfOrd) and kept, reloads included, until Shuffle is toggled, Reshuffle is tapped or a filter changes
 tabs.practice={render(){
   main.append(h("h1",null,"Practice"));
@@ -748,16 +750,16 @@ tabs.practice={render(){
   const rc=h("input",{type:"checkbox",checked:!!PF.rep});rc.addEventListener("change",()=>{PF.rep=rc.checked;S.set.pf=PF;save();});
   const rep=h("label",{class:"chk rep"},rc,"Repeat missed until right");
   const clr=h("button",{class:"btn sm",type:"button",onclick(){const P=pool().filter(q=>S.q[q.id]);if(!P.length)return;if(!clr.dataset.arm){clr.dataset.arm="1";clr.textContent="Tap again to reset "+P.length;setTimeout(()=>{delete clr.dataset.arm;draw();},3000);return;}delete clr.dataset.arm;P.forEach(q=>delete S.q[q.id]);save();draw();}});
-  main.append(h("div",{class:"filters"},lof,h("div",{class:"row"},tg("missed","Missed"),tg("flag","Flagged"),tg("un","Unanswered"),tg("show","Show all answers"),shufB),h("div",{class:"row"},quiz,cnt,clr),rep));
+  main.append(h("div",{class:"filters"},lof,h("div",{class:"row"},tg("star","★ High-yield"),tg("missed","Missed"),tg("flag","Flagged"),tg("un","Unanswered"),tg("show","Show all answers"),shufB),h("div",{class:"row"},quiz,cnt,clr),rep));
   const ds=[];MODS.forEach(m=>(m.drills||[]).forEach(d=>ds.push(d)));
   if(ds.length){const dw=h("details",{class:"drills"},h("summary",null,"Drills ("+ds.length+")"));ds.forEach(d=>{const st=S.drills[d.id];dw.append(h("div",{class:"card link",onclick:()=>openDrill(d)},h("b",null,d.title),h("span",{class:"mut sm"}," LO "+d.lo+(st?" · last: "+st:""))));});main.append(dw);}
   const list=h("div",{class:"plist"});main.append(list);
-  function pool(){return filterQ(PF.lo).filter(q=>(!PF.ty||q.type===PF.ty)&&(!PF.missed||(S.q[q.id]&&S.q[q.id].c===false))&&(!PF.flag||S.flag[q.id])&&(!PF.un||!S.q[q.id]));}
+  function pool(){return filterQ(PF.lo).filter(q=>(!PF.ty||q.type===PF.ty)&&(!PF.missed||(S.q[q.id]&&S.q[q.id].c===false))&&(!PF.flag||S.flag[q.id])&&(!PF.un||!S.q[q.id])&&(!PF.star||q.star));}
   function draw(){
     S.set.pf=PF;save();list.innerHTML="";const P=pool();cnt.textContent=P.length+" question"+(P.length===1?"":"s");quiz.disabled=!P.length;
     const na=P.filter(q=>S.q[q.id]).length;if(!clr.dataset.arm){clr.textContent="Reset answers";clr.disabled=!na;clr.title="Clears your answers to the questions shown with the current filters. Flags, bookmarks and mock history are kept.";}
     if(!P.length){list.append(h("p",{class:"mut"},"No questions match these filters."));return;}
-    if(PF.shuf){const key=JSON.stringify([PF.lo,PF.missed,PF.flag,PF.un]),so=S.set.pfOrd;
+    if(PF.shuf){const key=JSON.stringify([PF.lo,PF.missed,PF.flag,PF.un,PF.star]),so=S.set.pfOrd;
       if(!so||so.k!==key){S.set.pfOrd={k:key,ids:shuffle(P).map(q=>q.id)};save();}
       const r=new Map(S.set.pfOrd.ids.map((id,i)=>[id,i])),rank=q=>r.has(q.id)?r.get(q.id):1e9;
       list.append(h("p",{class:"shufbar mut sm"},"Shuffled order",
@@ -1616,12 +1618,14 @@ tabs.mock={cleanup(){if(timerId){clearInterval(timerId);timerId=null;}},render()
   const modChecks=MODS.map(m=>{const c=h("input",{type:"checkbox",checked:true});c.addEventListener("change",upd);box.append(h("label",{class:"chk",style:"margin:4px 0"},c,m.name+" ("+m.questions.length+")"));return [m,c];});
   const seg=(vals,key)=>{const s=h("div",{class:"seg"});vals.forEach(([v,l])=>{const b=h("button",{onclick:()=>{S.set[key]=v;save();paint();upd();}},l);b.dataset.v=v;s.append(b);});function paint(){[...s.children].forEach(b=>b.classList.toggle("on",String(S.set[key])===b.dataset.v));}paint();return s;};
   box.append(h("div",{class:"row"},h("span",{class:"sm",style:"width:76px"},"Length"),seg([[25,"25 questions"],[10,"10 questions"]],"len")));
+  S.set.star=!!S.set.star;
+  box.append(h("div",{class:"row"},h("span",{class:"sm",style:"width:76px"},"Questions"),seg([[false,"All"],[true,"★ High-yield only"]],"star")));
   box.append(h("div",{class:"row"},h("span",{class:"sm",style:"width:76px"},"Timer"),seg([[true,"On"],[false,"Off"]],"timer"),h("span",{class:"mut sm",id:"tinfo"})));
   box.append(h("div",{class:"row"},h("span",{class:"sm",style:"width:76px"},"Feedback"),seg([["each","After each question"],["end","At the end"]],"fb")));
   const info=h("p",{class:"sm"});box.append(info);
   const start=h("button",{class:"btn pri",onclick:()=>{const mods=modChecks.filter(x=>x[1].checked).map(x=>x[0]);runMock(buildMock(mods,+S.set.len));}},"Start mock "+(S.mocks+1));
   box.append(start);
-  function upd(){const mods=modChecks.filter(x=>x[1].checked).map(x=>x[0]);const pool=Q.filter(q=>mods.includes(q.mod));const un=pool.filter(q=>!S.q[q.id]).length;
+  function upd(){const mods=modChecks.filter(x=>x[1].checked).map(x=>x[0]);const pool=Q.filter(q=>mods.includes(q.mod)&&(!S.set.star||q.star));const un=pool.filter(q=>!S.q[q.id]).length;
     info.textContent=un+" of "+pool.length+" questions unseen."+(pool.length<S.set.len?" Only "+pool.length+" available for now.":"");
     $("#tinfo").textContent=S.set.timer?Math.round(Math.min(+S.set.len,pool.length)*Q_MS/60000)+" min (1.6 min per question)":"";
     start.disabled=!pool.length;}
@@ -1645,14 +1649,15 @@ function mockMix(n){
 }
 function buildMock(mods,len){
   const age=q=>{const r=S.q[q.id];return r?r.t:0;};
-  const all=Q.filter(q=>mods.includes(q.mod));const n=Math.min(len,all.length);
+  const ok=q=>!S.set.star||q.star;
+  const all=Q.filter(q=>mods.includes(q.mod)&&ok(q));const n=Math.min(len,all.length);
   function ordered(list){
     const un=list.filter(q=>!S.q[q.id]),seen=shuffle(list.filter(q=>S.q[q.id])).sort((a,b)=>age(a)-age(b));
     const byLes=shuffle([...new Set(un.map(q=>q.src))]).map(s=>shuffle(un.filter(q=>q.src===s)));const out=[];
     while(byLes.some(a=>a.length))byLes.forEach(a=>{if(a.length)out.push(a.shift());});
     return out.concat(seen);
   }
-  const pool=new Map(mods.map(m=>[m,Object.fromEntries(KINDS.map(k=>[k,ordered(m.questions.filter(q=>q.kind===k))]))]));
+  const pool=new Map(mods.map(m=>[m,Object.fromEntries(KINDS.map(k=>[k,ordered(m.questions.filter(q=>q.kind===k&&ok(q)))]))]));
   const want=mockMix(n);
   // module targets: even split; the extra rotates through the modules in MODS order, one mock to the next
   const target=new Map(),rot=S.mocks%mods.length,order=mods.slice(rot).concat(mods.slice(0,rot));order.forEach((m,i)=>target.set(m,Math.floor(n/mods.length)+(i<n%mods.length?1:0)));

@@ -70,6 +70,10 @@ MIX_JS = """()=>{const S=JSON.parse(localStorage.getItem('%s'));const by={};MODS
   return {n:qs.length,c,ids:qs.map(q=>q.id),uniq:new Set(qs.map(q=>q.id)).size};}""" % KEY
 
 
+def by_star(page):
+    return page.evaluate("MODS.reduce((a,m)=>a+m.questions.filter(q=>q.star).length,0)")
+
+
 def start_mock(page):
     page.click("text=Start mock"); page.wait_for_selector("#main .opt")
     m = page.evaluate(MIX_JS)
@@ -96,6 +100,13 @@ def mock_mix(page):
     m = start_mock(page); c = m["c"]
     check((m["n"],) + mix(c) + (c.get("M6"), c.get("M7")) == (10, 3, 3, 2, 1, 1, 5, 5), "10: 3/3/2/1/1, 5 per module %s" % c)
     page.click("text=25 questions")
+    # high-yield only: every question in the mock is a starred one, still 25 of them
+    page.click("text=High-yield only")
+    check(" of %d questions" % by_star(page) in page.inner_text("#main"), "high-yield mock counts only the starred questions")
+    m = start_mock(page)
+    starred = page.evaluate("(ids)=>{const by={};MODS.forEach(m=>m.questions.forEach(q=>by[q.id]=q));return ids.every(i=>by[i].star)}", m["ids"])
+    check(m["n"] == 25 and starred, "high-yield-only mock: 25 questions, all starred")
+    page.click("#main .seg button:has-text('All')")
     # the next mock gives the extra question to M7 (a quit mock doesn't count, so set the count directly)
     page.evaluate("(key)=>{const S=JSON.parse(localStorage.getItem(key));S.mocks=1;S.mock=null;localStorage.setItem(key,JSON.stringify(S));}", KEY)
     page.reload(); page.wait_for_selector("text=Start mock")
@@ -225,6 +236,11 @@ def practice_mode(page):
           "LO filter: every question's LO exists and every LO has questions")
     pill("7.4 "); check(nq() == by("q.lo==='7.4'") == 10 and summ() == "Objectives: 7.4", "LO filter: 7.4 has the 10 anticancer drug questions")
     pill("7.4 ")
+    # high-yield star: the Practice pill keeps only starred questions; a starred-only mock draws only from them
+    page.click(".filters .pill:has-text('High-yield')")
+    check(nq() == by("q.star") and by("q.star") >= 60, "high-yield filter shows the %d starred questions" % nq())
+    check(page.evaluate("[...document.querySelectorAll('#main .qcard')].every(c=>c.querySelector('.star'))"), "every card in the high-yield filter shows its star")
+    page.click(".filters .pill:has-text('High-yield')")
     pill("6.2 "); check(nq() == by("q.lo==='6.2'") and summ() == "Objectives: 6.2", "LO filter: one objective (%d)" % nq())
     pill("7.2 "); check(nq() == by("q.lo==='6.2'||q.lo==='7.2'") and summ() == "Objectives: 6.2, 7.2", "LO filter: two objectives across modules")
     pill("M6: all"); check(nq() == by("q.lo[0]==='6'||q.lo==='7.2'") and summ() == "Objectives: M6, 7.2", "LO filter: module pill adds its objectives")
