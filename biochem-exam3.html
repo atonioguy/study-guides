@@ -387,7 +387,7 @@ footer{padding-bottom:64px}
 <button id="thm" class="thm" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="knob"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button></div></header>
 <main id="main"></main>
 <div id="labhost" hidden><iframe id="labf" title="M6 visualizer: interactive amino acid metabolism"></iframe></div><div id="lab7host" hidden><iframe id="lab7f" title="M7 visualizer: interactive nucleotide metabolism"></iframe></div>
-<footer>v1.22 · Progress is saved in this browser. <button class="btn link" id="reset">Reset progress</button></footer>
+<footer>v1.23 · Progress is saved in this browser. <button class="btn link" id="reset">Reset progress</button></footer>
 <button id="aa-chart-toggle" class="btn" type="button" aria-controls="aa-chart" aria-expanded="false">Amino acid chart</button>
 <section class="aa-chart-panel" id="aa-chart" role="dialog" aria-labelledby="aa-chart-title" hidden>
   <div class="aa-chart-head">
@@ -2834,7 +2834,7 @@ function loTipOpen(t){const lo=t.dataset.lo;if(LOTIP&&LOTIP.t===t)return loTipCl
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".lot");
   if(t){e.preventDefault();e.stopPropagation();loTipOpen(t);}else if(LOTIP&&!e.target.closest(".lotip"))loTipClose();},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")loTipClose();else if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("lot")){e.preventDefault();loTipOpen(e.target);}});
-function starTag(q){return q.star?h("span",{class:"star",title:"High-yield: a topic a TA said came up on the exam"},"★"):null;}
+function starTag(q){return q.star?h("span",{class:"star"},"★"):null;}
 function loLabel(q,btn){const tag=loTag(q.lo);if(!btn||!q.lec||!q.mod.lecture)return h("span",null,starTag(q),tag," · "+q.mod.short+" "+q.src);return h("span",null,starTag(q),tag," · ",lecBtn(q));}
 const FLAG_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path class="fl" d="M5 4h12l-2.5 4.5L17 13H5"/></svg>';
 const BMK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path class="fl" d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
