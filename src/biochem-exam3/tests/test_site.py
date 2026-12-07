@@ -394,7 +394,7 @@ def lab_tab(p, vw, vh):
     page.goto(URL + "#lab"); page.wait_for_selector("#labf"); page.wait_for_timeout(1500)
     fr = page.frame_locator("#labf")
     check(page.evaluate("document.getElementById('labf').offsetHeight") > 500, "lab iframe sizes to its content")
-    check(fr.locator("#sv").count() == 1 and not fr.locator("#hints").is_checked(), "lab opens on Build with hints off")
+    check(fr.locator("#sv").count() == 1 and fr.locator("#hints").get_attribute("aria-pressed") == "false", "lab opens on Build with hints off")
     fr.locator('#aal button[data-aa="ala"]').click(); fr.locator("#show").click(); page.wait_for_timeout(3500)
     page.wait_for_timeout(2500)
     check(fr.locator('#aal button.b[data-aa="ala"]').count() == 1 and fr.locator('#aal button.b[data-aa="glu"]').count() == 1, "lab Show me builds glutamate first, then the selected amino acid")
