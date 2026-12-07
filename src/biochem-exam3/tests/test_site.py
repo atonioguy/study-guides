@@ -339,7 +339,7 @@ def tab_spots(p, vw, vh):
     page = ctx.new_page(); page.goto(URL + "#mock"); page.wait_for_selector("#nav button")
     where = "[...document.querySelectorAll('.brand,#nav button')].map(e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.width].map(Math.round).join(',')}).join(' ')"
     spots = []
-    for t in ("mock", "practice", "sheet", "mock"):
+    for t in ("mock", "practice", "sheet", "lab", "mock"):
         page.click('#nav button[data-t="%s"]' % t); page.wait_for_timeout(150); spots.append(page.evaluate(where))
     check(len(set(spots)) == 1, "header title and tabs don't move between tabs " + ("" if len(set(spots)) == 1 else str(spots)))
     ctx.browser.close()
@@ -383,6 +383,27 @@ def sidebar_and_counter(p, vw, vh):
     t = q.get_attribute("title") or ""
     total = page.evaluate("document.querySelectorAll('.plist .qcard').length")
     check(t.endswith("1 of %d answered in the whole bank" % total) and t.startswith("Question 2 of %d in LO" % heads[0]), "counter tooltip: " + t)
+    ctx.browser.close()
+
+
+def lab_tab(p, vw, vh):
+    """Molecule lab (src/biochem-exam3/lab.html, inlined as LAB_SRC): loads in its iframe, sizes to its content,
+    builds an amino acid, keeps progress across a tab switch, follows the theme switch."""
+    ctx = p.chromium.launch().new_context(viewport={"width": vw, "height": vh})
+    page = ctx.new_page(); errs = []; page.on("pageerror", lambda e: errs.append(str(e)))
+    page.goto(URL + "#lab"); page.wait_for_selector("#labf"); page.wait_for_timeout(1500)
+    fr = page.frame_locator("#labf")
+    check(page.evaluate("document.getElementById('labf').offsetHeight") > 500, "lab iframe sizes to its content")
+    check(fr.locator("#sv").count() == 1 and not fr.locator("#hints").is_checked(), "lab opens on Build with hints off")
+    fr.locator('#aal button[data-aa="ala"]').click(); fr.locator("#show").click(); page.wait_for_timeout(3500)
+    check(fr.locator("#aal button.b").count() == 1, "lab Show me builds the selected amino acid")
+    nav(page, "sheet"); nav(page, "lab"); page.wait_for_timeout(300)
+    check(fr.locator("#aal button.b").count() == 1, "lab keeps its progress across a tab switch")
+    d0 = page.evaluate("document.documentElement.dataset.theme"); page.click("#thm"); page.wait_for_timeout(300)
+    check(page.evaluate("document.getElementById('labf').contentDocument.documentElement.dataset.theme") != d0, "lab follows the theme switch")
+    page.click("#thm")
+    no_hscroll(page, "on the lab tab")
+    check(not errs, "no page errors on the lab tab " + ("" if not errs else str(errs[:3])))
     ctx.browser.close()
 
 
@@ -740,6 +761,7 @@ def run(p, name, vw, vh):
     tab_spots(p, vw, vh)
     sidebar_and_counter(p, vw, vh)
     run_survives_tabs(p, vw, vh)
+    lab_tab(p, vw, vh)
     quiz_shuffle(p, vw, vh)
 
     check(not errs, "no page errors " + ("" if not errs else str(errs[:3])))

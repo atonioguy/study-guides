@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Molecule lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE hands-on study tool, almost wordless
+   IDEA one body map (muscle, blood, liver cell, mitochondrion) with every enzyme in the place it works; you dock real structures and watch groups move
+   PICTURE the map, camera flying between stations; molecules travel from the station that made them to the next
+   COLOUR maroon bar; muscle rose, blood red, cytosol blush, matrix apricot; textbook atom colours; yellow glow on what changed
+   TYPE Archivo 800 titles, Inter atoms and text
+   LAYOUT stage full width under a step rail; phone gets a portrait camera frame */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140a0c);--ink:light-dark(#1b1012,#f3e9e8);--mute:light-dark(#6b5457,#bba6a8);--line:light-dark(#ead7d5,#3b2629);--band:light-dark(#7a1f2b,#4a0f19);--card:light-dark(#fff,#1d1315);--acc:#e0115f;--N:light-dark(#1d4ed8,#79a3ff);--O:light-dark(#d1202f,#ff7a7a);--P:light-dark(#c2570c,#ffa35c);--S:light-dark(#a37b00,#f2c94c);--bgmap:light-dark(#f7f1ee,#120c0d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:transparent;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{background:var(--band);color:#fff;padding:10px max(3vw,16px);border-radius:14px;margin:0 max(3vw,16px)}
+.bar h1{font:800 clamp(20px,2.6vw,26px)/1.1 Archivo,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.rail{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rail .sec{font-size:13px;font-weight:700;color:#ffc9d1;margin:0 2px 0 8px}
+.rail .sec:first-child{margin-left:0}
+.rail button{min-height:36px;padding:0 12px;font-size:14px;border:0;background:#ffffff22;color:#fff;border-radius:999px}
+.rail button.ok::after{content:" ✓"}
+.rail button[aria-current=true]{background:#fff;color:#7a1f2b}
+</style>
+<header class="bar"><nav class="rail" id="rail" aria-label="Steps"></nav></header>
+
+<style>
+.wrap{max-width:1280px;margin:0 auto;padding:14px max(3vw,16px) 32px}
+.head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.head h2{font:800 clamp(22px,2.8vw,30px)/1.1 Archivo,Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.where{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);margin-left:8px;vertical-align:middle;white-space:nowrap}
+.nav{display:flex;gap:8px}
+.stagebox{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--bgmap);overflow:hidden;touch-action:none}
+#sv{display:block;width:100%;aspect-ratio:1100/684;user-select:none;-webkit-user-select:none}
+@media(max-width:639px){#sv{aspect-ratio:500/905}}
+.under{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}
+.status{font-weight:600;min-height:28px;flex:1 1 300px}
+.status.bad{color:var(--acc)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.res{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px 28px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+@media(max-width:800px){.res{grid-template-columns:minmax(0,1fr)}}
+.res[hidden]{display:none}
+.lr{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--mute)}
+.eq{font-size:clamp(17px,2vw,20px);font-weight:700;margin:0}
+.facts{margin:0;padding-left:1.2em}.facts li{margin:0 0 6px}
+</style>
+<style>
+.mus{fill:light-dark(#f6d2cb,#3a1a17);stroke:light-dark(#c4756c,#7a3b35);stroke-width:3}
+.str{stroke:light-dark(#e9b4ab,#4e2520);stroke-width:2}
+.bld{fill:light-dark(#b3122e,#6d0b1d)}.rbc{fill:light-dark(#d93450,#8d1428);stroke:light-dark(#8e0f25,#4d0812);stroke-width:2}
+.liv{fill:light-dark(#fde9e5,#2c1517);stroke:light-dark(#c98a86,#7a4a4d);stroke-width:3}
+.mo{fill:light-dark(#ffd2a8,#4a2a14);stroke:light-dark(#d4762a,#e39a55);stroke-width:3}
+.mi{fill:light-dark(#fff0de,#3b2210);stroke:light-dark(#d4762a,#e39a55);stroke-width:2.5}
+.tr{fill:light-dark(#fff,#2a1a10);stroke:light-dark(#d4762a,#e39a55);stroke-width:2.5}
+.ml{font:700 18px Inter,sans-serif;fill:var(--mute)}.ml.w{fill:#fff}
+.flow{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:4 7;opacity:.6}
+#cards,#slotg{transition:opacity .4s}
+.card{fill:light-dark(#ffffffb8,#1d1315b8);stroke:var(--line);stroke-width:2}
+.cl{font:700 13px Inter,sans-serif;fill:var(--mute)}
+.stn{transition:opacity .4s}
+.stn.dim{opacity:.4}
+.stn.jump{cursor:pointer}
+.enz{fill:url(#eg);stroke:light-dark(#0f766e,#5eead4);stroke-width:3}
+.stn.off .enz{fill:light-dark(#e4e1e1,#2c2828);stroke:#9a8a8c}
+.stn.go .enz{animation:pulse .5s ease-in-out 4 alternate}
+.stn.shake{animation:shake .35s}
+@keyframes pulse{to{stroke-width:9}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.enl{font:800 17px Archivo,Inter,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--bgmap);stroke-width:5px}
+.offl{font:700 14px Inter,sans-serif;fill:#8a7a7c;text-anchor:middle}
+.brk{font:700 14px Inter,sans-serif;fill:var(--acc);text-anchor:middle;text-decoration:line-through;paint-order:stroke;stroke:var(--bgmap);stroke-width:4px}
+.num circle{fill:var(--band)}.num text{font:700 13px Inter,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.slot{fill:none;stroke:light-dark(#0f766e,#5eead4);stroke-width:2;stroke-dasharray:6 5;opacity:.8}
+.slotl{font:600 12px Inter,sans-serif;fill:#c2185b;text-anchor:middle}
+.slot.r{stroke:#c2185b}
+.bd{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.bd.hl{stroke:#e0a800;stroke-width:3.6}
+.at{font:700 15px Inter,sans-serif;text-anchor:middle;dominant-baseline:central}
+.at.N{fill:var(--N)}.at.O{fill:var(--O)}.at.P{fill:var(--P)}.at.S{fill:var(--S)}.at.C{fill:var(--ink)}
+.at.hl{paint-order:stroke;stroke:#ffd23f;stroke-width:7px;stroke-linejoin:round}
+.nm{font:600 14px Inter,sans-serif;fill:var(--mute);text-anchor:middle}
+.mol{cursor:grab}.mol.docked,.mol.prod{cursor:default}
+.hit{fill:transparent}
+.bdg circle{stroke-width:2.5}.bdg text{font:700 14px Inter,sans-serif;text-anchor:middle;dominant-baseline:central}
+.b-en circle{fill:#1f1a1b;stroke:#1f1a1b}.b-en text{fill:#fff}
+.b-reg circle{fill:#ffd9e8;stroke:#c2185b}.b-reg text{fill:#7a0f3b}
+.tok text{font:800 17px Inter,sans-serif;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--bgmap);stroke-width:6px}
+.tok .N{fill:var(--N)}.tok .O{fill:var(--O)}.tok .X{fill:var(--mute)}
+.bin rect{stroke-width:3;stroke-dasharray:8 6}
+.bin.g rect{fill:light-dark(#fff6dc,#2a1f08);stroke:#b7791f}.bin.k rect{fill:light-dark(#f2ecff,#1f1633);stroke:#6d28d9}
+.bin text{font:800 18px Archivo,Inter,sans-serif;text-anchor:middle;fill:var(--ink)}
+.bin.over rect{stroke-dasharray:none}
+.aal{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.aal .g{font-size:13px;font-weight:700;color:var(--mute);margin:0 2px 0 6px}.aal .g:first-child{margin-left:0}
+.aal button{min-height:38px;padding:0 12px;font-size:14px;border-radius:999px}
+.aal button.b{border-color:#0f766e}.aal button.b::after{content:" ✓";color:#0f766e}
+.aal button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mark{fill:none;stroke:var(--acc);stroke-width:4;animation:mk 1s ease-in-out infinite alternate}
+@keyframes mk{from{opacity:.25}to{opacity:1}}
+.tip{position:absolute;z-index:5;max-width:290px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;box-shadow:0 6px 18px #0003;pointer-events:none}
+.tip b{font-size:15px}.tip p{margin:5px 0 0}.tip .k{color:var(--mute);font-weight:700}
+.hint{display:flex;align-items:center;gap:6px;font-weight:600;min-height:44px;padding:0 6px}.hint input{width:20px;height:20px;accent-color:var(--acc)}
+.band{stroke-width:2}.band.b0{fill:light-dark(#fff3d6,#2a2008);stroke:#d9a441}.band.b1{fill:light-dark(#e3f7f3,#0c2622);stroke:#0f766e}
+.q circle{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:5 5}.q text{font:700 20px Inter,sans-serif;fill:var(--mute);text-anchor:middle;dominant-baseline:central}
+.lin{stroke:var(--mute);stroke-width:2;stroke-dasharray:3 6;opacity:.7}
+.mol.fixed{cursor:help}
+</style>
+<main class="wrap">
+  <div class="head"><h2><span id="title"></span><span class="where" id="where"></span></h2><div class="nav"><button id="prev">◀ Back</button><button id="next">Skip ▶</button></div></div>
+  <div class="aal" id="aal" hidden></div>
+  <div class="stagebox"><div class="tip" id="tip" hidden></div><svg id="sv" viewBox="0 0 1100 684" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Body map with enzyme stations"></svg></div>
+  <div class="under"><div class="status" id="status" aria-live="polite"></div><div class="tools"><label class="hint"><input type="checkbox" id="hints" checked> Hints</label><button id="mapbtn" aria-pressed="false">Map</button><button id="show">Show me</button><button id="reset">Reset</button></div></div>
+  <section class="res" id="res" hidden><div><p class="lr">Last reaction</p><p class="eq" id="eq"></p></div><ul class="facts" id="facts"></ul></section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),sv=$('#sv'),L=26,NS='http://www.w3.org/2000/svg';
+/* ---------- structures ---------- */
+const D=d=>[Math.cos(d*Math.PI/180),Math.sin(d*Math.PI/180)];
+const zz=i=>[i*.866,i%2?-.5:0];
+function add(m,l,x,y,t){m.a.push({l,x,y,t});return m.a.length-1}
+function bond(m,i,j,o,t){m.b.push([i,j,o||1,t])}
+function endg(m,k,g,dirs){const[l1,l2,t1,t2]=g;let p=D(dirs[0]);let j=add(m,l1,m.a[k].x+p[0],m.a[k].y+p[1],t1);bond(m,k,j,2,t1);p=D(dirs[1]);j=add(m,l2,m.a[k].x+p[0],m.a[k].y+p[1],t2);bond(m,k,j,1,t2)}
+function chain(n,o={}){const m={a:[],b:[]},v=o.v||{},t=o.t||{},bo=o.bo||{};
+ for(let i=0;i<n;i++){const[x,y]=zz(i);add(m,v[i]||'',x,y,t[i])}
+ for(let i=0;i<n-1;i++)bond(m,i,i+1,bo[i],t[i]||t[i+1]);
+ if(o.s)endg(m,0,o.s,[90,210]);
+ if(o.e){const k=n-1;endg(m,k,o.e,k%2?[270,30]:[90,330])}
+ for(const i in o.sub||{})for(const[l,ord,tg]of o.sub[i]){const p=D(+i%2?270:90);const j=add(m,l,m.a[i].x+p[0],m.a[i].y+p[1],tg);bond(m,+i,j,ord,tg)}
+ return m}
+function ring(m,ipso,tagPara){const c=[m.a[ipso].x-.866,m.a[ipso].y+.5],ids=[ipso];for(let k=1;k<6;k++){const p=D(-30+60*k);ids.push(add(m,'',c[0]+p[0],c[1]+p[1],k===3?tagPara:undefined))}for(let k=0;k<6;k++)bond(m,ids[k],ids[(k+1)%6],k%2?1:2);return ids[3]}
+const COO=['O','O⁻'];
+const S_={
+ akg:chain(5,{s:COO,e:COO,sub:{3:[['O',2,'k']]}}),
+ glu:chain(5,{s:['O','O⁻',undefined,'s'],e:COO,sub:{3:[['NH₃⁺',1,'k']]}}),
+ gln:chain(5,{s:['O','NH₂',undefined,'s'],e:COO,sub:{3:[['NH₃⁺',1]]}}),
+ ala:chain(3,{e:COO,sub:{1:[['NH₃⁺',1,'k']]}}),
+ pyr:chain(3,{e:COO,sub:{1:[['O',2,'k']]}}),
+ asp:chain(4,{s:COO,e:COO,sub:{2:[['NH₃⁺',1,'g']]}}),
+ oaa:chain(4,{s:COO,e:COO,sub:{2:[['O',2,'k']]}}),
+ mal:chain(4,{s:COO,e:COO,sub:{2:[['OH',1,'k']]}}),
+ fum:chain(4,{s:COO,e:COO,bo:{1:2},t:{1:'d',2:'d'}}),
+ orn:chain(6,{v:{0:'H₃N⁺'},t:{0:'g'},e:COO,sub:{4:[['NH₃⁺',1]]}}),
+ cit:chain(8,{v:{0:'H₂N',2:'NH'},t:{0:'g',1:'g'},e:COO,sub:{1:[['O',2,'g']],6:[['NH₃⁺',1]]}}),
+ arg:chain(8,{v:{0:'H₂N',2:'NH'},t:{0:'u',1:'u'},e:COO,sub:{1:[['NH₂⁺',2,'u']],6:[['NH₃⁺',1]]}}),
+ urea:chain(3,{v:{0:'H₂N',2:'NH₂'},t:{0:'g',1:'g',2:'g'},sub:{1:[['O',2,'g']]}}),
+ cp:chain(4,{v:{0:'H₂N',2:'O',3:'PO₃²⁻'},t:{0:'g',1:'g'},sub:{1:[['O',2,'g']]}}),
+ succ:chain(4,{s:COO,e:['O','SCoA']}),
+ acoa:chain(2,{e:['O','SCoA']}),
+ aacoa:chain(4,{sub:{1:[['O',2]]},e:['O','SCoA']})};
+{const m={a:[],b:[]};add(m,'O',-1,0);add(m,'C',0,0,'g');add(m,'O',1,0);bond(m,0,1,2);bond(m,1,2,2);S_.co2=m}
+S_.nh4={a:[{l:'NH₄⁺',x:0,y:0,t:'g'}],b:[]};S_.h2o={a:[{l:'H₂O',x:0,y:0}],b:[]};
+const phe=k=>{const m=chain(4,{e:COO,sub:{2:[[k?'O':'NH₃⁺',k?2:1,'k']]}});const p=ring(m,0,'p');return[m,p]};
+{let[m]=phe(0);S_.phe=m;[m]=phe(1);S_.phpyr=m;let p;[m,p]=phe(0);const d=D(150);const j=add(m,'OH',m.a[p].x+d[0],m.a[p].y+d[1],'p');bond(m,p,j,1,'p');S_.tyr=m}
+S_.asp=chain(4,{s:['O','O⁻',undefined,'s'],e:COO,sub:{2:[['NH₃⁺',1,'g']]}});
+S_.pg3=chain(4,{v:{0:'OPO₃²⁻'},e:COO,sub:{2:[['OH',1,'k']]}});
+S_.pep=chain(3,{bo:{0:2},e:COO,sub:{1:[['OPO₃²⁻',1,'k']]}});
+S_.ser=chain(4,{v:{0:'HO'},t:{0:'h'},e:COO,sub:{2:[['NH₃⁺',1,'k']]}});
+S_.gly=chain(3,{v:{0:'H₃N⁺'},t:{0:'k'},e:COO});
+S_.cys=chain(4,{v:{0:'HS'},t:{0:'h'},e:COO,sub:{2:[['NH₃⁺',1]]}});
+S_.asn=chain(4,{s:['O','NH₂',undefined,'s'],e:COO,sub:{2:[['NH₃⁺',1]]}});
+S_.don=S_.glu;
+{const m={a:[],b:[]},ids=[[126,'NH₂⁺'],[54,''],[-18,''],[-90,''],[198,'']].map(([a,l])=>{const d=D(a);return add(m,l,d[0]*.85,d[1]*.85)});for(let i=0;i<5;i++)bond(m,ids[i],ids[(i+1)%5]);const ca=m.a[ids[1]],d=D(54),c=add(m,'',ca.x+d[0],ca.y+d[1]);bond(m,ids[1],c);let q=D(-6),j=add(m,'O',m.a[c].x+q[0],m.a[c].y+q[1]);bond(m,c,j,2);q=D(114);j=add(m,'O⁻',m.a[c].x+q[0],m.a[c].y+q[1]);bond(m,c,j,1);S_.pro=m}
+const BADGE={atp:['ATP','en','e'],atp2:['2 ATP','en','e'],nad:['NAD⁺','en','e'],plp:['PLP','reg','c'],nag:['NAG','reg','a'],e4p:['E4P','reg','s'],thf:['THF','reg','s'],met:['Met','reg','s']};
+const NAME={akg:'α-Ketoglutarate',glu:'Glutamate',gln:'Glutamine',ala:'Alanine',pyr:'Pyruvate',asp:'Aspartate',oaa:'Oxaloacetate',mal:'Malate',fum:'Fumarate',orn:'Ornithine',cit:'Citrulline',arg:'Arginine',urea:'Urea',cp:'Carbamoyl phosphate',co2:'CO₂',nh4:'Ammonium (NH₄⁺)',h2o:'Water',phe:'Phenylalanine',tyr:'Tyrosine',phpyr:'Phenylpyruvate',succ:'Succinyl CoA',acoa:'Acetyl CoA',aacoa:'Acetoacetyl CoA',atp:'',atp2:'',nad:'',plp:'Pyridoxal phosphate (B6)',nag:'N-acetylglutamate'};
+Object.assign(NAME,{pg3:'3-Phosphoglycerate',pep:'Phosphoenolpyruvate',ser:'Serine',gly:'Glycine',cys:'Cysteine',asn:'Asparagine',pro:'Proline',don:'Glutamate (amine donor)',e4p:'Erythrose 4-phosphate',thf:'Folate (tetrahydrofolate)',met:'Methionine'});
+const INFO={
+ akg:['Citric acid cycle intermediate.','Accepts amine groups and becomes glutamate. Returns after deamination, so its net change is zero. Excess NH₄⁺ drains it from the brain\'s citric acid cycle.'],
+ nh4:['Released by oxidative deamination (glutamate dehydrogenase) and by glutaminase.','Toxic. The liver turns it into urea; other tissues ship it as glutamine.'],
+ glu:['α-Ketoglutarate + NH₄⁺ (glutamate dehydrogenase), or any transamination.','The main amine donor. Glutamate dehydrogenase pulls its amine off as NH₄⁺.'],
+ don:['Made from α-ketoglutarate; regenerated whenever it hands off its amine.','Amine donor for transamination: its NH₃⁺ moves onto a keto acid, and it becomes α-ketoglutarate.'],
+ gln:['Glutamine synthetase: glutamate + NH₄⁺ + ATP.','Carries 2 N safely in blood. Glutaminase frees NH₄⁺ in gut, kidney, liver. Donates N for asparagine and to CPS II (pyrimidines).'],
+ ala:['Pyruvate + glutamate\'s amine (transamination). Made in muscle.','Carries nitrogen and carbon from muscle to liver. Alanine aminotransferase (ALT) moves its amine onto α-ketoglutarate.'],
+ pyr:['End of glycolysis, or alanine minus its amine.','Glucogenic: pyruvate carboxylase → oxaloacetate → glucose.'],
+ asp:['Oxaloacetate + glutamate\'s amine (aspartate aminotransferase, AST).','Gives the 2nd nitrogen of urea (step 3). Its leftover carbons leave as fumarate. Parent of asparagine.'],
+ oaa:['Citric acid cycle; also from pyruvate (pyruvate carboxylase) or malate.','Start of gluconeogenesis. Skeleton for aspartate. Acetyl CoA uses one up to enter the cycle.'],
+ mal:['Fumarate + water (fumarase).','Malate dehydrogenase oxidizes it to oxaloacetate (NAD⁺ → NADH).'],
+ fum:['Split off argininosuccinate in urea cycle step 4 (aspartate\'s carbons).','Links the urea cycle to glucose: fumarate → malate → oxaloacetate → gluconeogenesis.'],
+ orn:['Regenerated by arginase every turn.','The urea cycle carrier. Enters the matrix and accepts carbamoyl phosphate (step 2).'],
+ cit:['Ornithine + carbamoyl phosphate, in the matrix (ornithine transcarbamoylase).','Carries the 1st nitrogen and the carbon out to the cytosol.'],
+ arg:['Argininosuccinate lyase (cytosol); also made from glutamate via ornithine.','Immediate precursor of urea: holds both nitrogens.'],
+ urea:['Cut off arginine by arginase (cytosol).','Waste: blood → kidney → urine. 2 N + 1 C. More protein breakdown, more urea.'],
+ cp:['CPS I: CO₂ + NH₄⁺ + 2 ATP, in the matrix.','Product of the rate-limiting step. Piles up in ornithine transcarbamoylase deficiency.'],
+ co2:['From metabolism, carried as bicarbonate.','Supplies urea\'s carbon (step 1).'],
+ h2o:['Water.','Used by arginase, glutaminase and fumarase.'],
+ phe:['Essential: from the diet.','Phenylalanine hydroxylase → tyrosine. Broken in PKU, so it is transaminated to phenylpyruvate instead.'],
+ tyr:['From phenylalanine (phenylalanine hydroxylase). Lecture map: phosphoenolpyruvate + erythrose 4-phosphate.','Becomes essential in PKU. Precursor of DOPA (neurotransmitters) and melanin.'],
+ phpyr:['Transamination of excess phenylalanine.','Appears in the urine in PKU.'],
+ succ:['Citric acid cycle; made from valine, isoleucine, methionine, threonine.','Rides the cycle to a new oxaloacetate.'],
+ acoa:['From pyruvate, fatty acids, and leucine, lysine, isoleucine, tryptophan.','Uses up an oxaloacetate to enter the cycle: no net glucose. → ketone bodies, fat.'],
+ aacoa:['From leucine, lysine, phenylalanine, tyrosine, tryptophan.','→ ketone bodies.'],
+ atp:['Energy currency.','Glutamine synthetase uses 1. The urea cycle uses 3 per turn: 2 at CPS I, 1 at step 3 (split to AMP + PPi).'],
+ atp2:['Energy currency.','Carbamoyl phosphate synthetase I spends 2 ATP per carbamoyl phosphate.'],
+ nad:['Oxidizing cofactor.','Glutamate dehydrogenase reduces it to NADH: that is why it\'s called oxidative deamination.'],
+ plp:['Pyridoxal phosphate, the active form of vitamin B6.','Cofactor for every aminotransferase (ALT, AST). Carries the amine between molecules.'],
+ nag:['N-acetylglutamate, made from glutamate + acetyl CoA.','Allosteric activator of carbamoyl phosphate synthetase I. No N-acetylglutamate: ammonia rises.'],
+ pg3:['Glycolysis.','Carbon skeleton for serine, then glycine and cysteine.'],
+ pep:['Glycolysis.','With erythrose 4-phosphate, the skeleton for tyrosine on the lecture map.'],
+ e4p:['Pentose phosphate pathway (Module 7).','Joins phosphoenolpyruvate to make tyrosine\'s ring (lecture map).'],
+ thf:['Folate (vitamin B9), as tetrahydrofolate.','Takes one carbon off serine → glycine. Folate deficiency is on the lecture alongside scurvy.'],
+ met:['Essential: from the diet.','Donates its sulfur to make cysteine. So cysteine is only non-essential if you eat enough methionine.'],
+ ser:['3-Phosphoglycerate (glycolysis).','Parent of glycine (via folate) and cysteine (via methionine\'s sulfur).'],
+ gly:['Serine minus one carbon (to folate).','Smallest amino acid.'],
+ cys:['Serine\'s carbons + methionine\'s sulfur.','Its –SH groups form disulfide bonds.'],
+ asn:['Aspartate + glutamine\'s amide nitrogen + ATP (asparagine synthetase).','Amide side chain (–CONH₂).'],
+ pro:['Glutamate, reduced and cyclized (from α-ketoglutarate).','Collagen. Hydroxylating proline needs vitamin C: scurvy.']};
+const typeOf=id=>BADGE[id]?BADGE[id][2]:'s';
+const el=c=>c.includes('N')?'N':c.includes('S')?'S':c.includes('P')?'P':c.includes('O')?'O':'C';
+function molSVG(id,hl=[]){
+ if(BADGE[id]){const[b,c]=BADGE[id];const r=b.length>3?30:26;return{h:`<g class="bdg b-${c}"><circle r="${r}"/><text>${b}</text></g>${NAME[id]?`<text class="nm" y="${r+18}">${NAME[id]}</text>`:''}`,at:{}}}
+ const m=S_[id],xs=m.a.map(a=>a.x*L),ys=m.a.map(a=>a.y*L),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+ const P=a=>[a.x*L-cx,a.y*L-cy],hw=a=>a.l?a.l.length*4.6+4:0;
+ const trim=(a,ux,uy)=>a.l?Math.min(hw(a)/Math.max(Math.abs(ux),.001),10/Math.max(Math.abs(uy),.001))+1:0;
+ let h='';
+ for(const[i,j,o,t]of m.b){const A=m.a[i],B=m.a[j],[x1,y1]=P(A),[x2,y2]=P(B),dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,t1=trim(A,ux,uy),t2=trim(B,ux,uy);
+  const a=[x1+ux*t1,y1+uy*t1],b=[x2-ux*t2,y2-uy*t2],cls=`bd${hl.includes(t)?' hl':''}`,tg=t?` data-t="${t}"`:'';
+  if(o===2){const nx=-uy*3,ny=ux*3;h+=`<g${tg}><line class="${cls}" x1="${a[0]+nx}" y1="${a[1]+ny}" x2="${b[0]+nx}" y2="${b[1]+ny}"/><line class="${cls}" x1="${a[0]-nx}" y1="${a[1]-ny}" x2="${b[0]-nx}" y2="${b[1]-ny}"/></g>`}
+  else h+=`<line class="${cls}"${tg} x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`}
+ const at={};
+ m.a.forEach(a=>{const[x,y]=P(a);if(a.t&&!at[a.t])at[a.t]=[x,y];if(a.l)h+=`<text class="at ${el(a.l)}${hl.includes(a.t)?' hl':''}"${a.t?` data-t="${a.t}"`:''} x="${x}" y="${y}">${a.l}</text>`});
+ const W=Math.max(...xs)-Math.min(...xs),H=Math.max(...ys)-Math.min(...ys);
+ return{h:`<rect class="hit" x="${-W/2-24}" y="${-H/2-20}" width="${W+48}" height="${H+52}"/>`+h+`<text class="nm" y="${H/2+30}">${NAME[id]}</text>`,at}}
+
+/* ---------- the map ---------- */
+const ST={gdh1:[175,250,'Glutamate dehydrogenase'],gs:[175,470,'Glutamine synthetase'],gase:[665,500,'Glutaminase'],at:[780,195,'Aminotransferase'],gdh2:[895,500,'Glutamate\ndehydrogenase'],
+ cps:[665,760,'Carbamoyl phosphate\nsynthetase I'],otc:[895,800,'Ornithine\ntranscarbamoylase'],ass:[1270,560,'Argininosuccinate synthetase\n→ argininosuccinate lyase'],arg:[1270,830,'Arginase'],fum:[1440,340,'Fumarase →\nmalate dehydrogenase'],pah:[1160,170,'Phenylalanine\nhydroxylase']};
+const MR=88;
+function mapSVG(){let r='';for(let i=0;i<8;i++)r+=`<ellipse class="rbc" cx="${395+(i%2)*30}" cy="${70+i*120}" rx="20" ry="11" transform="rotate(${i*31} ${395+(i%2)*30} ${70+i*120})"/>`;
+ let s='';for(let y=95;y<560;y+=28)s+=`<line class="str" x1="45" y1="${y}" x2="315" y2="${y}"/>`;
+ let c='';[[640,412],[760,412],[880,412]].forEach(([x,y])=>c+=`<rect class="mi" x="${x-8}" y="${y-(y<500?0:34)}" width="16" height="34" rx="8"/>`);
+ return `<rect class="mus" x="25" y="60" width="310" height="520" rx="40"/>${s}<text class="ml" x="45" y="92">Muscle cell</text>
+ <rect class="bld" x="360" y="-20" width="100" height="1060"/>${r}<text class="ml w" x="410" y="40" text-anchor="middle">Blood</text><text class="ml w" x="410" y="985" text-anchor="middle">→ kidney</text>
+ <rect class="liv" x="485" y="20" width="1095" height="960" rx="48"/><text class="ml" x="1555" y="60" text-anchor="end">Liver cell · cytosol</text>
+ <rect class="mo" x="540" y="400" width="490" height="530" rx="150"/><rect class="mi" x="555" y="415" width="460" height="500" rx="138"/>${c}
+ <text class="ml" x="785" y="906" text-anchor="middle">Mitochondrial matrix</text>
+ <rect class="tr" id="tA" x="1016" y="582" width="28" height="40" rx="9"/><rect class="tr" id="tB" x="1016" y="722" width="28" height="40" rx="9"/>
+ <text class="ml" x="1500" y="470" text-anchor="middle">→ glucose</text>
+ <path class="flow" d="M410,440 L410,520 L560,520"/><path class="flow" d="M895,520 L700,700"/><path class="flow" d="M700,770 L860,800"/><path class="flow" d="M930,790 L1030,602 L1180,580"/><path class="flow" d="M1270,600 L1270,780"/><path class="flow" d="M1230,850 L1030,742 L930,800"/><path class="flow" d="M1330,520 L1400,425"/>`}
+function blob(x,y,R,seed){let p='';for(let i=0;i<=60;i++){const th=i/60*Math.PI*2,r=R*(1+.06*Math.sin(3*th+seed)+.04*Math.sin(5*th+seed*2)+.02*Math.sin(7*th));p+=(i?'L':'M')+(x+r*Math.cos(th)).toFixed(1)+','+(y+r*Math.sin(th)).toFixed(1)}return p+'Z'}
+/* ---------- steps ---------- */
+const BLOOD_IN=[[410,100],[410,190],[560,190]];
+const STEPS=[
+ {sec:'Synthesis',k:'Build',t:'Build the non-essential amino acids',where:'Any cell',syn:1,goal:'Pick any skeleton and build its amino acid. Glutamate is the amine donor.',
+  eq:'Glycolysis → serine, glycine, cysteine, tyrosine, alanine. Citric acid cycle → aspartate, asparagine, glutamate, glutamine, proline, arginine.',
+  facts:['Most get their amine from glutamate (transamination). Only glutamate itself is made from free NH₄⁺.','Cysteine needs methionine\'s sulfur, so it is only non-essential if you eat enough methionine.','Scurvy (no vitamin C) disrupts proline, which comes from α-ketoglutarate.','No amino acids are stored. Synthesis is controlled by feedback inhibition.']},
+ {sec:'Muscle → liver',k:'Assimilate',t:'Pick up NH₄⁺',where:'Muscle (any cell)',stn:'gdh1',need:['akg','nh4'],
+  ph:[{mv:[{f:['nh4'],to:['akg','k'],l:'NH₃⁺'},{f:['akg','k'],to:'away',l:'H₂O',d:.2}],pr:[['glu','akg',['k']]]}],ex:{glu:[[175,360]]},
+  goal:'Dock α-ketoglutarate and NH₄⁺ on glutamate dehydrogenase.',eq:'α-Ketoglutarate + NH₄⁺ → glutamate',facts:['The C=O becomes C–NH₃⁺: nitrogen is now on an amino acid.','Glutamate is the amine donor for most other amino acids.']},
+ {sec:'Muscle → liver',k:'Glutamine',t:'Package NH₄⁺ as glutamine',where:'Muscle',stn:'gs',need:['glu','nh4','atp'],
+  ph:[{mv:[{f:['nh4'],to:['glu','s'],l:'NH₂'},{f:['atp'],to:'away',l:'ADP + Pi',d:.15}],pr:[['gln','glu',['s']]]}],ex:{gln:[[330,470],[410,470],[410,520]]},
+  goal:'Add a second NH₄⁺ so it can travel safely.',eq:'Glutamate + NH₄⁺ + ATP → glutamine + ADP + Pi',facts:['One glutamine = α-ketoglutarate + 2 NH₄⁺.','Glutamine carries extra nitrogen through the blood without poisoning anything.','No glutamine synthetase in a newborn: brain damage, organ failure, death.']},
+ {sec:'Muscle → liver',k:'Glutaminase',t:'Unpack it in the liver',where:'Liver · mitochondrial matrix',stn:'gase',need:['gln','h2o'],arr:[{id:'gln',p:[[410,440],[410,520],[560,520]]}],
+  ph:[{mv:[{f:['h2o'],to:['gln','s'],l:'H₂O'},{f:['gln','s'],to:'out',l:'NH₄⁺',d:.45}],pr:[['glu','gln',['s']],['nh4','tok1',['g']]]}],ex:{nh4:[[665,690]]},
+  goal:'Free the NH₄⁺ that glutamine carried in.',eq:'Glutamine + H₂O → glutamate + NH₄⁺',facts:['Glutaminase releases the ammonia in the gut, kidney and liver.','In the liver that NH₄⁺ goes straight into the urea cycle.']},
+ {sec:'Urea cycle',k:'Step 1',t:'Urea cycle step 1',where:'Liver · mitochondrial matrix',stn:'cps',need:['nag','co2','nh4','atp2'],arr:[{id:'nh4',p:[[895,500],[700,690]]}],
+  gate:'Carbamoyl phosphate synthetase I is switched off. What turns it on?',
+  ph:[{mv:[{f:['nh4'],to:['co2','g'],l:'NH₂'},{f:['atp2'],to:['co2','g'],l:'PO₃²⁻',d:.1},{f:['atp2'],to:'away',l:'2 ADP + Pi',d:.5}],pr:[['cp','co2',['g']]]}],ex:{cp:[[800,800]]},
+  goal:'Lock NH₄⁺ onto a carrier. Notice the enzyme starts switched off.',eq:'CO₂ + NH₄⁺ + 2 ATP → carbamoyl phosphate + 2 ADP + Pi',facts:['Carbamoyl phosphate synthetase I (CPS I) is the rate-limiting step of the cycle.','N-acetylglutamate switches it on. No N-acetylglutamate: ammonia rises.','2 ATP. Urea\'s carbon comes from this CO₂.']},
+ {sec:'Urea cycle',k:'Step 2',t:'Urea cycle step 2',where:'Liver · mitochondrial matrix',stn:'otc',need:['cp','orn'],arr:[{id:'orn',p:[[1100,742],[1030,742],[950,780]]}],
+  ph:[{mv:[{f:['cp'],to:['orn','g'],l:'H₂N–C=O'},{f:['cp'],to:'away',l:'Pi',d:.2}],pr:[['cit','orn',['g']]]}],ex:{cit:[[1030,602],[1150,585]]},
+  goal:'Hand the carbamoyl group to ornithine.',eq:'Carbamoyl phosphate + ornithine → citrulline + Pi',facts:['Ornithine transcarbamoylase (OTC) deficiency: carbamoyl phosphate and ammonia pile up in the matrix.','Citrulline leaves the matrix through a carrier. Steps 3 to 5 happen in the cytosol.']},
+ {sec:'Urea cycle',k:'Steps 3–4',t:'Urea cycle steps 3–4',where:'Liver · cytosol',stn:'ass',need:['cit','asp','atp'],
+  ph:[{mv:[{f:['asp','g'],to:['cit','g'],l:'NH₂'},{f:['atp'],to:'away',l:'AMP + PPi',d:.15}],pr:[['arg','cit',['u']],['fum','asp',['d']]]}],ex:{arg:[[1270,700]],fum:[[1350,460]]},park:['fum'],
+  goal:'Bring in the second nitrogen.',eq:'Citrulline + aspartate + ATP → arginine + fumarate + AMP + PPi',facts:['The second nitrogen comes from aspartate.','The third ATP of the turn.','Fumarate is what\'s left of aspartate. It waits by fumarase to become glucose.']},
+ {sec:'Urea cycle',k:'Step 5',t:'Urea cycle step 5',where:'Liver · cytosol',stn:'arg',need:['arg','h2o'],
+  ph:[{mv:[{f:['h2o'],to:['arg','u'],l:'H₂O'},{f:['arg','u'],to:'out',l:'urea',d:.45}],pr:[['orn','arg',['g']],['urea','tok1',['g']]]}],
+  ex:{urea:[[1150,955],[520,955],[410,955],[410,1030]],orn:[[1100,742],[1030,742],[930,800]]},
+  goal:'Cut urea off arginine.',eq:'Arginine + H₂O → urea + ornithine',facts:['Ornithine goes back into the matrix, so the cycle never runs out.','Urea: one nitrogen from NH₄⁺, one from aspartate, the carbon from CO₂. Blood carries it to the kidney.','Per turn: 3 ATP. Steps 1–2 in the matrix, 3–5 in the cytosol.']},
+ {sec:'Urea cycle',k:'Fumarate',t:'Fumarate → glucose',where:'Liver · cytosol',stn:'fum',need:['fum'],
+  ph:[{mv:[{f:'enz',to:['fum','d'],l:'H₂O'}],pr:[['mal','fum',['k']]]},{mv:[{f:['mal','k'],to:'away',l:'NADH'}],pr:[['oaa','mal',['k']]]}],ex:{oaa:[[1500,470]]},
+  goal:'Turn the urea cycle\'s leftover into a glucose precursor.',eq:'Fumarate → malate → oxaloacetate → gluconeogenesis',facts:['This is how the urea cycle helps the liver make glucose during a fast.','Oxaloacetate is the starting point of gluconeogenesis.']},
+ {sec:'Remove nitrogen',k:'Transamination',t:'Transamination',where:'Liver · cytosol',stn:'at',need:['ala','akg','plp'],arr:[{id:'ala',p:BLOOD_IN}],
+  gate:'Nothing happens. Aminotransferases need their cofactor.',
+  ph:[{mv:[{f:['ala','k'],via:'plp',to:['akg','k'],l:'NH₃⁺'},{f:['akg','k'],to:['ala','k'],l:'O',d:.25}],pr:[['pyr','ala',['k']],['glu','akg',['k']]]}],ex:{glu:[[780,410],[880,460]],pyr:[[1500,470]]},
+  goal:'Swap alanine\'s amine onto α-ketoglutarate.',eq:'Alanine + α-ketoglutarate → pyruvate + glutamate',facts:['The amine is moved, not freed: the two molecules trade C–NH₃⁺ for C=O.','Pyridoxal phosphate (PLP, vitamin B6) carries the amine across. B6 deficiency hits this step.','Alanine aminotransferase (ALT) and aspartate aminotransferase (AST) on a liver panel do this reaction.']},
+ {sec:'Remove nitrogen',k:'Deamination',t:'Oxidative deamination',where:'Liver · mitochondrial matrix',stn:'gdh2',need:['glu','nad'],
+  ph:[{mv:[{f:['glu','k'],to:'out',l:'NH₄⁺'},{f:['nad'],to:'away',l:'NADH',d:.15}],pr:[['akg','glu',['k']],['nh4','tok0',['g']]]}],ex:{nh4:[[700,690]],akg:[[780,410],[780,200]]},
+  goal:'Pull the amine off as free NH₄⁺.',eq:'Glutamate + NAD⁺ → α-ketoglutarate + NH₄⁺ + NADH',facts:['The amine is removed as free NH₄⁺. "Oxidative" because the product is oxidized.','Glutamate dehydrogenase is the central regulatory enzyme of amino acid metabolism.','α-Ketoglutarate goes back to collect more amines: its net change is zero. The NH₄⁺ heads to the urea cycle.']},
+ {sec:'Carbons',k:'Sort',t:'Glucose or ketone bodies?',where:'Liver',sort:{pyr:'g',akg:'g',acoa:'k',succ:'g',fum:'g',aacoa:'k',oaa:'g'},
+  wrong:{acoa:'Acetyl CoA uses up an oxaloacetate to enter the cycle and loses 2 CO₂: no net glucose.',aacoa:'Acetoacetyl CoA goes to ketone bodies.',_g:'Cycle intermediates ride around to a new oxaloacetate, which can become glucose.'},
+  goal:'Drop each skeleton product where it can end up.',eq:'New oxaloacetate → glucose. Acetyl CoA / acetoacetyl CoA → ketone bodies, fat.',facts:['Strictly ketogenic: leucine, lysine.','Both: isoleucine, phenylalanine, tyrosine, tryptophan.','The other 14 are strictly glucogenic.']},
+ {sec:'PKU',k:'Phe → Tyr',t:'Phenylalanine → tyrosine',where:'Liver · cytosol',stn:'pah',need:['phe'],arr:[{id:'phe',p:[[410,100],[410,110],[560,110]]}],
+  ph:[{mv:[{f:'enz',to:['phe','p'],l:'OH'}],pr:[['tyr','phe',['p']]]}],
+  goal:'Make tyrosine.',eq:'Phenylalanine → tyrosine',facts:['Adds –OH to the far end of the ring.','Tyrosine → DOPA (neurotransmitters) and melanin.']},
+ {sec:'PKU',k:'PKU',t:'PKU: the hydroxylase is broken',where:'Liver · cytosol',stn:'pah',enz:'Aminotransferase',broken:'Phenylalanine hydroxylase',need:['phe','akg','plp'],arr:[{id:'phe',p:[[410,100],[410,110],[560,110]]}],
+  gate:'Aminotransferases need their cofactor.',
+  ph:[{mv:[{f:['phe','k'],via:'plp',to:['akg','k'],l:'NH₃⁺'},{f:['akg','k'],to:['phe','k'],l:'O',d:.25}],pr:[['phpyr','phe',['k']],['glu','akg',['k']]]}],
+  goal:'Phenylalanine piles up. Where does it go?',eq:'Phenylalanine + α-ketoglutarate → phenylpyruvate + glutamate',facts:['High phenylalanine drives this transamination: phenylpyruvate shows up in the urine.','Tyrosine becomes essential. Diet: low phenylalanine, high tyrosine, no aspartame.','Less tyrosine, and phenylalanine inhibits tyrosinase: less DOPA and melanin, so delayed brain development and pale skin.']}];
+/* ---------- frame layout (camera-local) ---------- */
+let port=false,LY;
+function layout(n,sort){port=sv.clientWidth<639;
+ if(!port)return{FW:1100,FH:684,SL:[550,350],ts:.82,tray:i=>sort?[80+(i%2)*130,80+Math.floor(i/2)*150]:[137,n<2?340:80+i*(520/(n-1))],prod:i=>[963,140+i*170],ps:.8,
+  away:[550,730],out:[700,360],tc:[10,10,254,664],pc:[836,10,254,664],bins:{g:[290,10,390,664],k:[700,10,390,664]},stack:(b,k)=>[b[0]+b[2]/2,b[1]+110+k*108],ss:.68};
+ return{FW:500,FH:905,SL:[250,525],ts:sort?.6:.85,tray:i=>sort?[125+(i%2)*250,60+Math.floor(i/2)*80]:[125+(i%2)*250,62+Math.floor(i/2)*112],prod:i=>[125+(i%2)*250,775+Math.floor(i/2)*100],ps:.8,
+  away:[460,920],out:[400,560],tc:[8,8,484,330],pc:[8,700,484,197],bins:{g:[8,345,238,552],k:[254,345,238,552]},stack:(b,k)=>[b[0]+b[2]/2,b[1]+80+k*95],ss:.5}}
+function frameO(s,ly){if(s.sort)return[0,1100];if(s.syn)return[0,1900];const p=ST[s.stn];return[p[0]-ly.SL[0],port?p[1]-ly.SL[1]:Math.max(-20,Math.min(1020-ly.FH,p[1]-ly.SL[1]))]}
+const prodPos=i=>{const[x,y]=ST[st().stn];return port?[x-120+(i%2)*240,y+250+Math.floor(i/2)*100]:[x+265,y-120+i*150]};
+const SLOTS={1:[[0,0]],2:[[0,-62],[0,68]],3:[[0,-95],[0,0],[0,95]]};
+const bOff=t=>t==='e'?[MR*1.05,MR*.8]:[-MR*1.05,-MR*.75];
+/* ---------- state ---------- */
+let parked={},auto=null,si=0,M={},busy=false,done=new Set(),slots=[],lastAct=Date.now(),ghostOn=null,sorted={},O=[0,0],ov=false,vb=[0,0,1600,1000],cam=[0,0,900,560];
+const st=()=>STEPS[si];
+const F=(p)=>[O[0]+p[0],O[1]+p[1]];
+function setStatus(t,bad){const s=$('#status');s.textContent=t;s.classList.toggle('bad',!!bad)}
+const apply=o=>{o.g.setAttribute('transform',`translate(${o.x.toFixed(1)},${o.y.toFixed(1)}) scale(${o.s.toFixed(3)})`);o.g.style.opacity=o.o};
+const ease=u=>u<.5?2*u*u:1-((-2*u+2)**2)/2;
+function tw(o,to,ms,fn){const f={};for(const k in to)f[k]=o[k];const t0=performance.now();return new Promise(r=>{const step=now=>{let u=Math.min(1,(now-t0)/ms),e=ease(u);for(const k in to)o[k]=f[k]+(to[k]-f[k])*e;fn?fn(o,e):apply(o);u<1?requestAnimationFrame(step):r()};requestAnimationFrame(step)})}
+function along(o,pts,ms,to){if(!pts.length)return tw(o,{s:to&&to.s!=null?to.s:o.s},250);const P=[[o.x,o.y],...pts];const seg=[];let tot=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);seg.push(d);tot+=d}const s0=o.s,o0=o.o;
+ return tw(o,{u:1},ms,(o,e)=>{let d=e*tot,i=0;while(i<seg.length-1&&d>seg[i]){d-=seg[i];i++}const r=seg[i]?Math.min(1,d/seg[i]):1;o.x=P[i][0]+(P[i+1][0]-P[i][0])*r;o.y=P[i][1]+(P[i+1][1]-P[i][1])*r;if(to){if(to.s!=null)o.s=s0+(to.s-s0)*e;if(to.o!=null)o.o=o0+(to.o-o0)*e}apply(o)})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function mk(id,x,y,hl,cls='mol',key=id){const d=molSVG(id,hl);const g=document.createElementNS(NS,'g');g.setAttribute('class',cls);g.dataset.id=key;g.dataset.m=id;g.innerHTML=d.h;$('#mols').appendChild(g);const o={id,key,g,x,y,s:1,hs:1,o:1,home:[x,y],at:d.at,slot:-1,u:0};apply(o);return o}
+let gen=0;
+function render(hand={}){const s=st(),my=++gen;clearTimeout(auto);busy=false;sorted={};M={};ghostKill();hideTip();ov=false;$('#mapbtn').setAttribute('aria-pressed','false');
+ if(s.syn){renderSyn();return}
+ const items=s.sort?Object.keys(s.sort):s.need;LY=layout(items.length,!!s.sort);
+ const stn=s.stn&&ST[s.stn];O=frameO(s,LY);cam=[O[0],O[1],LY.FW,LY.FH];
+ let h=`<defs><radialGradient id="eg" cx=".4" cy=".35" r=".8"><stop offset="0" style="stop-color:light-dark(#e3faf6,#123a35)"/><stop offset="1" style="stop-color:light-dark(#b9ece4,#0b2a26)"/></radialGradient></defs><g id="map">${mapSVG()}`;
+ let k=0;for(const key in ST){const[x,y,nm]=ST[key];const cur=key===s.stn;const steps=STEPS.map((q,i)=>q.stn===key?i+1:0).filter(Boolean);
+  const name=cur&&s.enz?s.enz:nm,off=cur&&s.need.includes('nag');
+  h+=`<g class="stn${cur?'':' dim'}${off?' off':''}" id="stn-${key}" data-step="${steps[0]-1}"><path class="enz" d="${blob(x,y,MR,++k)}"/>${name.split('\n').reverse().map((ln,q)=>`<text class="enl" x="${x}" y="${y-MR-16-q*20}">${ln}</text>`).join('')}`+
+   (cur&&s.broken?`<text class="brk" x="${x}" y="${y-MR-58}">${s.broken} ✕</text>`:'')+(off?`<text class="offl" id="offl" x="${x}" y="${y+MR-14}">inactive</text>`:'')+
+   `<g class="num">${steps.map((n,j)=>`<circle cx="${x+MR*.72+j*24}" cy="${y-MR*.72}" r="11"/><text x="${x+MR*.72+j*24}" y="${y-MR*.72}">${n}</text>`).join('')}</g></g>`}
+ h+='</g>';
+ if(s.sort){const b=LY.bins,f=(r,c,t)=>{const[x,y]=F([r[0],r[1]]);return `<g class="bin ${c}" id="bin-${c}"><rect x="${x}" y="${y}" width="${r[2]}" height="${r[3]}" rx="18"/><text x="${x+r[2]/2}" y="${y+36}">${t}</text></g>`};
+  h+=`<rect x="${O[0]}" y="${O[1]}" width="${LY.FW}" height="${LY.FH}" fill="var(--bgmap)"/>`+f(b.g,'g','→ Glucose')+f(b.k,'k','→ Ketone bodies')}
+ else{const ns=s.need.filter(i=>typeOf(i)==='s').length;let j=0;
+  slots=s.need.map(id=>{const t=typeOf(id);const off=t==='s'?SLOTS[ns][j++]:bOff(t);return{t,x:stn[0]+off[0],y:stn[1]+off[1],id:null}});
+  h+='<g id="slotg">'+slots.map((q,i)=>q.t==='s'?`<rect class="slot" x="${q.x-75}" y="${q.y-34}" width="150" height="68" rx="16"/>`:`<circle class="slot r" cx="${q.x}" cy="${q.y}" r="30"/><text class="slotl" id="slt${i}" x="${q.x}" y="${q.y+46}">${q.t==='e'?'energy':q.t==='c'?'cofactor':'activator'}</text>`).join('')+'</g>'}
+ const card=(r,l)=>{const[x,y]=F([r[0],r[1]]);return `<rect class="card" x="${x}" y="${y}" width="${r[2]}" height="${r[3]}" rx="16"/><text class="cl" x="${x+14}" y="${y+22}">${l}</text>`};
+ h+=`<g id="cards">${card(LY.tc,'pieces')}</g><g id="mols"></g><g id="toks"></g>`;
+ sv.innerHTML=h;
+ const arr={};(s.arr||[]).forEach(a=>arr[a.id]=a.p);let pend=0;const ready=()=>{if(gen===my&&--pend<=0)busy=false};
+ for(const id in parked)if(!items.includes(id)){const[x,y]=parked[id];const o=mk(id,x,y,[],'mol prod','pk_'+id);o.s=.6;o.o=.85;apply(o)}
+ items.forEach((id,i)=>{const[x,y]=F(LY.tray(i));const o=M[id]=mk(id,x,y,[]);o.s=o.hs=LY.ts;
+  let start=null,path=[];
+  if(hand[id]){start=hand[id]}else if(parked[id]){start=[...parked[id],.6];delete parked[id]}else if(arr[id]){start=[...arr[id][0],.6];path=arr[id].slice(1)}
+  if(start){o.x=start[0];o.y=start[1];o.s=start[2]||.6;apply(o);busy=true;pend++;wait(200).then(()=>{if(gen!==my)return;along(o,[...path,[x,y]],1300,{s:LY.ts,o:1}).then(ready)})}
+  else{o.x=x-(port?0:150);o.y=port?y-60:y;o.o=0;apply(o);busy=true;pend++;wait(350+i*120).then(()=>gen===my&&tw(o,{x,y,o:1},650).then(ready))}});
+ head(s);aal();$('#hints').checked=hintsOn;setStatus(s.goal);lastAct=Date.now()}
+function head(s){$('#title').textContent=s.t;$('#where').textContent=s.where;
+ let r='',sec='';STEPS.forEach((x,i)=>{if(x.sec!==sec){sec=x.sec;r+=`<span class="sec">${sec}</span>`}r+=`<button data-i="${i}" aria-current="${i===si}" class="${done.has(i)?'ok':''}">${x.k}</button>`});$('#rail').innerHTML=r}
+/* ---------- synthesis board ---------- */
+const SYN={L:{pg3:[170,90],pep:[170,225],pyr:[170,335],oaa:[170,455],akg:[170,585],ser:[420,90],gly:[665,52],cys:[665,138],tyr:[420,225],ala:[420,335],asp:[420,455],asn:[665,455],glu:[420,585],gln:[665,540],pro:[860,540],arg:[665,632],
+  don:[1022,95],nh4:[1022,215],e4p:[1022,330],thf:[1022,440],met:[1022,560],bands:[[18,18,292,375,'Glycolysis'],[18,405,292,268,'Citric acid cycle']],card:[952,10,140,664],sc:.6},
+ P:{pg3:[85,62],pep:[85,178],pyr:[85,283],oaa:[85,402],akg:[85,532],ser:[250,62],gly:[410,38],cys:[410,108],tyr:[250,178],ala:[250,283],asp:[250,402],asn:[410,402],glu:[250,532],gln:[410,500],pro:[410,575],arg:[250,638],
+  don:[90,752],nh4:[250,752],e4p:[410,752],thf:[170,848],met:[330,848],bands:[[6,8,160,332,'Glycolysis'],[6,350,160,250,'Citric acid cycle']],card:[6,690,488,210],sc:.5}};
+const PRE=['pg3','pep','pyr','oaa','akg'],PCS=['don','nh4','e4p','thf','met'],OUT=['ser','gly','cys','tyr','ala','asp','asn','glu','gln','pro','arg'];
+const PAR={ser:'pg3',gly:'ser',cys:'ser',tyr:'pep',ala:'pyr',asp:'oaa',asn:'asp',glu:'akg',gln:'glu',pro:'glu',arg:'glu'};
+const HL={ser:['k'],gly:['k'],cys:['h'],tyr:['p'],ala:['k'],asp:['g'],asn:['s'],glu:['k'],gln:['s'],pro:[],arg:['u']};
+const REC=[
+ {p:['don','glu'],t:'pg3',out:'ser',l:'NH₃⁺',tag:'k',e:'3-Phosphoglycerate is oxidized, takes glutamate\'s amine, then drops its phosphate → serine.'},
+ {p:['e4p'],t:'pep',out:'tyr',l:'E4P',tag:'k',e:'Phosphoenolpyruvate + erythrose 4-phosphate → tyrosine (lecture map). In humans tyrosine is actually made from phenylalanine.'},
+ {p:['don','glu'],t:'pyr',out:'ala',l:'NH₃⁺',tag:'k',e:'Transamination: pyruvate + glutamate → alanine + α-ketoglutarate.'},
+ {p:['don','glu'],t:'oaa',out:'asp',l:'NH₃⁺',tag:'k',e:'Transamination: oxaloacetate + glutamate → aspartate + α-ketoglutarate.'},
+ {p:['nh4'],t:'akg',out:'glu',l:'NH₃⁺',tag:'k',e:'Glutamate dehydrogenase: α-ketoglutarate + NH₄⁺ → glutamate.'},
+ {p:['nh4'],t:'glu',out:'gln',l:'NH₂',tag:'s',e:'Glutamine synthetase: glutamate + NH₄⁺ + ATP → glutamine.'},
+ {p:['gln'],t:'asp',out:'asn',l:'NH₂',tag:'s',e:'Asparagine synthetase: aspartate takes glutamine\'s amide nitrogen (+ ATP) → asparagine.'},
+ {p:['thf'],t:'ser',out:'gly',l:'CH₂',tag:'h',rev:1,e:'Serine hands one carbon to folate (tetrahydrofolate) → glycine.'},
+ {p:['met'],t:'ser',out:'cys',l:'S',tag:'h',e:'Methionine\'s sulfur replaces serine\'s –OH → cysteine. Cysteine depends on dietary methionine.'},
+ {p:['glu'],t:'pro',out:'pro',e:'Glutamate is reduced and cyclizes → proline. Collagen\'s proline needs vitamin C to be hydroxylated: scurvy.'},
+ {p:['glu'],t:'arg',out:'arg',e:'Glutamate → ornithine → urea cycle reactions → arginine.'}];
+let built=new Set(),Q=null;
+const qp=id=>F(Q[id]);
+function renderSyn(){const s=st();port=sv.clientWidth<639;Q=port?SYN.P:SYN.L;LY={FW:port?500:1100,FH:port?905:684};O=[0,1900];cam=[O[0],O[1],LY.FW,LY.FH];
+ let h=`<g id="map">${mapSVG()}</g><rect x="0" y="1900" width="${LY.FW}" height="${LY.FH}" fill="var(--bgmap)"/>`;
+ Q.bands.forEach(([x,y,w,hh,l],i)=>{const[X,Y]=F([x,y]);h+=`<rect class="band b${i}" x="${X}" y="${Y}" width="${w}" height="${hh}" rx="16"/><text class="cl" x="${X+12}" y="${Y+22}">${l}</text>`});
+ {const[x,y]=F([Q.card[0],Q.card[1]]);h+=`<rect class="card" x="${x}" y="${y}" width="${Q.card[2]}" height="${Q.card[3]}" rx="16"/><text class="cl" x="${x+12}" y="${y+22}">pieces</text>`}
+ h+=`<g id="lin"></g><g id="mark"></g><g id="slotq">${OUT.filter(o=>!built.has(o)).map(o=>{const[x,y]=qp(o);return `<g class="q" id="q-${o}"><circle cx="${x}" cy="${y}" r="${port?26:32}"/><text x="${x}" y="${y}">?</text></g>`}).join('')}</g><g id="mols"></g><g id="toks"></g>`;
+ sv.innerHTML=h;
+ OUT.filter(o=>built.has(o)).forEach(o=>addLin(o));
+ PRE.forEach(id=>{const[x,y]=qp(id);const o=M['n_'+id]=mk(id,x,y,[],'mol fixed','n_'+id);o.s=o.hs=Q.sc;apply(o)});
+ OUT.filter(o=>built.has(o)).forEach(id=>{const[x,y]=qp(id);const o=M['b_'+id]=mk(id,x,y,[],'mol','b_'+id);o.s=o.hs=Q.sc;apply(o)});
+ PCS.forEach(id=>{const[x,y]=qp(id);const o=M['pc_'+id]=mk(id,x,y,[],'mol','pc_'+id);o.s=o.hs=Q.sc;apply(o)});
+ head(s);aal();markSel();$('#hints').checked=synHints;selAA?synStatus(planText(selAA)):synStatus();lastAct=Date.now()}
+function addLin(o){const a=qp(PAR[o]),b=qp(o),g=$('#lin');if(g)g.insertAdjacentHTML('beforeend',`<line class="lin" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`)}
+function synStatus(msg){setStatus(built.size===11?(msg||'All 11 built.'):(msg?msg+' ':'')+`(${built.size} of 11 built)`)}
+const synSrc=p=>p==='glu'||p==='gln'?M['b_'+p]:M['pc_'+p];
+function synTarget(x,y){let best=null,bd=1e9;for(const id of[...PRE,...OUT]){const[px,py]=qp(id);const d=Math.hypot(px-x,py-y);if(d<bd){bd=d;best=id}}return bd<(port?60:75)?best:null}
+function synWrong(p,t){const don=p==='don'||p==='glu';
+ if(OUT.includes(t)&&!built.has(t)&&!(REC.find(r=>r.t===t)))return'Empty spots get filled from their skeleton. Drop the piece on a skeleton instead.';
+ if(don&&t==='akg')return'Glutamate handing its amine to α-ketoglutarate just makes glutamate again. New glutamate needs NH₄⁺ (glutamate dehydrogenase).';
+ if(p==='nh4'&&['pg3','pyr','oaa','pep'].includes(t))return'These skeletons get their amine from glutamate (transamination), not from free NH₄⁺.';
+ if(don&&t==='pep')return'Tyrosine\'s skeleton needs a second sugar piece first.';
+ if(p==='e4p')return'Erythrose 4-phosphate pairs with phosphoenolpyruvate.';
+ if(p==='thf'||p==='met')return'Folate and methionine both work on serine.';
+ if(p==='gln')return'Glutamine gives its amide nitrogen to aspartate.';
+ return'No reaction there. Hover a piece to see what it\'s for.'}
+async function synDrop(p,o,x,y){const t=synTarget(x,y);if(!t)return false;
+ const r=REC.find(r=>r.t===t&&r.p.includes(p));
+ const tExists=PRE.includes(t)||built.has(t)||(r&&!PRE.includes(t)&&!REC.some(q=>q.out===t&&q.t!==t));
+ if(!r||!tExists||(OUT.includes(t)&&t!==r.out&&!built.has(t))){synStatus(synWrong(p,t));return false}
+ if(built.has(r.out)){synStatus(`${NAME[r.out]} is already built.`);return false}
+ await synBuild(r,o);return true}
+async function synBuild(r,src){busy=true;const tgt=M['n_'+r.t]||M['b_'+r.t],par=M['n_'+PAR[r.out]]||M['b_'+PAR[r.out]];
+ const tp=tgt&&r.tag?world(tgt,r.tag):[par.x,par.y];
+ if(r.l){const a=r.rev?tp:[src.x,src.y],b=r.rev?[src.x,src.y]:tp;tw(src,{o:.35},300);const tk=await token(r.l,a,b,null,900);tw(tk,{o:0},300).then(()=>tk.g.remove())}
+ tw(src,{o:0},300).then(()=>src.g.remove());
+ $('#q-'+r.out)?.remove();
+ const[x,y]=qp(r.out),o=mk(r.out,par.x,par.y,HL[r.out],'mol','b_'+r.out);o.s=Q.sc*.5;o.o=0;apply(o);
+ await tw(o,{x,y,s:Q.sc,o:1},850);o.hs=Q.sc;M['b_'+r.out]=o;built.add(r.out);addLin(r.out);
+ o.g.querySelectorAll('.hl').forEach(h=>h.animate([{opacity:.3},{opacity:1}],{duration:400,iterations:4,direction:'alternate'}));
+ busy=false;lastAct=Date.now();if(selAA&&built.has(selAA)){synStatus(r.e+' Pick another amino acid above.');selAA=null}else if(selAA)synStatus(r.e+' Next: '+planText(selAA));else synStatus(r.e);aal();markSel();
+ if(built.size===OUT.length){done.add(si);$('#rail').querySelector(`[data-i="${si}"]`).classList.add('ok');const s=st();$('#eq').textContent=s.eq;$('#facts').innerHTML=s.facts.map(f=>`<li>${f}</li>`).join('');$('#res').hidden=false;synStatus('All 11 built. Hover any of them to review where it came from.')}}
+let synHints=false,selAA=null;
+const AAG=[['Glycolysis',['ser','gly','cys','tyr','ala']],['Citric acid cycle',['asp','asn','glu','gln','pro','arg']]];
+function planFor(aa,d=0){if(!aa||built.has(aa)||d>5)return null;const r=REC.find(q=>q.out===aa);
+ if(!PRE.includes(r.t)&&r.t!==r.out&&!built.has(r.t))return planFor(r.t,d+1);
+ if(!r.p.some(p=>synSrc(p)))return planFor(r.p.find(p=>p==='glu'||p==='gln'),d+1);
+ return r}
+function planText(aa){const r=planFor(aa);if(!r)return`${NAME[aa]} is built.`;const src=r.p.find(p=>synSrc(p));
+ const sn=src==='don'?'the glutamate amine donor':src==='glu'?'your built glutamate':src==='gln'?'your built glutamine':NAME[src];
+ const tn=r.t===r.out?`the ringed empty spot`:NAME[r.t];
+ const lc=x=>x.charAt(0).toLowerCase()+x.slice(1);return(r.out!==aa?`${NAME[aa]} needs ${lc(NAME[r.out])} first. Drag`:`${NAME[aa]}: drag`)+` ${sn} onto ${r.t===r.out?tn:lc(tn)}.`}
+function aal(){const el=$('#aal'),s=st();el.hidden=!s.syn;if(!s.syn)return;
+ el.innerHTML=AAG.map(([g,ids])=>`<span class="g">${g}</span>`+ids.map(id=>`<button data-aa="${id}" class="${built.has(id)?'b':''}" aria-pressed="${selAA===id}">${NAME[id]}</button>`).join('')).join('')}
+function markSel(){const g=$('#mark');if(!g)return;g.innerHTML='';const r=planFor(selAA);if(!r)return;const tg=M['n_'+r.t]||M['b_'+r.t],q=tg?[tg.x,tg.y]:qp(r.t);
+ g.innerHTML=`<circle class="mark" cx="${q[0]}" cy="${q[1]}" r="${port?46:58}"/>`}
+function pickAA(id){selAA=selAA===id?null:id;aal();markSel();ghostKill();
+ if(selAA){synStatus(planText(selAA));lastAct=Date.now()-5000}else synStatus()}
+const synNext=()=>REC.find(r=>!built.has(r.out)&&r.p.some(p=>synSrc(p))&&(PRE.includes(r.t)||built.has(r.t)||r.t===r.out));
+/* ---------- tooltips ---------- */
+let tipFor=null;
+function showTip(g){const id=g.dataset.m;if(!id)return;const inf=INFO[id],tip=$('#tip');if(!inf){hideTip();return}
+ const nm=NAME[id]||(BADGE[id]&&BADGE[id][0])||id;const sort=st().sort;
+ tip.innerHTML=`<b>${nm}</b><p><span class="k">From:</span> ${inf[0]}</p>${sort?'':`<p><span class="k">Role:</span> ${inf[1]}</p>`}`;
+ tip.hidden=false;tipFor=g;const box=$('.stagebox').getBoundingClientRect(),r=g.getBoundingClientRect(),tw_=tip.offsetWidth,th=tip.offsetHeight;
+ let x=r.left-box.left+r.width/2-tw_/2,y=r.top-box.top-th-8;if(y<6)y=r.bottom-box.top+8;x=Math.max(6,Math.min(box.width-tw_-6,x));tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){const t=$('#tip');if(t)t.hidden=true;tipFor=null}
+sv.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||drag)return;const g=e.target.closest('.mol');if(g&&g!==tipFor)showTip(g)});
+sv.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const g=e.target.closest('.mol');if(g&&!g.contains(e.relatedTarget))hideTip()});
+/* camera */
+function camTick(){const t=ov?[0,0,1600,1000]:cam;vb=vb.map((v,i)=>v+(t[i]-v)*.09);sv.setAttribute('viewBox',vb.map(v=>v.toFixed(1)).join(' '));requestAnimationFrame(camTick)}
+/* ---------- interaction ---------- */
+const pt=e=>{const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(sv.getScreenCTM().inverse())};
+function zoneAt(x,y){const s=st();if(s.sort){for(const b of['g','k']){const r=LY.bins[b],[bx,by]=F([r[0],r[1]]);if(x>=bx&&x<=bx+r[2]&&y>=by&&y<=by+r[3])return b}return null}
+ const[ex,ey]=ST[s.stn];return Math.hypot(x-ex,y-ey)<MR+70?'enz':null}
+let drag=null;
+sv.addEventListener('pointerdown',e=>{if(ov){const g=e.target.closest('.stn');if(g){go(+g.dataset.step)}return}
+ const g=e.target.closest('.mol');if(!g)return;hideTip();
+ if(st().syn){const src=M[g.dataset.id];if(!src)return;ghostKill();const p=pt(e);
+  if(busy||g.classList.contains('fixed')){drag={o:src,syn:0,tap:1,dx:0,dy:0,x0:e.clientX,y0:e.clientY,moved:false};sv.setPointerCapture(e.pointerId);return}
+  const o=mk(src.id,src.x,src.y,[],'mol','drag');o.s=o.hs=src.s;apply(o);drag={o,syn:1,src,dx:p.x-o.x,dy:p.y-o.y,x0:e.clientX,y0:e.clientY,moved:false};sv.setPointerCapture(e.pointerId);e.preventDefault();return}
+ if(busy)return;const o=M[g.dataset.id];if(!o||o.slot>=0||o.sorted){drag={o:{g},tap:1,x0:e.clientX,y0:e.clientY,moved:false};return}ghostKill();
+ const p=pt(e);drag={o,dx:p.x-o.x,dy:p.y-o.y,x0:e.clientX,y0:e.clientY,moved:false};sv.setPointerCapture(e.pointerId);$('#mols').appendChild(o.g);e.preventDefault()});
+sv.addEventListener('pointermove',e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>5)drag.moved=true;if(!drag.moved||drag.tap)return;const p=pt(e);drag.o.x=p.x-drag.dx;drag.o.y=p.y-drag.dy;drag.o.s=drag.o.hs*1.06;apply(drag.o);
+ const z=st().syn?null:zoneAt(p.x,p.y);document.querySelectorAll('.bin').forEach(b=>b.classList.toggle('over',b.id==='bin-'+z))});
+const up=async e=>{if(!drag)return;const d=drag,{o,moved}=d;drag=null;document.querySelectorAll('.bin.over').forEach(b=>b.classList.remove('over'));
+ if(d.tap){if(!moved)(tipFor===o.g?hideTip():showTip(o.g));return}
+ if(d.syn){if(!moved){o.g.remove();(tipFor===d.src.g?hideTip():showTip(d.src.g));return}
+  const p=pt(e);if(!(await synDrop(o.id,o,p.x,p.y))){await tw(o,{x:d.src.x,y:d.src.y,s:d.src.s},300);o.g.remove()}return}
+ if(!moved){o.s=o.hs;apply(o);tipFor===o.g?hideTip():showTip(o.g);return}
+ const p=pt(e),z=zoneAt(p.x,p.y);if(!z||!(await attempt(o.key,z)))tw(o,{x:o.home[0],y:o.home[1],s:o.hs},320)};
+sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+function shake(){const z=$('#stn-'+st().stn);if(!z)return;z.classList.remove('shake');void z.getBoundingClientRect();z.classList.add('shake')}
+async function attempt(id,zone){const s=st(),o=M[id];lastAct=Date.now();
+ if(s.sort){if(s.sort[id]!==zone){setStatus(s.wrong[id]||s.wrong._g,true);return false}
+  const k=Object.values(sorted).filter(v=>v===zone).length;sorted[id]=zone;o.sorted=1;o.g.classList.add('docked');const[x,y]=F(LY.stack(LY.bins[zone],k));
+  await tw(o,{x,y,s:LY.ss},380);setStatus(zone==='g'?`${NAME[id]} → oxaloacetate → glucose.`:`${NAME[id]} → ketone bodies. No net oxaloacetate.`);
+  if(Object.keys(s.sort).every(k=>sorted[k]))finish();return true}
+ if(!s.need.includes(id)){setStatus('Not part of this reaction.',true);shake();if(o.slot<0)tw(o,{x:o.home[0],y:o.home[1],s:o.hs},320);return false}
+ const i=slots.findIndex(q=>q.t===typeOf(id)&&!q.id);if(i<0)return false;
+ slots[i].id=id;o.slot=i;$('#slt'+i)?.remove();o.g.classList.add('docked');
+ await tw(o,{x:slots[i].x,y:slots[i].y,s:typeOf(id)==='s'?.8:1},380);
+ if(id==='nag'){$('#stn-'+s.stn).classList.remove('off');$('#offl')?.remove();setStatus('CPS I is on.')}
+ check();return true}
+function check(){const s=st();if(slots.every(q=>q.id)){react();return}
+ if(slots.every(q=>q.id||q.t==='a'||q.t==='c')){setStatus(s.gate||'Something is still missing.',true);shake()}else setStatus(s.goal)}
+/* ---------- reaction ---------- */
+function world(o,tag){const a=tag&&o.at[tag];return a?[o.x+a[0]*o.s,o.y+a[1]*o.s]:[o.x,o.y]}
+function hide(o,tag){(tag?o.g.querySelectorAll(`[data-t="${tag}"]`):[o.g]).forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:280,fill:'forwards'}))}
+function token(l,a,b,via,ms=1000){const g=document.createElementNS(NS,'g');g.setAttribute('class','tok');const c=l.includes('N')?'N':l==='O'||l==='OH'||l==='H₂O'?'O':'X';g.innerHTML=`<text class="${c}">${l==='O'?'=O':l}</text>`;$('#toks').appendChild(g);
+ const o={g,x:a[0],y:a[1],s:1.15,o:1,u:0};apply(o);const mid=via||[(a[0]+b[0])/2+(b[1]-a[1])*.25,(a[1]+b[1])/2-(b[0]-a[0])*.25-30];
+ return tw(o,{u:1},ms,(o,u)=>{const q=1-u;o.x=q*q*a[0]+2*q*u*mid[0]+u*u*b[0];o.y=q*q*a[1]+2*q*u*mid[1]+u*u*b[1];apply(o)}).then(()=>o)}
+async function react(){const s=st(),my=gen;busy=true;setStatus('Reacting…');const sg=$('#stn-'+s.stn);sg.classList.add('go');
+ const[ex,ey]=ST[s.stn];
+ await Promise.all(s.need.filter(i=>typeOf(i)==='s').map(i=>{const o=M[i];return tw(o,{x:o.x+(ex-o.x)*.2,y:o.y+(ey-o.y)*.2},400)}));
+ for(const ph of s.ph){const toks=[];
+  await Promise.all(ph.mv.map((mv,k)=>wait((mv.d||0)*1000).then(async()=>{
+   let a;if(mv.f==='enz')a=[ex,ey-MR*.9];else{const o=M[mv.f[0]];a=world(o,mv.f[1]);hide(o,mv.f[1])}
+   const b=mv.to==='away'?F(LY.away):mv.to==='out'?F(LY.out):world(M[mv.to[0]],mv.to[1]);
+   const tk=await token(mv.l,a,b,mv.via?world(M[mv.via]):null,mv.via?1300:1000);toks[k]=tk;
+   if(mv.to==='away')tw(tk,{o:0},350)})));
+  if(gen!==my)return;await wait(150);
+  const fresh=[];
+  for(const[pid,at,hl]of ph.pr){let x,y;if(at.startsWith('tok')){const t=toks[+at.slice(3)];x=t.x;y=t.y}else{x=M[at].x;y=M[at].y}
+   const o=mk(pid,x,y,hl,'mol prod','p_'+pid);o.o=0;o.s=.6;apply(o);fresh.push(o)}
+  toks.forEach(t=>t&&tw(t,{o:0},300).then(()=>t.g.remove()));
+  ph.pr.forEach(([,at])=>{if(M[at])tw(M[at],{o:0},350)});
+  await Promise.all(fresh.map(o=>tw(o,{o:1,s:.85},450)));
+  ph.pr.forEach(([,at])=>{if(M[at]){M[at].g.remove();delete M[at]}});
+  fresh.forEach(o=>{M[o.id]=o;o.g.querySelectorAll('.hl').forEach(h=>h.animate([{opacity:.3},{opacity:1}],{duration:400,iterations:4,direction:'alternate'}))});
+  await wait(ph===s.ph[s.ph.length-1]?700:500)}
+ if(gen!==my)return;sg.classList.remove('go');
+ const outs=Object.values(M).filter(o=>o.g.classList.contains('prod'));
+ await wait(300);
+ finish()}
+function finish(){const s=st();busy=true;done.add(si);$('#rail').querySelector(`[data-i="${si}"]`).classList.add('ok');
+ $('#eq').textContent=s.eq;$('#facts').innerHTML=s.facts.map(f=>`<li>${f}</li>`).join('');$('#res').hidden=false;
+ if(si<STEPS.length-1){setStatus(`Done. Next: ${STEPS[si+1].t}`);const my=gen;auto=setTimeout(()=>{if(gen===my)advance()},2600)}else setStatus('Done. That\'s every step.')}
+async function advance(){const s=st(),n=si+1,N=STEPS[n],my=gen;{const ly=layout((N.sort?Object.keys(N.sort):N.need).length,!!N.sort),o=frameO(N,ly);cam=[o[0],o[1],ly.FW,ly.FH]}
+ const cur=s.stn&&$('#stn-'+s.stn),nx=N.stn&&$('#stn-'+N.stn);if(cur&&N.stn!==s.stn)cur.classList.add('dim');if(nx)nx.classList.remove('dim');
+ ['#cards','#slotg'].forEach(q=>{const e=$(q);if(e)e.style.opacity=0});
+ const hand={},jobs=[];
+ for(const o of Object.values(M)){
+  if(o.g.classList.contains('prod')){const p=(s.ex&&s.ex[o.id])||[],need=(N.need||[]).includes(o.id),pk=(s.park||[]).includes(o.id);
+   if(need||pk)jobs.push(along(o,p,p.length?1500:300,{s:.6}).then(()=>{if(need)hand[o.id]=[o.x,o.y,o.s];else parked[o.id]=[o.x,o.y]}));
+   else if(p.length)jobs.push(along(o,p,1500,{s:.5}).then(()=>tw(o,{o:0},350)));
+   else jobs.push(tw(o,{o:0},400))}
+  else jobs.push(tw(o,{o:0},400))}
+ await Promise.all(jobs);if(gen!==my)return;go(n,hand)}
+/* ---------- hints ---------- */
+function nextPiece(){const s=st();if(s.sort)return Object.keys(s.sort).find(k=>!sorted[k]);return s.need.find(id=>!slots.some(q=>q.id===id))}
+function targetOf(id){const s=st();if(s.sort){const k=Object.values(sorted).filter(v=>v===s.sort[id]).length;return[...F(LY.stack(LY.bins[s.sort[id]],k)),LY.ss]}const q=slots.find(q=>q.t===typeOf(id)&&!q.id);return q?[q.x,q.y,typeOf(id)==='s'?.8:1]:null}
+async function ghost(){if(busy||ghostOn||drag||ov||(!st().syn&&!hintsOn))return;let o,t;
+ if(st().syn){const r=selAA?planFor(selAA):(synHints?synNext():null);if(!r)return;o=synSrc(r.p.find(p=>synSrc(p)));const tg=M['n_'+r.t]||M['b_'+r.t];const q=tg?[tg.x,tg.y]:qp(r.t);t=[q[0],q[1],o.s]}
+ else{const id=nextPiece();if(!id)return;o=M[id];t=targetOf(id)}if(!o||!t)return;
+ const g=o.g.cloneNode(true);g.style.pointerEvents='none';g.classList.remove('mol');$('#toks').appendChild(g);const q={g,x:o.x,y:o.y,s:o.s,o:0};ghostOn=q;apply(q);
+ await tw(q,{o:.35},250);if(ghostOn!==q)return;await tw(q,{x:t[0],y:t[1],s:t[2]},1200);if(ghostOn!==q)return;await tw(q,{o:0},400);g.remove();if(ghostOn===q){ghostOn=null;lastAct=Date.now()-1800}}
+let hintsOn=true;try{hintsOn=localStorage.getItem('bmsc3401-exam3-labhints')!=='0'}catch(_){}
+function ghostKill(){lastAct=Date.now();if(ghostOn){ghostOn.g.remove();ghostOn=null}}
+setInterval(()=>{if(Date.now()-lastAct>3200&&!document.hidden)ghost()},300);
+/* ---------- controls ---------- */
+$('#show').onclick=async()=>{if(busy||ov)return;ghostKill();if(st().syn){if(selAA){const want=selAA;let r;while(!built.has(want)&&(r=planFor(want))){const src=synSrc(r.p.find(p=>synSrc(p)));const o=mk(src.id,src.x,src.y,[],'mol','drag');o.s=src.s;apply(o);const tg=M['n_'+r.t]||M['b_'+r.t];const q=tg?[tg.x,tg.y]:qp(r.t);await tw(o,{x:q[0],y:q[1]},600);await synBuild(r,o);await wait(250)}return}const r=synNext();if(r){const src=synSrc(r.p.find(p=>synSrc(p)));const o=mk(src.id,src.x,src.y,[],'mol','drag');o.s=src.s;apply(o);const tg=M['n_'+r.t]||M['b_'+r.t];const q=tg?[tg.x,tg.y]:qp(r.t);await tw(o,{x:q[0],y:q[1]},600);await synBuild(r,o)}return}busy=true;let id;
+ while((id=nextPiece())){const o=M[id];if(!targetOf(id))break;$('#mols').appendChild(o.g);busy=false;const ok=await attempt(id,st().sort?st().sort[id]:'enz');if(!ok||busy)break;busy=true;await wait(200)}};
+$('#reset').onclick=()=>{parked={};if(st().syn){built.clear();selAA=null}render()};
+$('#mapbtn').onclick=()=>{ov=!ov;ghostKill();$('#mapbtn').setAttribute('aria-pressed',ov);
+ document.querySelectorAll('.stn').forEach(g=>{g.classList.toggle('jump',ov);if(ov)g.classList.remove('dim');else if(g.id!=='stn-'+st().stn)g.classList.add('dim')});
+ ['#cards','#mols','#toks'].forEach(q=>{const e=$(q);if(e)e.style.opacity=ov?0:1});
+ setStatus(ov?'The whole map. Tap any enzyme to go to its step.':st().goal)};
+const go=(i,hand)=>{if(i<0||i>=STEPS.length)return;if(!hand)parked={};si=i;render(hand||{});try{history.replaceState(null,'','#step-'+(i+1))}catch(_){}};
+$('#hints').checked=hintsOn;$('#hints').onchange=e=>{ghostKill();if(st().syn){synHints=e.target.checked;return}hintsOn=e.target.checked;try{localStorage.setItem('bmsc3401-exam3-labhints',hintsOn?'1':'0')}catch(_){}};
+$('#aal').onclick=e=>{const b=e.target.closest('button');if(b&&!busy)pickAA(b.dataset.aa)};
+$('#prev').onclick=()=>go(si-1);$('#next').onclick=()=>go(si+1);
+$('#rail').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+let pw=null;new ResizeObserver(()=>{const w=sv.clientWidth<639;if(pw!==null&&w!==pw)render();pw=w}).observe(sv);
+const h=/^#step-(\d+)$/.exec(location.hash);si=h?Math.min(STEPS.length,+h[1])-1:0;render();vb=[...cam];vb=[cam[0]-200,cam[1]-120,cam[2]+400,cam[3]+240];camTick();
+}
+</script>
+</body>
+</html>

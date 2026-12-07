@@ -1,7 +1,7 @@
 # Builds ../../biochem-exam3.html from template + data. Run: python3 build.py
 # Module files that don't exist yet are skipped, so the site builds at every stage.
 import json, os, re
-VERSION = "v1.9"
+VERSION = "v1.10"
 MODULES = ["m6.js", "m7.js"]
 here = os.path.dirname(os.path.abspath(__file__))
 rd = lambda f: open(os.path.join(here, f), encoding="utf-8").read() if os.path.exists(os.path.join(here, f)) else ""
@@ -30,6 +30,8 @@ root = os.path.join(here, "..", "..")
 dims = {}
 for src in sorted(set(re.findall(r'(?:lectures/biochem-exam3/img|images/biochem-exam3-feedback)/[^"\s]+\.webp', data))):
     dims[src] = webp_size(os.path.join(root, src))
+lab = rd("lab.html")
+data += "\nconst LAB_SRC=" + json.dumps(lab).replace("</", "<\\/") + ";\n"
 data = "const IMGDIM=" + json.dumps(dims, separators=(",", ":")) + ";\n" + data
 out = rd("template.html").replace("__DATA__", data).replace("__VERSION__", VERSION)
 dst = os.path.join(here, "..", "..", "biochem-exam3.html")
