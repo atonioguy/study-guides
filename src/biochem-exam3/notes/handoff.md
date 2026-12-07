@@ -232,3 +232,6 @@ Antonio: the longest option was too often the right one, and right answers read 
 
 ## v1.17 (Dec 7)
 - Build "?" spots: tooltip is built live by `qTip(o)`: "<Amino acid> goes here", the chemistry from `QH` (what the precursor is and what glutamate/glutamine/THF/methionine does to it), "Build first:" chain from `needs(o)`, and with Hints on (or that amino acid selected) the exact "Next move".
+
+## v1.18 (Dec 7)
+- Sorter: category boxes (`.bin2`) no longer have tooltips; only the sorted amino acids inside them do.
