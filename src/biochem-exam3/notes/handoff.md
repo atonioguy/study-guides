@@ -215,3 +215,11 @@ Antonio: the longest option was too often the right one, and right answers read 
 
 ## v1.14 (Dec 6)
 - No more auto-advance. `finish()` stops on the finished frame; the key points card gets a "Next: <step> →" button (`#nextb`). It plays the product hand-off (`advance()`) right after finishing a map step, otherwise jumps with `go(si+1)`. On the following step the previous step's key points stay but are greyed (`.res.prev`) and labelled "Previous step: …".
+
+## v1.15 (Dec 7)
+- Removed status chatter ("Reacting…", "Done…", "finished reaction", "All N built/sorted", "CPS I is on"); the message box only shows feedback, wrong-drop errors and tap explanations.
+- Previous-step key points: `#res.prev` (the card's classes are `card2 kp`, not `res`, which is why v1.14's grey never showed) uses muted text and a dashed border.
+- Mini-map `#loc` smaller, 50% opacity until hover/focus; "Liver · mitochondrial matrix" / "Muscle (any cell)" split into main label + `<small>` sub-label.
+- Removed the "Watch why" tool button. Sorting a ketogenic or "both" amino acid (and tapping one) ends its line with an inline "See why →" link (`SEEWHY`, `.linkb`) that opens the carbon-count overlay.
+- Map overview: `#sv.ovm` makes only stations clickable (hidden cards/slots/bins used to swallow clicks, e.g. from Phe → Tyr / PKU). Hovering a station peeks its pill(s) in `#track` (`.peek`) and shows `stnTip()` (enzyme, location, step name + equation).
+- Sort, the four "both" amino acids: `BOTH(id)` says which product makes each glucogenic vs ketogenic; diagram chips (`.dgc[data-at]`) tooltip/tap use `ATX(id,en)` ("Glucogenic here…" / "Ketogenic here…").
