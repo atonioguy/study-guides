@@ -209,3 +209,6 @@ Antonio: the longest option was too often the right one, and right answers read 
 - Desktop hover tooltips are back (`hoverTip`), including hints on empty spots (`data-tip`: Build "?" spots, enzyme docking spots, the active enzyme, sort boxes); taps still open details in the side panel. Board text larger (enzyme 24, names 20, atoms 18; Build board names 24); long names wrap to two lines (`nmT`).
 - Side panel has a fixed height on desktop (internal scroll), so the page never changes height while you work (checked: iframe height constant through a full run).
 - Clicking a finished step shows its finished state (products on the enzyme, cofactor/activator still docked, Key points); Reset replays it.
+
+## v1.13 (Dec 6)
+- Sort step: "Watch why" button (also "Watch the carbons" in the detail card of any ketogenic or "both" amino acid) opens an overlay (`#why`, `playWhy()`) that counts carbons as dots on two citric acid cycles: acetyl CoA (2 C) joins oxaloacetate, two CO2 leave, net 0 oxaloacetate; glutamate's α-ketoglutarate (5 C) loses one CO2 and becomes a second oxaloacetate that leaves for glucose. `whyGen` cancels a running play; leaving the step closes it.

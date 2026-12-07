@@ -56,6 +56,20 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .gs button:hover{background:#ffffff26}
 .gs button[aria-current=true]{background:#fff;color:#7a1f2b}.gs button[aria-current=true]::before{background:#7a1f2b66}.gs button[aria-current=true].ok::before{background:#16a34a}
 .loc[hidden]{display:none}
+.why{position:absolute;inset:0;z-index:7;background:var(--bgmap);isolation:isolate}.why[hidden]{display:none}
+#whysv{position:absolute;inset:0;width:100%;height:100%}
+.whybar{position:absolute;right:12px;top:12px;display:flex;gap:6px}
+.wt{font:800 24px Archivo,Inter,sans-serif;fill:var(--ink);text-anchor:middle}
+.wn{font:700 17px Inter,sans-serif;fill:var(--mute);text-anchor:middle;dominant-baseline:central}
+.wring{fill:none;stroke:var(--mute);stroke-width:3;opacity:.45}
+.wcap{font:600 19px Inter,sans-serif;fill:var(--ink);text-anchor:middle}
+.wp .wcap{font-size:16px}.wp .wtally{font-size:19px}.wp .wt{font-size:20px}
+.wtally{font:800 22px Archivo,Inter,sans-serif;text-anchor:middle}.wtally.z{fill:#6d28d9}.wtally.p{fill:#b7791f}
+.wd{stroke:#fff;stroke-width:1.5}.wd.o{fill:#e7a21a}.wd.a{fill:#8b5cf6}.wd.s{fill:#0f9f8f}
+.wco{font:800 18px Inter,sans-serif;fill:var(--mute);text-anchor:middle}
+.wglc{font:800 20px Archivo,Inter,sans-serif;fill:#b7791f;text-anchor:middle}
+.wleg{font:600 15px Inter,sans-serif;fill:var(--mute)}
+.linkb{min-height:34px!important;font-size:14px;margin-top:4px}
 .loc{position:absolute;right:10px;bottom:10px;z-index:4;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 8px;border-radius:12px;background:light-dark(#ffffffe8,#1d1315e8);border:1px solid var(--line);box-shadow:0 4px 14px #0002}
 .mini{width:96px;height:60px;display:block}.mini[hidden]{display:none}
 #locl{font-size:13px;font-weight:700;max-width:150px;line-height:1.25}
@@ -189,10 +203,10 @@ dl.det{margin:4px 0 0}dl.det dt{font-size:12.5px;font-weight:700;color:var(--mut
 .synb .nm{font-size:24px}.synb .at{font-size:20px}.synb .cl{font-size:19px}
 </style>
 <main class="wrap"><div class="lay">
-  <div class="stagecol"><div class="stagebox"><div class="tip" id="tip" hidden></div><div class="loc" id="loc"><svg class="mini" id="mini" viewBox="0 0 1600 1000" aria-hidden="true"></svg><span id="locl"></span><button id="mapbtn" aria-pressed="false" aria-label="Zoom out to the whole map" title="Zoom out to the whole map"></button></div><svg id="sv" viewBox="0 0 1100 684" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Interactive board"></svg></div></div>
+  <div class="stagecol"><div class="stagebox"><div class="tip" id="tip" hidden></div><div class="why" id="why" hidden><svg id="whysv" viewBox="0 0 1100 684" role="img" aria-label="Carbon counting animation"></svg><div class="whybar"><button id="whyre">Replay</button><button id="whyx">Close</button></div></div><div class="loc" id="loc"><svg class="mini" id="mini" viewBox="0 0 1600 1000" aria-hidden="true"></svg><span id="locl"></span><button id="mapbtn" aria-pressed="false" aria-label="Zoom out to the whole map" title="Zoom out to the whole map"></button></div><svg id="sv" viewBox="0 0 1100 684" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Interactive board"></svg></div></div>
   <aside class="side" id="side">
     <div class="what"><h2 id="title"></h2><p class="goal" id="goal"></p></div>
-    <div class="tools2"><button id="show">Show me</button><button id="showall" hidden>Show all</button><button id="reset">Reset</button><button id="hints" aria-pressed="true">Hints</button></div>
+    <div class="tools2"><button id="show">Show me</button><button id="showall" hidden>Show all</button><button id="whybtn" hidden>Watch why</button><button id="reset">Reset</button><button id="hints" aria-pressed="true">Hints</button></div>
     <div class="aal" id="aal" hidden></div>
     <section class="card2 msg" id="msgbox" hidden aria-live="polite"><p class="mt" id="msgh"></p><p id="status"></p><dl class="det" id="detail"></dl></section>
     <section class="card2 kp" id="res" hidden><h3 id="lr">Key points</h3><p class="eq" id="eq"></p><ul class="facts" id="facts"></ul></section>
@@ -528,7 +542,7 @@ function fit(){const box=$('.stagebox'),side=$('#side');if(!box)return;const W=d
  const top=$('.bar').getBoundingClientRect().top,st0=box.getBoundingClientRect().top;const h=Math.max(380,av-(st0-top)-14);
  box.style.maxWidth=Math.max(660,Math.floor(h*1100/684))+'px';requestAnimationFrame(()=>{side.style.height=W>=1080?Math.round(box.getBoundingClientRect().height)+'px':''})}
 addEventListener('resize',fit);try{document.fonts.ready.then(fit)}catch(_){}
-function aal(){const el=$('#aal'),s=st();$('#showall').hidden=!(s.syn||s.sort2);requestAnimationFrame(fit);el.hidden=!s.syn;if(!s.syn)return;
+function aal(){const el=$('#aal'),s=st();$('#showall').hidden=!(s.syn||s.sort2);$('#whybtn').hidden=!s.sort2;$('#why').hidden=true;whyGen++;requestAnimationFrame(fit);el.hidden=!s.syn;if(!s.syn)return;
  el.innerHTML=`<p class="aah">Amino acids <span id="prog"></span></p>`+AAG.map(([g,ids])=>`<span class="g">${g}</span>`+ids.map(id=>`<button data-aa="${id}" class="${built.has(id)?'b':''}" aria-pressed="${selAA===id}">${NAME[id]}</button>`).join('')).join('')}
 function markSel(){const g=$('#mark');if(!g)return;g.innerHTML='';const r=planFor(selAA);if(!r)return;const tg=M['n_'+r.t]||M['b_'+r.t],q=tg?[tg.x,tg.y]:qp(r.t);
  g.innerHTML=`<circle class="mark" cx="${q[0]}" cy="${q[1]}" r="${port?46:58}"/>`}
@@ -586,13 +600,49 @@ async function sortDrop(o,k){const id=o.id;if(CAT(id)!==k){sortStatus(sortWrong(
  busy=false;lastAct=Date.now();
  if(Object.keys(sorted2).length===20){sortStatus('All 20 sorted. Tap any name to see why it belongs there.');done.add(si);head(st());const s=st();kpPrev=si;showKP()}
  return true}
+/* ---------- why acetyl CoA can't make glucose: carbon counting ---------- */
+let whyGen=0;
+async function playWhy(){const me=++whyGen,w=$('#why'),g=$('#whysv');w.hidden=false;hideTip();
+ const P=sv.clientWidth<639,W=P?500:1100,H=P?905:684;g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.classList.toggle('wp',P);
+ const C=P?[[250,255],[250,665]]:[[285,350],[815,350]],R=P?105:135,ang={oaa:180,cit:270,akg:0,succ:60,fum:120};
+ const at=(i,k,dr=0)=>{const a=ang[k]*Math.PI/180;return[C[i][0]+(R+dr)*Math.cos(a),C[i][1]+(R+dr)*Math.sin(a)]};
+ const nm={oaa:'Oxaloacetate',cit:'Citrate',akg:'α-Ketoglutarate',succ:'Succinyl CoA',fum:'Fumarate'};
+ let h='';[0,1].forEach(i=>{h+=`<circle class="wring" cx="${C[i][0]}" cy="${C[i][1]}" r="${R}"/>`;for(const k in ang){const[x,y]=at(i,k,P?52:62);h+=`<text class="wn" x="${x}" y="${y}">${nm[k]}</text>`}
+  h+=`<text class="wt" x="${C[i][0]}" y="${C[i][1]-R-(P?72:88)}">${i?'Glucogenic: glutamate\'s α-ketoglutarate':'Ketogenic: acetyl CoA'}</text><text class="wcap" id="cap${i}" x="${C[i][0]}" y="${C[i][1]+R+(P?70:95)}"></text><text class="wtally" id="tal${i}" x="${C[i][0]}" y="${C[i][1]+R+(P?100:130)}"></text>`});
+ const gx=P?C[1][0]-195:C[1][0]-R-150,gy=P?C[1][1]-R-20:C[1][1]-R-40;
+ h+=`<text class="wglc" x="${gx}" y="${gy}" id="wglc" opacity="0">→ glucose</text>`;
+ h+=P?'':`<g class="wleg"><circle class="wd o" cx="40" cy="${H-30}" r="8"/><text x="54" y="${H-25}">carbons of the oxaloacetate already in the cycle</text><circle class="wd a" cx="430" cy="${H-30}" r="8"/><text x="444" y="${H-25}">acetyl CoA carbons</text><circle class="wd s" cx="640" cy="${H-30}" r="8"/><text x="654" y="${H-25}">amino acid skeleton carbons</text></g>`;
+ h+='<g id="wl"></g>';g.innerHTML=h;const L=g.querySelector('#wl');
+ const cap=(i,s)=>{const e=g.querySelector('#cap'+i);if(e)e.textContent=s};const ok=()=>me===whyGen;
+ function cl(cols,x,y){const e=document.createElementNS(NS,'g'),o={g:e,x,y,s:1,o:1,c:[...cols]};draw(o);L.appendChild(e);apply(o);return o}
+ function draw(o){const n=o.c.length,per=n>4?3:n,rows=Math.ceil(n/per);o.g.innerHTML=o.c.map((c,j)=>{const r=Math.floor(j/per),cIn=j%per,inRow=Math.min(per,n-r*per);return `<circle class="wd ${c}" cx="${(cIn-(inRow-1)/2)*18}" cy="${(r-(rows-1)/2)*18}" r="8"/>`}).join('')}
+ async function co2(o,i){const c=o.c.shift();draw(o);const e=document.createElementNS(NS,'g'),q={g:e,x:o.x,y:o.y,s:1,o:1};e.innerHTML=`<circle class="wd ${c}" r="8"/><text class="wco" y="-14">CO₂</text>`;L.appendChild(e);apply(q);
+  const d=i?1:-1;await tw(q,{x:o.x+(P?70:90)*(i?1:1),y:o.y-(P?50:70),o:0},1300)}
+ const IN=P?-26:-32;const mv=(o,k,i,ms=1100)=>{const[x,y]=at(i,k,IN);return tw(o,{x,y},ms)};
+ const left=async()=>{const[ox,oy]=at(0,'oaa',IN);const oa=cl(['o','o','o','o'],ox,oy);const[cx,cy]=at(0,'cit',IN);const ac=cl(['a','a'],cx-(P?70:120),cy-(P?40:70));
+  cap(0,'Acetyl CoA (2 C) must join an oxaloacetate (4 C).');await wait(2200);if(!ok())return;
+  await Promise.all([mv(oa,'cit',0,1300),tw(ac,{x:cx,y:cy},1300)]);ac.g.remove();oa.c=['o','o','o','o','a','a'];draw(oa);cap(0,'Citrate: 6 carbons.');await wait(1500);if(!ok())return;
+  await mv(oa,'akg',0);co2(oa,0);cap(0,'One carbon leaves as CO₂.');await wait(1500);if(!ok())return;
+  await mv(oa,'succ',0);co2(oa,0);cap(0,'A second carbon leaves as CO₂.');await wait(1500);if(!ok())return;
+  await mv(oa,'fum',0);await mv(oa,'oaa',0);cap(0,'Back to one oxaloacetate: 2 in, 2 out.');await wait(1200);if(!ok())return;
+  const tl=g.querySelector('#tal0');tl.classList.add('z');tl.textContent='Oxaloacetate: 1 → 1. Net 0, no glucose.'};
+ const right=async()=>{const[ox,oy]=at(1,'oaa',IN);const oa=cl(['o','o','o','o'],ox,oy);const[kx,ky]=at(1,'akg',IN);const sk=cl(['s','s','s','s','s'],kx+(P?70:120),ky-(P?50:80));
+  cap(1,'Enters as α-ketoglutarate (5 C). No oxaloacetate used.');await wait(2200);if(!ok())return;
+  await tw(sk,{x:kx,y:ky},1300);await wait(1400);if(!ok())return;
+  await mv(sk,'succ',1);co2(sk,1);cap(1,'One carbon leaves as CO₂: 4 left.');await wait(1500);if(!ok())return;
+  await mv(sk,'fum',1);const[fx,fy]=at(1,'oaa',IN);await tw(sk,{x:fx,y:fy+(P?28:34)},1100);cap(1,'Now there are two oxaloacetates.');await wait(1800);if(!ok())return;
+  const gl=g.querySelector('#wglc');gl.setAttribute('opacity','1');await tw(sk,{x:gx,y:gy+(P?26:30)},1300);cap(1,'The extra one can leave for gluconeogenesis.');await wait(900);if(!ok())return;
+  const tl=g.querySelector('#tal1');tl.classList.add('p');tl.textContent='Oxaloacetate: 1 → 2. +1 → glucose.'};
+ await Promise.all([left(),right()])}
+$('#whybtn').onclick=()=>playWhy();$('#whyre').onclick=()=>playWhy();$('#whyx').onclick=()=>{whyGen++;$('#why').hidden=true};
+$('#side').addEventListener('click',e=>{if(e.target.closest('[data-why]'))playWhy()});
 const sortNext=()=>AAS.find(a=>!sorted2[a]);
 const canDrag=(id,key)=>(key.startsWith('pc_')||(key.startsWith('b_')&&(id==='glu'||id==='gln')))&&REC.some(r=>r.p.includes(key.startsWith('pc_')?key.slice(3):id)&&!built.has(r.out));
 function updDrag(){for(const k in M){const o=M[k];if(!o||!o.g||!st().syn)continue;o.g.classList.toggle('fixed',!canDrag(o.id,k))}}
 const synNext=()=>REC.find(r=>!built.has(r.out)&&r.p.some(p=>synSrc(p))&&(PRE.includes(r.t)||built.has(r.t)||r.t===r.out));
 /* ---------- tooltips ---------- */
 function explain(g){if(g.dataset.aa){const id=g.dataset.aa,c=CAT(id),e=ENT[id].map(x=>ENM[x]).join(', ');
-  showDetail(NAME[id],`${BIN[c]}. Carbons enter at ${e}.`,[['Why',c==='b'?'One piece can become glucose (via a new oxaloacetate); the other only becomes ketone bodies.':c==='g'?'Every piece can become a new oxaloacetate, so it can make glucose.':'It only reaches acetyl CoA / acetoacetyl CoA, which can\'t make net glucose: ketone bodies or fat only.']]);return}
+  showDetail(NAME[id],`${BIN[c]}. Carbons enter at ${e}.`,[...(c!=='g'?[['See it','<button class="linkb" data-why>Watch the carbons</button>']]:[]),['Why',c==='b'?'One piece can become glucose (via a new oxaloacetate); the other only becomes ketone bodies.':c==='g'?'Every piece can become a new oxaloacetate, so it can make glucose.':'It only reaches acetyl CoA / acetoacetyl CoA, which can\'t make net glucose: ketone bodies or fat only.']]);return}
  const id=g.dataset.m;if(!id)return;const inf=INFO[id],nm=NAME[id]||(BADGE[id]&&BADGE[id][0])||id;
  const r=st().syn&&built.has(id)&&g.dataset.id==='b_'+id&&REC.find(q=>q.out===id);if(!inf&&!r)return;
  const rows=[];if(r)rows.push(['How it was made',r.e]);else if(inf)rows.push(['Where it comes from',inf[0]]);if(inf)rows.push(['What it does',inf[1]]);showDetail(nm,'',rows)}
