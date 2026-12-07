@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Molecule lab</title>
+<title>M6 visualizer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -37,10 +37,45 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .rail button.ok::after{content:" ✓"}
 .rail button[aria-current=true]{background:#fff;color:#7a1f2b}
 </style>
-<header class="bar"><nav class="rail" id="rail" aria-label="Steps"></nav></header>
+<header class="bar"><nav class="secs" id="secs" aria-label="Sections"></nav></header>
 
 <style>
-.wrap{max-width:1280px;margin:0 auto;padding:8px max(3vw,16px) 32px}
+.wrap{max-width:1440px;margin:0 auto;padding:10px max(2vw,14px) 28px}
+.secs{display:flex;flex-wrap:wrap;gap:4px}
+.secs button{min-height:36px;padding:0 14px;font-size:14px;border:0;background:#ffffff1f;color:#fff;border-radius:999px}
+.secs button:hover{background:#ffffff38}
+.secs button[aria-current=true]{background:#fff;color:#7a1f2b}
+.secs .ct{font-size:12px;font-weight:700;margin-left:6px;opacity:.8}
+.lay{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+@media(max-width:1079px){.lay{grid-template-columns:minmax(0,1fr)}}
+.side{display:flex;flex-direction:column;gap:12px;overflow:auto;min-height:0;padding-right:2px}
+.stepnav{display:flex;align-items:flex-start;gap:6px}
+.stepnav .steps{display:flex;flex-wrap:wrap;gap:4px;flex:1}
+.stepnav .steps button{min-height:34px;padding:0 12px;font-size:13px;border-radius:999px}
+.stepnav .steps button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stepnav .steps button.ok::after{content:" ✓"}
+.arrow{min-height:34px!important;width:34px;padding:0;border-radius:999px;font-size:18px;line-height:1}
+.arrow:disabled{opacity:.35;cursor:default}
+.what h2{font:800 23px/1.15 Archivo,Inter,sans-serif;letter-spacing:-.01em;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.meta .where{margin:0}
+.prog{font-size:13px;font-weight:700;color:var(--mute)}
+.goal{margin:8px 0 0;font-size:16px;line-height:1.45}
+.tools2{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tools2 button{min-height:38px}
+#show{background:var(--band);border-color:var(--band);color:#fff}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.msg .mt{font:800 18px/1.2 Archivo,Inter,sans-serif;margin:0 0 4px}
+.msg .mt:empty{display:none}
+#status{margin:0;font-size:15.5px;line-height:1.5}#status:empty{display:none}
+#status.bad{color:var(--acc);font-weight:600}
+dl.det{margin:4px 0 0}dl.det dt{font-size:12px;font-weight:700;color:var(--mute);margin-top:8px}dl.det dd{margin:2px 0 0;font-size:15px;line-height:1.45}
+.kp h3{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--mute)}
+.kp .eq{font-weight:700;font-size:15.5px;line-height:1.4;margin:0 0 8px}
+.kp .facts{margin:0;padding-left:1.1em;font-size:15px;line-height:1.45}.kp .facts li{margin:0 0 5px}
+.meta .hint{margin-left:auto;min-height:28px!important;font-size:14px;padding:0}.meta .hint input{width:18px;height:18px}
+.side .aal{margin:0;gap:4px}.side .aal button{min-height:30px;padding:0 9px}
+.side .aal{margin:0}.side .aal .g{width:100%;margin:4px 0 0}
 .head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin-bottom:6px}
 .head h2{font:800 clamp(20px,2.2vw,26px)/1.1 Archivo,Inter,sans-serif;letter-spacing:-.02em;margin:0}
 .where{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);margin-left:8px;vertical-align:middle;white-space:nowrap}
@@ -132,13 +167,17 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .lin{stroke:var(--mute);stroke-width:2;stroke-dasharray:3 6;opacity:.7}
 .mol.fixed{cursor:help}
 </style>
-<main class="wrap">
-  <div class="head"><h2><span id="title"></span><span class="where" id="where"></span></h2><div class="nav"><button id="prev">◀ Back</button><button id="next">Skip ▶</button></div></div>
-  <div class="aal" id="aal" hidden></div>
-  <div class="stagebox"><div class="tip" id="tip" hidden></div><svg id="sv" viewBox="0 0 1100 684" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Body map with enzyme stations"></svg></div>
-  <div class="under"><div class="status" id="status" aria-live="polite"></div><div class="tools"><label class="hint"><input type="checkbox" id="hints" checked> Hints</label><button id="mapbtn" aria-pressed="false">Map</button><button id="show">Show me</button><button id="showall" hidden>Show all</button><button id="reset">Reset</button></div></div>
-  <section class="res" id="res" hidden><div><p class="lr" id="lr">Last reaction</p><p class="eq" id="eq"></p></div><ul class="facts" id="facts"></ul></section>
-</main>
+<main class="wrap"><div class="lay">
+  <div class="stagecol"><div class="stagebox"><svg id="sv" viewBox="0 0 1100 684" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Interactive board"></svg></div></div>
+  <aside class="side" id="side">
+    <div class="stepnav"><button class="arrow" id="prev" aria-label="Previous step">‹</button><div class="steps" id="rail" role="tablist" aria-label="Steps in this section"></div><button class="arrow" id="next" aria-label="Next step">›</button></div>
+    <div class="what"><h2 id="title"></h2><div class="meta"><span class="where" id="where"></span><span class="prog" id="prog"></span><label class="hint"><input type="checkbox" id="hints" checked> Hints</label></div><p class="goal" id="goal"></p></div>
+    <div class="tools2"><button id="show">Show me</button><button id="showall" hidden>Show all</button><button id="reset">Reset</button><button id="mapbtn" aria-pressed="false">Map</button></div>
+    <div class="aal" id="aal" hidden></div>
+    <section class="card2 msg" id="msgbox" hidden aria-live="polite"><p class="mt" id="msgh"></p><p id="status"></p><dl class="det" id="detail"></dl></section>
+    <section class="card2 kp" id="res" hidden><h3 id="lr">Key points</h3><p class="eq" id="eq"></p><ul class="facts" id="facts"></ul></section>
+  </aside>
+</div></main>
 
 <script>
 {
@@ -329,7 +368,11 @@ const bOff=t=>t==='e'?[MR*1.05,MR*.8]:[-MR*1.05,-MR*.75];
 let parked={},auto=null,si=0,M={},busy=false,done=new Set(),slots=[],lastAct=Date.now(),ghostOn=null,sorted={},O=[0,0],ov=false,vb=[0,0,1600,1000],cam=[0,0,900,560];
 const st=()=>STEPS[si];
 const F=(p)=>[O[0]+p[0],O[1]+p[1]];
-function setStatus(t,bad){const s=$('#status');s.textContent=t;s.classList.toggle('bad',!!bad)}
+function setStatus(t,bad){$('#msgh').textContent='';$('#detail').innerHTML='';const s=$('#status');s.textContent=t||'';s.classList.toggle('bad',!!bad);$('#msgbox').hidden=!t}
+function showDetail(title,text,rows){$('#msgh').textContent=title;const s=$('#status');s.textContent=text||'';s.classList.remove('bad');$('#detail').innerHTML=(rows||[]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');$('#msgbox').hidden=false}
+let kpPrev=-1;
+function showKP(){const i=done.has(si)?si:(kpPrev===si-1&&done.has(kpPrev)?kpPrev:-1),r=$('#res');if(i<0){r.hidden=true;return}const s=STEPS[i];
+ $('#lr').textContent=i===si?'Key points':'Just finished: '+s.t;$('#eq').textContent=s.eq;$('#facts').innerHTML=s.facts.map(f=>`<li>${f}</li>`).join('');r.hidden=false}
 const apply=o=>{o.g.setAttribute('transform',`translate(${o.x.toFixed(1)},${o.y.toFixed(1)}) scale(${o.s.toFixed(3)})`);o.g.style.opacity=o.o};
 const ease=u=>u<.5?2*u*u:1-((-2*u+2)**2)/2;
 let FAST=false,resFor=-1,resSel=0;
@@ -366,9 +409,12 @@ function render(hand={}){const s=st(),my=++gen;clearTimeout(auto);busy=false;sor
   if(hand[id]){start=hand[id]}else if(parked[id]){start=[...parked[id],.6];delete parked[id]}else if(arr[id]){start=[...arr[id][0],.6];path=arr[id].slice(1)}
   if(start){o.x=start[0];o.y=start[1];o.s=start[2]||.6;apply(o);busy=true;pend++;wait(200).then(()=>{if(gen!==my)return;along(o,[...path,[x,y]],1300,{s:LY.ts,o:1}).then(ready)})}
   else{o.x=x-(port?0:150);o.y=port?y-60:y;o.o=0;apply(o);busy=true;pend++;wait(350+i*120).then(()=>gen===my&&tw(o,{x,y,o:1},650).then(ready))}});
- head(s);aal();$('#hints').checked=hintsOn;setStatus(s.goal);lastAct=Date.now()}
-function head(s){if(resSel&&resFor!==si){$('#res').hidden=true;resSel=0;resFor=-1}$('#title').textContent=s.t;$('#where').textContent=s.where;
- let r='',sec='';STEPS.forEach((x,i)=>{if(x.sec!==sec){sec=x.sec;r+=`<span class="sec">${sec}</span>`}r+=`<button data-i="${i}" aria-current="${i===si}" class="${done.has(i)?'ok':''}">${x.k}</button>`});$('#rail').innerHTML=r}
+ head(s);aal();$('#hints').checked=hintsOn;setStatus('');lastAct=Date.now()}
+const SECS=[...new Set(STEPS.map(x=>x.sec))];
+function head(s){$('#title').textContent=s.t;$('#where').textContent=s.where;$('#goal').textContent=s.goal;
+ $('#secs').innerHTML=SECS.map(sec=>{const ids=STEPS.map((x,i)=>x.sec===sec?i:-1).filter(i=>i>=0),d=ids.filter(i=>done.has(i)).length;return `<button data-sec="${sec}" aria-current="${s.sec===sec}">${sec}<span class="ct">${d===ids.length?'✓':ids.length>1?d+'/'+ids.length:''}</span></button>`}).join('');
+ $('#rail').innerHTML=STEPS.map((x,i)=>x.sec===s.sec?`<button data-i="${i}" aria-current="${i===si}" class="${done.has(i)?'ok':''}">${x.k}</button>`:'').join('');
+ $('#prev').disabled=si===0;$('#next').disabled=si===STEPS.length-1;if(!s.syn&&!s.sort2)$('#prog').textContent='';showKP()}
 /* ---------- synthesis board ---------- */
 const SYN={L:{pg3:[170,90],pep:[170,225],pyr:[170,335],oaa:[170,455],akg:[170,585],ser:[420,90],gly:[665,52],cys:[665,138],tyr:[420,225],ala:[420,335],asp:[420,455],asn:[665,455],glu:[420,585],gln:[665,540],pro:[860,540],arg:[665,632],
   nh4:[1018,110],e4p:[1018,250],thf:[1018,390],met:[1018,530],bands:[[18,18,292,375,'Glycolysis'],[18,405,292,268,'Citric acid cycle']],card:[945,10,147,664],sc:.74},
@@ -403,7 +449,7 @@ function renderSyn(){const s=st();port=sv.clientWidth<639;Q=port?SYN.P:SYN.L;LY=
  PCS.forEach(id=>{const[x,y]=qp(id);const o=M['pc_'+id]=mk(id,x,y,[],'mol','pc_'+id);o.s=o.hs=Q.sc;apply(o)});
  head(s);aal();markSel();updDrag();$('#hints').checked=synHints;selAA?synStatus(planText(selAA)):synStatus();lastAct=Date.now()}
 function addLin(o){const a=qp(PAR[o]),b=qp(o),g=$('#lin');if(g)g.insertAdjacentHTML('beforeend',`<line class="lin" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`)}
-function synStatus(msg){setStatus(built.size===11?(msg||'All 11 built.'):(msg?msg+' ':'')+`(${built.size} of 11 built)`)}
+function synStatus(msg){$('#prog').textContent=`${built.size} of 11 built`;setStatus(msg||(built.size===11?'All 11 built. Tap any of them to see how it was made.':''))}
 const synSrc=p=>p==='glu'||p==='gln'?M['b_'+p]:M['pc_'+p];
 function synTarget(x,y){let best=null,bd=1e9;for(const id of[...PRE,...OUT]){const[px,py]=qp(id);const d=Math.hypot(px-x,py-y);if(d<bd){bd=d;best=id}}return bd<(port?60:75)?best:null}
 function synWrong(p,t){const don=p==='don'||p==='glu';
@@ -430,7 +476,7 @@ async function synBuild(r,src){busy=true;const tgt=M['n_'+r.t]||M['b_'+r.t],par=
  await tw(o,{x,y,s:Q.sc,o:1},850);o.hs=Q.sc;M['b_'+r.out]=o;built.add(r.out);addLin(r.out);
  o.g.querySelectorAll('.hl').forEach(h=>h.animate([{opacity:.3},{opacity:1}],{duration:400,iterations:4,direction:'alternate'}));
  busy=false;lastAct=Date.now();if(selAA&&built.has(selAA)){synStatus(r.e+' Pick another amino acid above.');selAA=null}else if(selAA)synStatus(r.e+' Next: '+planText(selAA));else synStatus(r.e);aal();markSel();updDrag();updDrag();
- if(built.size===OUT.length){done.add(si);$('#rail').querySelector(`[data-i="${si}"]`).classList.add('ok');const s=st();$('#eq').textContent=s.eq;$('#facts').innerHTML=s.facts.map(f=>`<li>${f}</li>`).join('');$('#res').hidden=false;resFor=si;resSel=0;$('#lr').textContent='Last reaction · '+st().t;synStatus('All 11 built. Tap or hover any of them to see how it was made.')}}
+ if(built.size===OUT.length){done.add(si);head(st());const s=st();kpPrev=si;showKP();synStatus('All 11 built. Tap any of them to see how it was made.')}}
 let synHints=false,selAA=null;
 const AAG=[['Glycolysis',['ser','gly','cys','tyr','ala']],['Citric acid cycle',['asp','asn','glu','gln','pro','arg']]];
 function planFor(aa,d=0){if(!aa||built.has(aa)||d>5)return null;const r=REC.find(q=>q.out===aa);
@@ -442,10 +488,10 @@ function planText(aa){const r=planFor(aa);if(!r)return`${NAME[aa]} is built.`;co
  const tn=r.t===r.out?`the ringed empty spot`:NAME[r.t].replace('α-K','α-k');
  const lc=x=>x.charAt(0).toLowerCase()+x.slice(1);return(r.out!==aa?`${NAME[aa]} needs ${lc(NAME[r.out])} first. Drag`:`${NAME[aa]}: drag`)+` ${sn} onto ${r.t===r.out?tn:lc(tn)}.`}
 /* fit: the whole lab (step buttons to the controls row) fits the window on desktop. --avail is the usable height, passed in by the study guide. */
-function fit(){const box=$('.stagebox');if(!box)return;const W=document.documentElement.clientWidth;if(W<700){box.style.maxWidth='';return}
+function fit(){const box=$('.stagebox'),side=$('#side');if(!box)return;const W=document.documentElement.clientWidth;if(W<700){box.style.maxWidth='';side.style.maxHeight='';return}
  const av=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--avail'))||innerHeight;
- const top=$('.bar').getBoundingClientRect().top,bot=$('.under').getBoundingClientRect().bottom,sh=box.getBoundingClientRect().height;
- const h=Math.max(380,av-(bot-top-sh)-10);box.style.maxWidth=Math.max(660,Math.floor(h*1100/684))+'px'}
+ const top=$('.bar').getBoundingClientRect().top,st0=box.getBoundingClientRect().top;const h=Math.max(380,av-(st0-top)-14);
+ box.style.maxWidth=Math.max(660,Math.floor(h*1100/684))+'px';requestAnimationFrame(()=>{side.style.maxHeight=W>=1080?Math.max(Math.round(box.getBoundingClientRect().height),Math.round(av-(side.getBoundingClientRect().top-top)-10))+'px':''})}
 addEventListener('resize',fit);try{document.fonts.ready.then(fit)}catch(_){}
 function aal(){const el=$('#aal'),s=st();$('#showall').hidden=!(s.syn||s.sort2);$('#mapbtn').hidden=!!(s.syn||s.sort2);requestAnimationFrame(fit);el.hidden=!s.syn;document.body.classList.toggle('syn',!!s.syn);if(!s.syn)return;
  el.innerHTML=AAG.map(([g,ids])=>`<span class="g">${g}</span>`+ids.map(id=>`<button data-aa="${id}" class="${built.has(id)?'b':''}" aria-pressed="${selAA===id}">${NAME[id]}</button>`).join('')).join('')}
@@ -484,7 +530,7 @@ function renderSort(){const s=st();SO=sortLayout();LY={FW:SO.FW,FH:SO.FH};O=[0,1
  AAS.forEach((id,i)=>{if(sorted2[id])return;const[x,y]=F(SO.chip(i));const g=document.createElementNS(NS,'g');g.setAttribute('class','mol chip');g.dataset.id='c_'+id;g.dataset.m=id;g.innerHTML=chipSVG(id,'n',SO.cw,SO.ch,SO.fs);$('#mols').appendChild(g);const o={id,key:'c_'+id,g,x,y,s:1,hs:1,o:1,home:[x,y]};apply(o);M['c_'+id]=o});
  for(const id of AAS)if(sorted2[id])fillSort(id,true);
  head(s);aal();$('#hints').checked=sortHints;sortStatus();lastAct=Date.now()}
-function sortStatus(m){const n=Object.keys(sorted2).length;setStatus(n===20?(m||'All 20 sorted. The diagram shows where each one enters.'):(m?m+' ':'')+`(${n} of 20 sorted)`);
+function sortStatus(m){const n=Object.keys(sorted2).length;$('#prog').textContent=`${n} of 20 sorted`;setStatus(m||(n===20?'All 20 sorted. Tap any name to see why it belongs there.':''));
  for(const k of['g','b','k']){const e=$('#bc-'+k);if(e)e.textContent=`${AAS.filter(a=>sorted2[a]&&CAT(a)===k).length} of ${AAS.filter(a=>CAT(a)===k).length}`}}
 function binAt(x,y){for(const k of['g','b','k']){const[bx,by,w,h]=SO.bins[k],[X,Y]=F([bx,by]);if(x>=X&&x<=X+w&&y>=Y&&y<=Y+h)return k}return null}
 function fillSort(id,instant,from){const cat=CAT(id),cls={g:'cg',k:'ck',b:'cb'}[cat];
@@ -503,31 +549,19 @@ async function sortDrop(o,k){const id=o.id;if(CAT(id)!==k){sortStatus(sortWrong(
  fillSort(id,false,[X,Y]);const c=CAT(id),e=ENT[id].map(x=>ENM[x]).join(', ');
  sortStatus(`${NAME[id]} → ${e}. ${c==='b'?'One piece makes glucose, one makes ketones.':c==='g'?'Can become glucose.':'Ketone bodies only.'}`);
  busy=false;lastAct=Date.now();
- if(Object.keys(sorted2).length===20){sortStatus('All 20 sorted. Tap or hover any name to see why it belongs there.');done.add(si);$('#rail').querySelector(`[data-i="${si}"]`).classList.add('ok');const s=st();$('#eq').textContent=s.eq;$('#facts').innerHTML=s.facts.map(f=>`<li>${f}</li>`).join('');$('#res').hidden=false;resFor=si;resSel=0;$('#lr').textContent='Last reaction · '+st().t}
+ if(Object.keys(sorted2).length===20){sortStatus('All 20 sorted. Tap any name to see why it belongs there.');done.add(si);head(st());const s=st();kpPrev=si;showKP()}
  return true}
 const sortNext=()=>AAS.find(a=>!sorted2[a]);
 const canDrag=(id,key)=>(key.startsWith('pc_')||(key.startsWith('b_')&&(id==='glu'||id==='gln')))&&REC.some(r=>r.p.includes(key.startsWith('pc_')?key.slice(3):id)&&!built.has(r.out));
 function updDrag(){for(const k in M){const o=M[k];if(!o||!o.g||!st().syn)continue;o.g.classList.toggle('fixed',!canDrag(o.id,k))}}
 const synNext=()=>REC.find(r=>!built.has(r.out)&&r.p.some(p=>synSrc(p))&&(PRE.includes(r.t)||built.has(r.t)||r.t===r.out));
 /* ---------- tooltips ---------- */
-let tipFor=null;
-function sortTip(id){const c=CAT(id),e=ENT[id].map(x=>ENM[x]).join(', ');
- return `<b>${NAME[id]}</b><p><span class="k">Group:</span> ${BIN[c]}</p><p><span class="k">Carbons enter at:</span> ${e}.</p><p>${c==='b'?'One piece can become glucose (via a new oxaloacetate); the other only becomes ketone bodies.':c==='g'?'Every piece can become a new oxaloacetate, so it can make glucose.':'It only reaches acetyl CoA / acetoacetyl CoA, which can\'t make net glucose: ketone bodies or fat only.'}</p>`}
-function panel(label,eq,facts){$('#lr').textContent=label;$('#eq').textContent=eq;$('#facts').innerHTML=facts.map(f=>`<li>${f}</li>`).join('');$('#res').hidden=false;resFor=si;resSel=1}
-function explain(g){if(g.dataset.aa){const id=g.dataset.aa,c=CAT(id),e=ENT[id].map(x=>ENM[x]).join(', ');const why=c==='b'?'One piece can become glucose (via a new oxaloacetate); the other only becomes ketone bodies.':c==='g'?'Every piece can become a new oxaloacetate, so it can make glucose.':'It only reaches acetyl CoA / acetoacetyl CoA, which can\'t make net glucose: ketone bodies or fat only.';
-  setStatus(`${NAME[id]}: ${BIN[c].toLowerCase()}. Carbons enter at ${e}.`);panel('Selected · '+NAME[id],`${NAME[id]} → ${e}`,[`Group: ${BIN[c]}.`,why]);return}
- const id=g.dataset.m;if(st().syn&&built.has(id)&&g.dataset.id==='b_'+id){const r=REC.find(q=>q.out===id),inf=INFO[id]||['',''];setStatus(r.e);panel('Selected · '+NAME[id],r.e,[`From: ${inf[0]}`,`Role: ${inf[1]}`])}}
-function showTip(g){const tip=$('#tip');let html;
- if(g.dataset.aa){html=sortTip(g.dataset.aa)}
- else{const id=g.dataset.m;if(!id)return;const inf=INFO[id];if(!inf){hideTip();return}
-  const nm=NAME[id]||(BADGE[id]&&BADGE[id][0])||id;const sort=st().sort,r=st().syn&&built.has(id)&&g.dataset.id==='b_'+id&&REC.find(q=>q.out===id);
-  html=`<b>${nm}</b>${r?`<p><span class="k">How it was built:</span> ${r.e}</p>`:`<p><span class="k">From:</span> ${inf[0]}</p>`}${sort?'':`<p><span class="k">Role:</span> ${inf[1]}</p>`}`}
- tip.innerHTML=html;
- tip.hidden=false;tipFor=g;const box=$('.stagebox').getBoundingClientRect(),r=g.getBoundingClientRect(),tw_=tip.offsetWidth,th=tip.offsetHeight;
- let x=r.left-box.left+r.width/2-tw_/2,y=r.top-box.top-th-8;if(y<6)y=r.bottom-box.top+8;x=Math.max(6,Math.min(box.width-tw_-6,x));tip.style.left=x+'px';tip.style.top=y+'px'}
-function hideTip(){const t=$('#tip');if(t)t.hidden=true;tipFor=null}
-sv.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||drag)return;const g=e.target.closest('.mol,[data-aa]');if(g&&g!==tipFor)showTip(g)});
-sv.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const g=e.target.closest('.mol,[data-aa]');if(g&&!g.contains(e.relatedTarget))hideTip()});
+function explain(g){if(g.dataset.aa){const id=g.dataset.aa,c=CAT(id),e=ENT[id].map(x=>ENM[x]).join(', ');
+  showDetail(NAME[id],`${BIN[c]}. Carbons enter at ${e}.`,[['Why',c==='b'?'One piece can become glucose (via a new oxaloacetate); the other only becomes ketone bodies.':c==='g'?'Every piece can become a new oxaloacetate, so it can make glucose.':'It only reaches acetyl CoA / acetoacetyl CoA, which can\'t make net glucose: ketone bodies or fat only.']]);return}
+ const id=g.dataset.m;if(!id)return;const inf=INFO[id],nm=NAME[id]||(BADGE[id]&&BADGE[id][0])||id;
+ const r=st().syn&&built.has(id)&&g.dataset.id==='b_'+id&&REC.find(q=>q.out===id);if(!inf&&!r)return;
+ const rows=[];if(r)rows.push(['How it was made',r.e]);else if(inf)rows.push(['Where it comes from',inf[0]]);if(inf)rows.push(['What it does',inf[1]]);showDetail(nm,'',rows)}
+let tipFor=null;const showTip=g=>explain(g),hideTip=()=>{};
 /* camera */
 function camTick(){const t=ov?[0,0,1600,1000]:cam;vb=vb.map((v,i)=>v+(t[i]-v)*.09);sv.setAttribute('viewBox',vb.map(v=>v.toFixed(1)).join(' '));requestAnimationFrame(camTick)}
 /* ---------- interaction ---------- */
@@ -569,7 +603,7 @@ async function attempt(id,zone){const s=st(),o=M[id];lastAct=Date.now();
  if(id==='nag'){$('#stn-'+s.stn).classList.remove('off');$('#offl')?.remove();setStatus('CPS I is on.')}
  check();return true}
 function check(){const s=st();if(slots.every(q=>q.id)){react();return}
- if(slots.every(q=>q.id||q.t==='a'||q.t==='c')){setStatus(s.gate||'Something is still missing.',true);shake()}else setStatus(s.goal)}
+ if(slots.every(q=>q.id||q.t==='a'||q.t==='c')){setStatus(s.gate||'Something is still missing.',true);shake()}else setStatus('')}
 /* ---------- reaction ---------- */
 function world(o,tag){const a=tag&&o.at[tag];return a?[o.x+a[0]*o.s,o.y+a[1]*o.s]:[o.x,o.y]}
 function hide(o,tag){(tag?o.g.querySelectorAll(`[data-t="${tag}"]`):[o.g]).forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:280,fill:'forwards'}))}
@@ -599,10 +633,10 @@ async function react(){const s=st(),my=gen;busy=true;setStatus('Reacting…');co
  const outs=Object.values(M).filter(o=>o.g.classList.contains('prod'));
  await wait(300);
  finish()}
-function finish(){const s=st();busy=true;done.add(si);$('#rail').querySelector(`[data-i="${si}"]`).classList.add('ok');
- $('#eq').textContent=s.eq;$('#facts').innerHTML=s.facts.map(f=>`<li>${f}</li>`).join('');$('#res').hidden=false;resFor=si;resSel=0;$('#lr').textContent='Last reaction · '+st().t;
- if(si<STEPS.length-1){setStatus(`Done. Next: ${STEPS[si+1].t}`);const my=gen;auto=setTimeout(()=>{if(gen===my)advance()},2600)}else setStatus('Done. That\'s every step.')}
-async function advance(){const s=st(),n=si+1,N=STEPS[n],my=gen;{const ly=layout((N.sort?Object.keys(N.sort):N.need).length,!!N.sort),o=frameO(N,ly);cam=[o[0],o[1],ly.FW,ly.FH]}
+function finish(){const s=st();busy=true;done.add(si);head(st());
+ kpPrev=si;showKP();
+ if(si<STEPS.length-1){setStatus(`Done. Moving on to: ${STEPS[si+1].t}…`);const my=gen;auto=setTimeout(()=>{if(gen===my)advance()},2600)}else setStatus('Done. That\'s every step.')}
+async function advance(){const s=st(),n=si+1,N=STEPS[n],my=gen;{const ly=layout((N.sort?Object.keys(N.sort):N.need||[]).length,!!N.sort),o=frameO(N,ly);cam=[o[0],o[1],ly.FW,ly.FH]}
  const cur=s.stn&&$('#stn-'+s.stn),nx=N.stn&&$('#stn-'+N.stn);if(cur&&N.stn!==s.stn)cur.classList.add('dim');if(nx)nx.classList.remove('dim');
  ['#cards','#slotg'].forEach(q=>{const e=$(q);if(e)e.style.opacity=0});
  const hand={},jobs=[];
@@ -630,19 +664,20 @@ $('#show').onclick=async()=>{if(busy||ov)return;ghostKill();if(st().sort2){const
  while((id=nextPiece())){const o=M[id];if(!targetOf(id))break;$('#mols').appendChild(o.g);busy=false;const ok=await attempt(id,st().sort?st().sort[id]:'enz');if(!ok||busy)break;busy=true;await wait(200)}};
 $('#showall').onclick=()=>{if(busy||ov)return;ghostKill();hideTip();const s=st();
  if(s.sort2)AAS.forEach(a=>sorted2[a]=1);else if(s.syn){OUT.forEach(o=>built.add(o));selAA=null}else return;
- render();done.add(si);$('#rail').querySelector(`[data-i="${si}"]`).classList.add('ok');
- $('#eq').textContent=s.eq;$('#facts').innerHTML=s.facts.map(f=>`<li>${f}</li>`).join('');$('#res').hidden=false;resFor=si;resSel=0;$('#lr').textContent='Last reaction · '+s.t;
- s.sort2?sortStatus('All 20 sorted. Tap or hover any name to see why it belongs there.'):synStatus('All 11 built. Tap or hover any of them to see how it was made.')};
-$('#reset').onclick=()=>{parked={};done.delete(si);if(resFor===si){$('#res').hidden=true;resFor=-1}if(st().syn){built.clear();selAA=null}if(st().sort2)sorted2={};render()};
+ render();done.add(si);head(st());
+ kpPrev=si;showKP();
+ s.sort2?sortStatus('All 20 sorted. Tap any name to see why it belongs there.'):synStatus('All 11 built. Tap any of them to see how it was made.')};
+$('#reset').onclick=()=>{parked={};done.delete(si);if(kpPrev===si)kpPrev=-1;if(st().syn){built.clear();selAA=null}if(st().sort2)sorted2={};render()};
 $('#mapbtn').onclick=()=>{ov=!ov;ghostKill();$('#mapbtn').setAttribute('aria-pressed',ov);
  document.querySelectorAll('.stn').forEach(g=>{g.classList.toggle('jump',ov);if(ov)g.classList.remove('dim');else if(g.id!=='stn-'+st().stn)g.classList.add('dim')});
  ['#cards','#mols','#toks'].forEach(q=>{const e=$(q);if(e)e.style.opacity=ov?0:1});
- setStatus(ov?'The whole map. Tap any enzyme to go to its step.':st().goal)};
+ setStatus(ov?'The whole map. Tap any enzyme to go to its step.':'')};
 const go=(i,hand)=>{if(i<0||i>=STEPS.length)return;if(!hand)parked={};si=i;render(hand||{});try{history.replaceState(null,'','#step-'+(i+1))}catch(_){}};
 $('#hints').checked=hintsOn;$('#hints').onchange=e=>{ghostKill();if(st().syn){synHints=e.target.checked;return}if(st().sort2){sortHints=e.target.checked;return}hintsOn=e.target.checked;try{localStorage.setItem('bmsc3401-exam3-labhints',hintsOn?'1':'0')}catch(_){}};
 $('#aal').onclick=e=>{const b=e.target.closest('button');if(b&&!busy)pickAA(b.dataset.aa)};
 $('#prev').onclick=()=>go(si-1);$('#next').onclick=()=>go(si+1);
 $('#rail').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+$('#secs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ids=STEPS.map((x,i)=>x.sec===b.dataset.sec?i:-1).filter(i=>i>=0);go(ids.find(i=>!done.has(i))??ids[0])};
 let pw=null;new ResizeObserver(()=>{const w=sv.clientWidth<639;if(pw!==null&&w!==pw)render();pw=w}).observe(sv);
 const h=/^#step-(\d+)$/.exec(location.hash);si=h?Math.min(STEPS.length,+h[1])-1:0;render();vb=[...cam];vb=[cam[0]-200,cam[1]-120,cam[2]+400,cam[3]+240];camTick();
 }
