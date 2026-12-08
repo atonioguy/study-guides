@@ -1,1 +1,305 @@
 // Module 8 questions: Q(section, kind, stem, [KEY, wrong, wrong, wrong], explanation, extras) and TF(...).
+// Source: Chapter 8 notes (Notes § letters). Module 8 has no transcript yet, so there are no timestamps.
+/* ============ MODULE 8 ============ */
+
+/* ---- m8-health ---- */
+Q('m8-health','r','What does health psychology focus on?',
+ ['Psychology\'s role in maintaining health and preventing and treating illness', 'Diagnosing mental disorders with the DSM\'s operational definitions', 'How psychoactive drugs affect behavior through neurotransmitters', 'The history of mental illness from supernatural to psychogenic theories'],
+ 'Health psychology: a relatively new field on psychology\'s role in maintaining health and preventing and treating illness (Notes §B). Drugs and behavior is psychopharmacology (M7). Pair: health psychology vs psychopharmacology.');
+TF('m8-health','t','Health psychology is prevention focused and considers how choices, behaviors, thoughts, and even emotions affect overall health.', true,
+ 'True, the notes\' description (Notes §B). Pair: prevention-focused vs treatment-only.');
+Q('m8-health','r','Why do we face more chronic disease than ever, according to the notes?',
+ ['We live longer while behaving in unhealthy ways', 'Germs have become more dangerous and resistant', 'There are fewer doctors to catch disease early', 'Diagnosis has become much less accurate'],
+ 'We are living longer lives while behaving in unhealthy ways, and stress has never been higher (Notes §B). Pair: longer lives + unhealthy behavior vs infection.');
+Q('m8-health','r','Which chronic disease do the notes call the number one cause of death worldwide?',
+ ['Coronary heart disease', 'Lung cancer', 'Hypertension', 'Type 2 diabetes'],
+ 'Coronary heart disease (WHO, 2013) (Notes §B). Pair: CHD vs cancer.');
+Q('m8-health','r','Which question is one that health psychologists tackle?',
+ ['Do patients follow their doctor\'s recommendations?', 'Which of the four humors is out of balance?', 'Which DSM-III axis does the condition belong on?', 'How is the drug excreted from the body?'],
+ 'The notes list: do patients seek help, follow recommendations, develop depression from lasting illness, have resources to recover (Notes §B). Pair: health psychology questions vs diagnosis questions.');
+Q('m8-health','r','How do the notes define stress?',
+ ['Reactions to real or perceived threats to well-being that motivate adaptation', 'Any negative event in a person\'s life that causes a feeling of sadness', 'The body\'s release of hormones in response to physical danger only', 'A feeling of sadness and low energy that lasts at least two weeks'],
+ 'Stress = a complex set of reactions to real or perceived threats to one\'s well-being that motivates adaptation (a "call to action") (Notes §C). It needn\'t be negative (weddings). Pair: real or perceived vs only real threats.');
+TF('m8-health','t','Stress has both physiological and psychological responses.', true,
+ 'True (Notes §C). Physiological = Selye\'s GAS; psychological = cognitive, emotional, behavioral. Pair: GAS vs the three psychological responses.');
+Q('m8-health','r','Which model explains the physiological response to stress?',
+ ['Selye\'s General Adaptation Syndrome','Lazarus and Folkman\'s transactional model','The biopsychosocial model','Dweck\'s mindset model'],
+ 'Selye\'s GAS explains the physiological responses (Notes §C.1). The transactional model is about cognitive appraisal. Pair: GAS (body) vs transactional model (appraisal).');
+TF('m8-health','t','In Selye\'s General Adaptation Syndrome, the stress response is specific to each type of stressor.', false,
+ 'False. The response to stress is nonspecific (Notes §C.1). Pair: nonspecific vs specific.');
+Q('m8-health','r','What are the three phases of the General Adaptation Syndrome, in order?',
+ ['Alarm, resistance, exhaustion','Resistance, alarm, exhaustion','Alarm, exhaustion, resistance','Appraisal, coping, recovery'],
+ 'Alarm → resistance → exhaustion (Notes §C.1). Appraisal is the transactional model. Pair: GAS phases vs appraisal steps.');
+Q('m8-health','r','Which GAS phase activates the sympathetic nervous system and is highly aroused and short?',
+ ['Alarm','Resistance','Exhaustion','Recovery'],
+ 'Alarm: mobilize to meet the threat; highly aroused, short; sympathetic NS (Notes §C.1.a). Pair: alarm (sympathetic) vs resistance (parasympathetic).');
+Q('m8-health','r','Which GAS phase activates the parasympathetic nervous system as a braking mechanism for stimulated organs?',
+ ['Resistance','Alarm','Exhaustion','Appraisal'],
+ 'Resistance: parasympathetic NS, a braking mechanism; resources drawn at an above-normal rate; long-term coping (Notes §C.1.b). See Source conflicts. Pair: resistance vs alarm.');
+Q('m8-health','r','In which GAS phase is the immune system suppressed and serious illness, collapse, or death possible?',
+ ['Exhaustion','Resistance','Alarm','Adaptation'],
+ 'Exhaustion: wear and tear, immune suppression, serious illness, collapse, or death (Notes §C.1.c). Pair: exhaustion vs resistance.');
+Q('m8-health','a','Weeks into caring for a sick parent, a man is coping and his body is drawing on resources at an above-normal rate. Which GAS phase?',
+ ['Resistance','Alarm','Exhaustion','Primary appraisal'],
+ 'Drawing up resources above the normal rate and enacting long-term coping = resistance (Notes §C.1.b). Alarm is the short first surge. Pair: resistance vs alarm.');
+Q('m8-health','a','After months of unrelenting stress, a nurse keeps getting sick and feels worn out. Which GAS phase?',
+ ['Exhaustion','Resistance','Alarm','Secondary appraisal'],
+ 'Prolonged past resistance: wear and tear and immune suppression = exhaustion (Notes §C.1.c). Pair: exhaustion vs resistance.');
+
+/* ---- m8-resp ---- */
+Q('m8-resp','r','What are the three psychological responses to stress?',
+ ['Cognitive, emotional, and behavioral','Alarm, resistance, and exhaustion','Fight, flight, and freeze','Primary, secondary, and tertiary'],
+ 'Cognitive, emotional, behavioral (Notes §C). Alarm/resistance/exhaustion is the physiological GAS; fight/flight/freeze is only the behavioral response. Pair: psychological responses vs GAS phases.');
+Q('m8-resp','r','Which is a cognitive response to stress?',
+ ['Reduced concentration and high distractibility', 'Anxiety, embarrassment, and anger', 'Fight, flight, or freeze', 'Immune suppression and wear and tear'],
+ 'Cognitive: reduced concentration, high distractibility, impaired cognitive performance (Notes §C.1). Anxiety and anger are emotional. Pair: cognitive vs emotional.');
+Q('m8-resp','r','Who offered the transactional model of coping with stress?',
+ ['Lazarus and Folkman (1984)', 'Hans Selye (1936)', 'Carol Dweck (2006)', 'Cohen and Herbert (1996)'],
+ 'Lazarus and Folkman (1984) (Notes §C.1). Selye is the GAS. Pair: Lazarus & Folkman vs Selye.');
+Q('m8-resp','r','In the transactional model, what happens in primary appraisal?',
+ ['Judging whether the event is positive, negative, or neutral, and how threatening', 'Judging whether your coping abilities are enough to overcome the harm', 'Taking assertive action against the stressor, or withdrawing from it', 'Mobilizing the sympathetic nervous system to meet the threat quickly'],
+ 'Primary appraisal: pos/neg/neutral; if negative, is it harmful or threatening in the future? (Notes §C.1.b). "Are my coping abilities sufficient" is secondary. Pair: primary vs secondary appraisal.');
+Q('m8-resp','r','In the transactional model, what happens in secondary appraisal?',
+ ['Asking whether your coping abilities can overcome the harm', 'Deciding whether the event is positive, negative, or neutral', 'Noticing the potential stressor in your environment', 'Entering the exhaustion phase as the stress keeps going'],
+ 'Secondary appraisal: are our coping abilities sufficient to overcome harm? (Notes §C.1.c). Pair: secondary vs primary.');
+Q('m8-resp','a','After a break-up, a student asks herself, "Do I have the friends and skills to get through this?" Which step is she in?',
+ ['Secondary appraisal','Primary appraisal','Alarm','Resistance'],
+ 'Weighing whether your coping abilities are sufficient = secondary appraisal (Notes §C.1). Deciding whether the break-up is a threat would be primary. Pair: secondary vs primary.');
+Q('m8-resp','a','A student hears layoffs are coming and decides the news is negative and threatens his future. Which step is this?',
+ ['Primary appraisal','Secondary appraisal','Exhaustion','Inoculation'],
+ 'Judging the event negative and threatening = primary appraisal (Notes §C.1.b). Pair: primary vs secondary.');
+Q('m8-resp','s','What would Lazarus and Folkman say decides how stressful a break-up is?',
+ ['How the person appraises the event and their ability to cope','How much the body\'s hormones rise, regardless of thoughts','Whether the person\'s humors are in balance','The person\'s DSM diagnosis'],
+ 'The transactional model rests on primary and secondary appraisal (Notes §C.1). The hormone-only view is closer to Selye\'s nonspecific GAS. Pair: transactional model vs GAS.');
+Q('m8-resp','r','Which are emotional responses associated with stress in the notes?',
+ ['Anxiety, embarrassment, and anger','Fight, flight, and freeze','Reduced concentration and distractibility','Alarm and exhaustion'],
+ 'Emotional: anxiety, embarrassment, anger (Notes §C.2). Pair: emotional vs behavioral.');
+Q('m8-resp','r','When is anxiety especially dangerous, according to the notes?',
+ ['When the stress is not controllable','When the stress is positive','When it lasts less than a day','When it follows exercise'],
+ 'Anxiety is dangerous especially when the stress is not controllable (can\'t cope with harm); ongoing uncontrollable stress raises the risk of many Module 7 disorders (Notes §C.2). Pair: uncontrollable vs controllable stress.');
+Q('m8-resp','r','Which four behavioral responses to stress do the notes list?',
+ ['Fight, flight, freeze, or adapt','Alarm, resistance, exhaustion, recovery','Identify, remove, reappraise, inoculate','Cognitive, emotional, behavioral, social'],
+ 'Behavioral: assertive action (fight), withdrawal (flight), paralysis (freeze), or adapting (Notes §C.3). Pair: behavioral responses vs coping strategies.');
+Q('m8-resp','a','Your roommate\'s alarm wakes you at 6:30 every morning. Instead of arguing, you just get used to it. Which behavioral response is this?',
+ ['Adapting','Fight','Flight','Freeze'],
+ 'The notes\' own example: "Could argue but probably just adapting is best" (Notes §C.3). Arguing would be fight. Pair: adapt vs fight.');
+Q('m8-resp','r','Which three factors characterize stressors?',
+ ['Lack of control, suddenness, and ambiguity','Alarm, resistance, and exhaustion','Valence, intensity, and duration','Frequency, severity, and duration'],
+ 'Lack of control, suddenness, ambiguity (Notes §C, Nature of Stressors). Frequency/severity/duration is the DSM-5-TR (M7). Pair: stressor factors vs DSM measures.');
+Q('m8-resp','a','The notes compare the death of a chronically ill relative with having a flat tire. Which stressor factor does this show?',
+ ['Lack of control','Suddenness','Ambiguity','Valence'],
+ 'That is the notes\' lack-of-control example (Notes §C). Death in a wreck vs after a long illness is the suddenness example. Pair: lack of control vs suddenness.');
+Q('m8-resp','a','A death in a car wreck is more stressful than a death after a long illness. Which factor explains this?',
+ ['Suddenness','Lack of control','Ambiguity','Primary appraisal'],
+ 'Unexpected stress is worse than expected: suddenness (Notes §C). Pair: suddenness vs lack of control.');
+Q('m8-resp','a','Your boss asks to meet but won\'t say why, and you worry all day. Which stressor factor is at work?',
+ ['Ambiguity','Suddenness','Lack of control','Exhaustion'],
+ 'An unclear situation causes more stress than a clear one: ambiguity (Notes §C; the boss-meeting example). Pair: ambiguity vs suddenness.');
+TF('m8-resp','t','Stressors are always negative events.', false,
+ 'False. Stressors need not be negative in valence; a wedding is very stressful despite being joyous (Notes §C caveat). Pair: positive vs negative stressors.');
+
+/* ---- m8-disease ---- */
+Q('m8-disease','r','According to the notes, about what share of all U.S. deaths does coronary heart disease account for?',
+ ['About 50%','About 15%','About 5%','About 90%'],
+ '~50% of all U.S. deaths (Notes §C, Stress and Disease). See Source conflicts. 15% is MDD prevalence (M7). Pair: CHD 50% vs MDD 15%.');
+TF('m8-disease','t','Factors contributing to coronary heart disease include eating, smoking, obesity, high blood pressure, and high cholesterol, and the remaining cases have been linked to stress.', true,
+ 'True (Notes §C). Pair: lifestyle factors vs stress.');
+Q('m8-disease','r','How do the notes describe a Type A personality?',
+ ['Competitive, ambitious, and easily angered','Relaxed, easy-going, and not perfection driven','Anxious and fearful','Withdrawn and introspective'],
+ 'Type A = competitive, ambitious, easily angered (Notes §C). Relaxed is Type B. Pair: Type A vs Type B.');
+Q('m8-disease','r','How do the notes describe a Type B personality?',
+ ['Relaxed, easy-going, and not perfection driven', 'Competitive, ambitious, and easily angered', 'Anxious, fearful, and avoidant of others', 'Volatile, irritable, and quick to argue'],
+ 'Type B = relaxed, easy-going, not perfection driven (Notes §C). Pair: Type B vs Type A.');
+Q('m8-disease','r','What does research show about Type A individuals and heart attacks?',
+ ['They are more likely to have one but more likely to survive it','They are less likely to have one but more likely to die from it','They never have heart attacks','They are equally likely as Type B to have one'],
+ 'Type A: more likely to have a heart attack, more likely to survive (Notes §C). The second option describes Type B, the tempting swap. Pair: Type A vs Type B outcomes.');
+Q('m8-disease','r','What does research show about Type B individuals and heart attacks?',
+ ['They have fewer, but theirs are more likely to be severe or fatal', 'They have more, but they are more likely to survive them', 'They are fully protected from heart disease by their calm', 'They have heart attacks only during periods of high stress'],
+ 'Type B: less likely to have one, but more likely to have a severe one or die (Notes §C). Pair: Type B vs Type A.');
+TF('m8-disease','t','Type A individuals are more likely to have a heart attack and more likely to die from it.', false,
+ 'False. Type A is more likely to have a heart attack but more likely to survive it; Type B is more likely to die if they have one (Notes §C). One part was swapped. Pair: survive (A) vs die (B).');
+Q('m8-disease','r','According to the AHA (2023), how many Americans have hypertension?',
+ ['122 million','12 million','86 billion','50 million'],
+ '122 million (Notes §C). 86 billion is the neuron count (M7). Pair: 122 million vs other figures.');
+Q('m8-disease','a','A woman in perfect health develops high blood pressure during a very stressful pregnancy. Which stress-related disease does this example illustrate?',
+ ['Hypertension','Coronary heart disease','Cancer','Exhaustion'],
+ 'The notes\' own hypertension example (Notes §C). Pair: hypertension vs CHD.');
+Q('m8-disease','r','What do the notes say about the link between stress and cancer?',
+ ['Still being researched; patients had higher stress before cancer than peers', 'Stress has been proven to directly cause cancer in controlled experiments', 'Stress has no link to cancer in any of the cohort studies done so far', 'Cancer causes a Type A personality to develop after the diagnosis'],
+ 'Still being researched; many cohort studies show higher stress before cancer than in peers (Notes §C). "Proven to cause" overstates a correlation. Pair: associated vs proven cause.');
+Q('m8-disease','s','A Type A executive asks whether her personality affects her heart. Based on the notes, what is the best answer?',
+ ['More likely to have a heart attack, but more likely to survive one', 'Less likely to have a heart attack, but more likely to die from one', 'Personality has no link to heart disease once diet is accounted for', 'Equally likely to have a heart attack as a Type B, and to survive it'],
+ 'Type A: more heart attacks, better survival (Notes §C). Pair: Type A vs Type B pattern.');
+
+/* ---- m8-protect ---- */
+Q('m8-protect','r','Why isn\'t avoiding all stress a realistic goal, according to the notes?',
+ ['Some stress keeps us healthy, motivated, and alert', 'All stress eventually causes heart disease anyway', 'Stress can\'t be measured, so it can\'t be avoided', 'Avoiding stress sends the body into exhaustion'],
+ 'Some degree of stress keeps us healthy, motivated, and alert (Notes §D). Pair: some stress is useful vs all stress is harmful.');
+Q('m8-protect','r','What should our goal be in response to stress, according to the notes?',
+ ['Learn from stress: make permanent behavior changes and cope in healthy ways', 'Avoid every stressful situation so the body never reaches exhaustion', 'Rely mainly on medication to control the physical symptoms of stress', 'Wait for each stressful event to pass on its own without acting on it'],
+ 'Permanent changes in behavior from experience with stress (learning), plus healthy coping and prevention (Notes §D). That is also Module 4\'s definition of learning. Pair: learning from stress vs avoiding it.');
+Q('m8-protect','r','How many research-supported strategies for protecting health do the notes list?',
+ ['Eight','Five','Three','Ten'],
+ 'Eight strategies (Notes §D). Five is resilience factors; ten is growth-mindset steps and the advances list. Pair: 8 strategies vs 5 resilience factors.');
+TF('m8-protect','t','The eight strategies are: identify stressors, remove or negate the stressor, reappraise the situation, inoculate against future stressors, take time with important decisions, learn relaxation techniques, exercise, and get social support.', true,
+ 'True, the notes\' full list (Notes §D). Pair: the 8 strategies vs the 5 resilience factors.');
+TF('m8-protect','t','The eight strategies include identify stressors, reappraise the situation, inoculate against future stressors, avoid all decisions, learn relaxation techniques, exercise, and social support.', false,
+ 'False. The strategy is "take time with important decisions," not avoiding them (Notes §D). One item was swapped. Pair: take time vs avoid.');
+Q('m8-protect','a','A student realizes her stress comes from her 30-hour work schedule and decides to cut her hours. Which strategy is she starting with?',
+ ['Identify stressors','Inoculate against future stressors','Learn techniques of relaxation','Social support'],
+ 'Acknowledging the stress and its source, and avoiding it if possible (life-work balance), is "identify stressors" (Notes §D.1). Pair: identify vs remove.');
+Q('m8-protect','a','A student asks, "Is this deadline really as bad as I think?" and asks a trusted friend\'s opinion. Which strategy?',
+ ['Reappraise the situation','Remove or negate the stressor','Take time with important decisions','Inoculate against future stressors'],
+ 'Real or imagined? Be objective; ask trusted others = reappraise (Notes §D.3). Pair: reappraise vs remove.');
+Q('m8-protect','a','After a bad semester, a student reviews what went wrong so she won\'t repeat it and accepts that stress will come again but will pass. Which strategy?',
+ ['Inoculate against future stressors', 'Reappraise the situation', 'Identify stressors', 'Remove or negate the stressor'],
+ 'Learning from the experience, not repeating mistakes, accepting stress will recur and pass = inoculate (Notes §D.4). Pair: inoculate vs reappraise.');
+Q('m8-protect','a','A man asks, "What can I do about this?" takes control, and turns the obstacle into an opportunity. Which strategy?',
+ ['Remove or negate the stressor','Reappraise the situation','Learn relaxation techniques','Identify stressors'],
+ 'What can I do? Take control; turn obstacle into opportunity = remove or negate (Notes §D.2). Pair: remove vs reappraise.');
+Q('m8-protect','a','Before deciding whether to switch majors, a student makes a pro/con list and gives herself a week. Which strategy?',
+ ['Take time with important decisions','Inoculate against future stressors','Identify stressors','Physical exercise'],
+ 'Careful thought and pro/con lists = take time with important decisions; quick decisions lead to frustration (Notes §D.5). Pair: take time vs reappraise.');
+Q('m8-protect','r','Which are listed under "learn techniques of relaxation"?',
+ ['Biofeedback, meditation, prayer, changing environments', 'Pro/con lists and giving yourself time for deadlines', 'Venting to loved ones and strategizing aloud', 'Asking whether the stressor is real or imagined'],
+ 'Biofeedback, meditation, prayer, changing environments, hobbies (Notes §D.6). Venting is social support. Pair: relaxation vs social support.');
+Q('m8-protect','r','Which is a direct effect of physical exercise listed in the notes?',
+ ['Clearer cognition, longer attention span, stronger heart', 'Lower cholesterol, better sleep, and weight loss', 'A higher IQ and better long-term memory', 'Less need for social support from others'],
+ 'Direct effects: clearer cognitive functioning, longer attention span, stronger heart (Notes §D.7). Pair: direct effects vs indirect (self-esteem, confidence).');
+Q('m8-protect','r','Why does social support help with stress, according to the notes?',
+ ['Venting is a way to think, cope, and strategize aloud', 'It removes the stressor before it can cause harm', 'It replaces the need for exercise and relaxation', 'It moves the body from alarm into resistance'],
+ 'Don\'t face stress alone; venting is a way to think/cope and strategize aloud (Notes §D.8). Pair: social support vs relaxation.');
+
+/* ---- m8-resil ---- */
+Q('m8-resil','r','What is psychological resilience?',
+ ['The ability to "bounce back" from adversity to normal functioning', 'Avoiding stressful situations so they never cause any harm', 'A fixed trait that some people are born with and others lack', 'The exhaustion phase of the General Adaptation Syndrome'],
+ 'Resilience = the ability to "bounce back" to normal functioning or not show poor outcomes in the face of adversity (Notes §D). It is learned, not inborn. Pair: resilience vs avoidance.');
+Q('m8-resil','r','Resilience that leads to better functioning after a negative experience is called what?',
+ ['Post-traumatic growth','Hardiness','Inoculation','Secondary appraisal'],
+ 'Post-traumatic growth (Notes §D). Hardiness is resilience\'s older name. Pair: post-traumatic growth vs hardiness.');
+Q('m8-resil','r','Who has led resilience research since the mid-1980s?',
+ ['Michael Rutter, MD','Carol Dweck','Hans Selye','Richard Lazarus'],
+ 'Michael Rutter, MD (Notes §D). Dweck is mindset; Selye is the GAS. Pair: Rutter (resilience) vs Dweck (mindset).');
+Q('m8-resil','r','Before the mid-1980s, what was resilience called in the research literature?',
+ ['Hardiness','Grit','Self-efficacy','Growth mindset'],
+ 'Hardiness, traced back to Erik Erikson\'s theory of psychosocial development (Notes §D). Pair: hardiness vs self-efficacy.');
+Q('m8-resil','r','Resilience research traces back to which theorist\'s work?',
+ ['Erik Erikson\'s psychosocial development','Piaget\'s cognitive development','Freud\'s psychosexual stages','Maslow\'s hierarchy of needs'],
+ '"Hardiness" can be traced back to Erik Erikson\'s theory of psychosocial development (Notes §D). Piaget is Module 5\'s cognitive theorist. Pair: Erikson vs Piaget.');
+TF('m8-resil','t','We are born resilient; resilience cannot be taught.', false,
+ 'False. We are not born resilient; it is taught and learned through life experiences and, more importantly, our response to and evaluation of them (Notes §D). Pair: learned vs inborn (Module 5\'s nurture vs nature).');
+Q('m8-resil','s','A researcher says one child bounced back from a disaster because of her genes alone. What would the notes\' view of resilience say instead?',
+ ['It is learned from experiences and how we respond to and evaluate them', 'It is fixed at birth, so her genes alone explain how she recovered', 'It depends only on luck and the severity of the disaster itself', 'It comes from a balance of the four humors in the child\'s body'],
+ 'The notes: we aren\'t born resilient; it is learned (Notes §D). The researcher\'s genes-only view is the "nature" side of Module 5\'s debate; the notes take the "nurture" side. Pair: learned vs inborn.');
+Q('m8-resil','r','How many factors do the notes say are studied for their ability to protect OR harm health?',
+ ['Five','Eight','Three','Ten'],
+ 'Five: coping; control and self-efficacy; social relationships; dispositions and emotions; stress management (Notes §D). Eight is the strategy list. Pair: 5 factors vs 8 strategies.');
+TF('m8-resil','t','The five resilience factors are coping, control (belief) and self-efficacy, social relationships, dispositions and emotions, and stress management.', true,
+ 'True, the notes\' list (Notes §D). Pair: the five factors vs the eight strategies.');
+TF('m8-resil','t','The five resilience factors are coping, control and self-efficacy, social relationships, dispositions and emotions, and physical exercise.', false,
+ 'False. The fifth factor is stress management; exercise is one of the eight strategies (Notes §D). Pair: stress management vs exercise.');
+Q('m8-resil','r','Which two types of coping are listed under the first resilience factor?',
+ ['Problem-based and emotion-based', 'Fight-based and flight-based', 'Primary and secondary appraisal', 'Fixed and growth mindset'],
+ 'Coping: problem-based and emotion-based (Notes §D). Primary/secondary is appraisal. Pair: problem- vs emotion-based coping.');
+Q('m8-resil','r','Under "social relationships," which two parts do the notes list?',
+ ['Social support and social integration', 'Peers, school, and family circumstances', 'Empathy and congruence', 'Problem- and emotion-based coping'],
+ 'Social support and social integration (Notes §D). Pair: support vs integration.');
+Q('m8-resil','r','Which items fall under the "dispositions and emotions" factor?',
+ ['Positivity, optimism, and humor','Problem- and emotion-based coping','Social support and integration','Self-efficacy and control'],
+ 'Dispositions and emotions: positivity, optimism, humor (Notes §D). Pair: dispositions vs control.');
+Q('m8-resil','r','How do the notes sum up resilience as a lifelong goal?',
+ ['Be a victor in each domain instead of a victim', 'Avoid every stressor you can see coming', 'Never ask anyone else for help', 'Reach self-actualization at the top'],
+ 'Resilience is a lifelong goal: endeavor to be a victor instead of a victim (Notes §D). Self-actualization is Maslow (student bank). Pair: victor vs victim.');
+
+/* ---- m8-mind ---- */
+Q('m8-mind','r','Who described fixed and growth mindsets in Mindset: The New Psychology of Success (2006)?',
+ ['Carol Dweck','Michael Rutter','Hans Selye','Abraham Maslow'],
+ 'Dr. Carol Dweck (Notes §E). Rutter is resilience. Pair: Dweck vs Rutter.');
+TF('m8-mind','t','Like resilience, mindset is not inborn; it develops from early experiences and views of self.', true,
+ 'True (Notes §E). Pair: learned mindset vs inborn talent.');
+Q('m8-mind','r','In Dweck\'s figure, what does a fixed mindset believe about intelligence?',
+ ['Intelligence is static','Intelligence can be developed','Intelligence is irrelevant to success','Intelligence comes from effort alone'],
+ 'Fixed: intelligence is static; growth: intelligence can be developed (Notes §E figure). Pair: static vs developed.');
+Q('m8-mind','r','In Dweck\'s figure, how does a growth mindset respond to challenges?',
+ ['Embraces them','Avoids them','Ignores them','Feels threatened by them'],
+ 'Growth: embrace challenges; fixed: avoid them (Notes §E figure). Pair: embrace vs avoid.');
+Q('m8-mind','r','In Dweck\'s figure, how does a fixed mindset respond to obstacles?',
+ ['Gives up easily','Persists in the face of setbacks','Learns from them','Finds inspiration in them'],
+ 'Fixed: give up easily; growth: persist (Notes §E figure). Pair: give up vs persist.');
+Q('m8-mind','r','In Dweck\'s figure, how does a fixed mindset see effort?',
+ ['As fruitless or worse','As the path to mastery','As a learning opportunity','As unnecessary for the gifted only'],
+ 'Fixed: effort is fruitless or worse; growth: effort is the path to mastery (Notes §E figure). Pair: fruitless vs path to mastery.');
+Q('m8-mind','r','In Dweck\'s figure, how does a growth mindset respond to criticism?',
+ ['Learns from it','Ignores useful negative feedback','Feels threatened','Gives up'],
+ 'Growth: learn from criticism; fixed: ignore useful negative feedback (Notes §E figure). Pair: learn vs ignore.');
+Q('m8-mind','r','In Dweck\'s figure, how does a fixed mindset react to the success of others?',
+ ['Feels threatened','Finds lessons and inspiration','Embraces it as a challenge','Ignores it'],
+ 'Fixed: feel threatened; growth: find lessons and inspiration (Notes §E figure). Pair: threatened vs inspired.');
+Q('m8-mind','r','According to Dweck\'s figure, what is the result of a fixed mindset?',
+ ['Plateauing early, achieving less, a deterministic view of the world', 'Ever-higher achievement and a greater sense of free will', 'Better resilience and faster recovery after every failure', 'Faster learning of new skills in the domains they are gifted in'],
+ 'Fixed: plateau early, achieve less, deterministic view; growth: ever-higher achievement, greater sense of free will (Notes §E figure). Pair: deterministic vs free will.');
+Q('m8-mind','a','A student refuses to try calculus because "I\'m just not a math person." Which mindset is this?',
+ ['Fixed','Growth','Resilient','Mindful'],
+ 'The fixed mindset won\'t work at domains it believes it isn\'t naturally gifted in (Notes §E). Pair: fixed vs growth.');
+Q('m8-mind','a','After failing an exam, a student says, "I don\'t understand this yet, so I\'ll ask for feedback and change how I study." Which mindset?',
+ ['Growth','Fixed','Deterministic','Avoidant'],
+ 'Valuing the learning in setbacks, seeking feedback, "the power of yet" = growth (Notes §E). Pair: growth vs fixed.');
+TF('m8-mind','t','Steps to a growth mindset include seeking feedback, harnessing the power of "yet," making mistakes, being kind to yourself, and setting realistic goals.', true,
+ 'True; these are 5 of the notes\' 10 steps (Notes §E). Pair: growth steps vs fixed habits.');
+TF('m8-mind','t','Steps to a growth mindset include seeking feedback, harnessing the power of "yet," avoiding mistakes, and setting realistic goals.', false,
+ 'False. The step is "make mistakes," not avoid them (Notes §E). One item was swapped. Pair: make mistakes vs avoid them.');
+Q('m8-mind','r','Mindfulness has its roots in which practice?',
+ ['Buddhist meditation','Psychoanalysis','Cognitive behavioral therapy','Biofeedback'],
+ 'Mindfulness is rooted in Buddhist meditation (Notes §E). Pair: Buddhist meditation vs psychoanalysis.');
+Q('m8-mind','r','How does the NIH (2021) define mindfulness?',
+ ['Awareness and observation of thoughts, feelings, and surroundings without judgement', 'A practice that aims to increase awareness of the mind and concentration', 'Replacing negative thoughts with positive ones to improve your mood', 'Avoiding stressful thoughts by focusing attention on the future instead'],
+ 'Mindfulness = awareness and observation of thoughts, feelings, sensations, and environment without judgement (Notes §E). Increasing awareness and concentration is how the notes define meditation. Pair: mindfulness vs meditation.');
+Q('m8-mind','r','How do the notes define meditation?',
+ ['A practice to increase awareness of the mind and concentration', 'Awareness of one\'s surroundings without any judgement at all', 'A form of biofeedback that tracks heart rate and breathing', 'A treatment for mania that lowers energy and racing thoughts'],
+ 'Meditation aims to increase awareness of the mind and concentration (Notes §E). The "without judgement" definition is mindfulness. Pair: meditation vs mindfulness.');
+TF('m8-mind','t','Mindfulness-based treatments reduce anxiety and depression, lower blood pressure, improve sleep, and improve the ability to cope with pain.', true,
+ 'True, the notes\' list (Notes §E). Pair: mindfulness benefits vs exercise benefits.');
+TF('m8-mind','t','Mindfulness-based treatments reduce anxiety and depression, lower blood pressure, improve sleep, and increase IQ.', false,
+ 'False. The fourth benefit is improved ability to cope with pain (Notes §E). One item was swapped. Pair: coping with pain vs a made-up benefit.');
+
+/* ---- m8-adv ---- */
+Q('m8-adv','r','According to the notes, which source ranked the top 10 psychological advances in medicine?',
+ ['Psycom.net (2021)','The WHO (2013)','The APA (1952)','The NIH (2021)'],
+ 'Psycom.net (2021) (Notes §F). The NIH (2021) is the mindfulness definition. Pair: Psycom vs NIH.');
+Q('m8-adv','r','Which drugs are listed as rapid-acting antidepressants?',
+ ['Ketamine and psilocybin', 'SSRIs and SNRIs', 'Lithium and lamotrigine', 'MAOIs and tricyclics'],
+ 'Ketamine and psilocybin (Notes §F.2): current meds take weeks to act, are hard to dose, and have side effects. SSRIs are the slow current meds. Pair: rapid-acting vs SSRIs.');
+Q('m8-adv','r','Why were rapid-acting antidepressants needed, according to the notes?',
+ ['Current meds take weeks, are hard to dose, and have side effects', 'Current antidepressants are too cheap to make a profit from', 'Current antidepressants already work within a few hours', 'Insurance doesn\'t cover the SSRIs that most people need'],
+ 'Current antidepressants take weeks, are hard to keep at the optimal dose, and have side effects (Notes §F.2). Pair: weeks vs rapid.');
+Q('m8-adv','r','How do the notes contrast CBT with the older approach?',
+ ['Old: psychoanalysis (talk therapy); CBT: short-term, structured', 'Old: CBT; new: psychoanalysis, which is short-term and structured', 'CBT is long-term and unstructured, unlike older talk therapy', 'CBT replaced medication as the only treatment that is covered'],
+ 'Old: psychoanalysis; CBT: short-term, structured; plus brief therapy and exposure therapy (Notes §F.4). Pair: CBT vs psychoanalysis.');
+Q('m8-adv','r','Which 2008 law is listed under insurance coverage for mental health?',
+ ['Mental Health Parity and Addiction Equity Act', 'Affordable Care Act', 'Americans with Disabilities Act', 'Health Insurance Portability and Accountability Act'],
+ 'Mental Health Parity and Addiction Equity Act (2008); the ACA is dated 2014 in the notes (Notes §F.5). Pair: Parity Act (2008) vs ACA (2014).');
+Q('m8-adv','r','Which prenatal vitamin is named under mental health prevention in utero?',
+ ['Choline','Folate','Iron','Vitamin D'],
+ 'Prenatal vitamins: choline (Notes §F.6). Pair: choline vs other vitamins.');
+Q('m8-adv','r','According to the notes, what share of serotonin is created in the gut?',
+ ['95%','50%','80%','15%'],
+ '95% (Notes §F.8, gut–brain connection). 80% is how many people SSRIs help (M7 lecture). Pair: 95% (gut serotonin) vs 80% (SSRI response).');
+TF('m8-adv','t','The gut–brain connection advance includes antibiotic misuse harming the gut biome, a link between anxiety/depression and IBS, and healthy microbes preventing inflammation.', true,
+ 'True (Notes §F.8). Pair: gut–brain vs pain relief via therapy (also lists IBS).');
+Q('m8-adv','r','Which therapies are listed under pain relief via therapy?',
+ ['PSRT and Mindfulness-Based Stress Reduction (MBSR)', 'ECT and transcranial magnetic stimulation (TMS)', 'Lithium and selective serotonin reuptake inhibitors', 'Exposure therapy and eye movement desensitization'],
+ 'PSRT and MBSR, to reduce opioid addiction for fibromyalgia, migraine, IBS, and back pain (Notes §F.7). ECT and TMS are M7 depression treatments. Pair: PSRT/MBSR vs ECT/TMS.');
+Q('m8-adv','r','Which conditions are named under pain relief via therapy?',
+ ['Fibromyalgia, migraine, IBS, and back pain', 'Schizophrenia, bipolar disorder, and OCD', 'Hypertension, CHD, and stroke', 'ASD, ADHD, and dyslexia'],
+ 'Fibromyalgia, migraine, IBS, back pain (Notes §F.7). Pair: pain conditions vs mood disorders.');
+Q('m8-adv','r','Which is listed under mental health help on smartphones?',
+ ['Smartwatches with blood pressure and fall alerts', 'AI-generated therapeutic techniques', 'Ketamine and other rapid-acting drugs', 'Functional medicine psychiatry and blood testing'],
+ 'Smartphone help: crisis hotlines, apps (drug reminders, menses trackers), smartwatches (BP, fall alerts), cheaper hearing aids (Notes §F.3). AI techniques are under digital data. Pair: smartphones vs digital data.');
+Q('m8-adv','r','Which is listed under using digital data to improve mental health outcomes?',
+ ['AI-generated techniques and machine learning', 'Crisis hotlines and drug-reminder apps', 'Prenatal vitamins and genetic testing in utero', 'Exposure therapy and brief therapy'],
+ 'Digital data: AI-generated techniques, genetic databases (23andMe), machine learning and big data (Notes §F.9). Pair: digital data vs smartphones.');
+Q('m8-adv','r','The "alternative treatments" advance responds to what problem named in the notes?',
+ ['An "epidemic of pill popping"','Too few therapists','The rise of telemedicine','Antibiotic misuse'],
+ 'Alternative treatments: epidemic of pill popping; functional medicine psychiatry; blood testing and brain mapping; identify root causes (Notes §F.10). Antibiotic misuse is the gut–brain advance. Pair: alternative treatments vs gut–brain.');
+TF('m8-adv','t','Telemedicine and teletherapy rose in the early 2000s and expanded with the COVID-19 pandemic, reaching more clients at lower cost.', true,
+ 'True (Notes §F.1). Pair: telemedicine vs smartphone help.');

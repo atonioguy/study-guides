@@ -8,7 +8,7 @@ page is a single HTML file you can open directly or serve over GitHub Pages.
 | File | What it is |
 |------|------------|
 | `bmsc3324-exam1.html` | BMSC 3324 Psychology — Exam 1 (Modules 1 & 2): flashcards, mock exams, cheat sheet. Images embedded, no `images/` files. |
-| `bmsc3324-exam4.html` | BMSC 3324 Psychology — Exam 4 (Modules 7 & 8 + comprehensive): Student Qs tab (every jigsaw lecture question as written, module tags, likely-low-yield notes with a hide switch, flashcards), mock exam (15 Modules 7–8 + 15 student). Tabs with no Module 7–8 material yet stay hidden. **Built file — edit `src/bmsc3324-exam4/` and run `python3 build.py`.** |
+| `bmsc3324-exam4.html` | BMSC 3324 Psychology — Exam 4 (Modules 7 & 8 + comprehensive): flashcards, mock exam (15 Modules 7–8 + 15 student), practice, Student Qs tab (every jigsaw lecture question as written, module tags, likely-low-yield notes with a hide switch), cheat sheet with a source-conflicts section, notes pop-out (page images in `lectures/bmsc3324-exam4/`). **Built file — edit `src/bmsc3324-exam4/` and run `python3 build.py`.** |
 | `bmsc3324-exam3.html` | BMSC 3324 Psychology — Exam 3 (Modules 5 & 6): flashcards with in-context lines, mock exam and practice tabs, cheat sheet. **Built file — edit `src/bmsc3324-exam3/` and run `python3 figs.py <media dir>` (figures) then `python3 build.py`.** |
 | `bmsc3324-exam2.html` | BMSC 3324 Psychology — Exam 2 (Modules 3 & 4): flashcards with in-context lines, mock exam and practice tabs (biochem-style), cheat sheet. **Built file — edit `src/bmsc3324-exam2/` and run `python3 figs.py <media dir>` (figures) then `python3 build.py`.** |
 | `exam3.html` | Microbiology — Exam 3 (Modules 5 & 6) review |

@@ -1,12 +1,21 @@
-const VERSION = 'v1.0';
+const VERSION = 'v1.1';
 const ORDER = Object.keys(TOPICS);
 const MODS = [7, 8];
-const MODNAME = { 7: 'Module 7', 8: 'Module 8' };
+const MODNAME = { 7: 'Module 7: Psychological disorders', 8: 'Module 8: Psychological well-being' };
+// where each section starts in the notes pop-out (anchors in lectures/bmsc3324-exam4/m<N>.json)
+const TOPIC_SEC = { 'm7-hist': 'B', 'm7-humors': 'B', 'm7-dsm': 'C', 'm7-mde': 'D', 'm7-mood': 'D', 'm7-asd': 'E', 'm7-pharm': 'F',
+  'm8-health': 'B', 'm8-resp': 'C', 'm8-disease': 'C-disease', 'm8-protect': 'D', 'm8-resil': 'D-resil', 'm8-mind': 'E', 'm8-adv': 'F' };
 const MOCK_M = {7:0,8:0}; ORDER.forEach(t => MOCK_M[TOPICS[t].m] += TOPICS[t].quota);
 const MOCK_N = 30; // exam: 30 items, half from Modules 7-8 and half from the student jigsaw questions
 const _n = {};
 BANK.forEach(q => { _n[q.t] = (_n[q.t] || 0) + 1; q.id = q.t + '-' + _n[q.t]; if (q.type === 'mc') q.ans = 0; });
 SBANK.forEach(q => { q.mods = [JIG[q.j].m].concat(q.also || []); });
+// student questions that overlap the Module 7 notes open the notes at the matching section
+SBANK.forEach(q => { if (!q.mods.includes(7)) return; const s = q.q + ' ' + [].concat(q.ans).map(i => q.o[i]).join(' ');
+  const sec = /autis|\bASD\b/i.test(s) ? 'E' : /depress|bipolar|mani[ac]|\bmood\b|SSRI|MAOI|tricyclic|\bMDD\b|antidepress/i.test(s) ? 'D'
+    : /dopamine|serotonin|norepinephrine|methylphenidate|haloperidol|antipsychotic|clozapine|reuptake|receptor/i.test(s) ? 'F' : /DSM/.test(s) ? 'C' : '';
+  if (sec) q.lec = { 7: sec }; });
+BANK.forEach(q => { q.mods = [TOPICS[q.t].m]; q.lec = { [TOPICS[q.t].m]: TOPIC_SEC[q.t] || '' }; });
 const QBYID = Object.fromEntries(BANK.concat(SBANK).map(q => [q.id, q]));
 // a question's section: a cheat-sheet topic (M7/M8) or a jigsaw lecture ('j1'...'j4') for student questions
 const tInfo = t => TOPICS[t] || { m: JIG[t.slice(1)].m, name: 'Jigsaw ' + t.slice(1) + ': ' + JIG[t.slice(1)].name };
@@ -81,7 +90,7 @@ function fb(q, picked, shown) {
   const head = shown ? 'Answer:' : picked == null ? 'Not answered.' : ok ? 'Correct.' : 'Incorrect.';
   const two = Array.isArray(q.ans) ? ' (both are keyed)' : '';
   return `<div class="fb ${shown || ok ? 'ok' : 'bad'}"><b>${head}</b>${!ok || shown || two ? ` ${shown || ok ? '' : 'Answer: '}${esc(ansText(q))}${two}.` : ''}
-  ${q.stu ? stuNote(q) : `<p>${exText(q)}</p><a href="#" onclick="peek('${peekTopic(q)}','${q.id}');return false">Review: ${esc(TOPICS[peekTopic(q)].name)}</a>`}</div>`;
+  ${q.stu ? stuNote(q) : `<p>${exText(q)}</p><a href="#" onclick="peek('${peekTopic(q)}','${q.id}');return false">Review: ${esc(TOPICS[peekTopic(q)].name)}</a> ${lecBtns(q)}`}</div>`;
 }
 // student questions have no written explanation: the low-yield reason (if any), the source, and the notes button
 function stuNote(q) {
@@ -753,13 +762,15 @@ function sheetView() {
   const mods = MODS.filter(m => ORDER.some(t => TOPICS[t].m === m)), mt = m => MODNAME[m].replace(/^Module \d+:?\s*/, '');
   $('#app').innerHTML = `<div class="sgrid">
   <aside id="side" aria-label="Contents">${mods.map(m => `<p class="sidem">Module ${m}</p>` +
-    ORDER.filter(t => TOPICS[t].m === m).map(t => `<a href="#s-${t}" data-t="${t}">${esc(TOPICS[t].name)}</a>`).join('')).join('')}</aside>
+    ORDER.filter(t => TOPICS[t].m === m).map(t => `<a href="#s-${t}" data-t="${t}">${esc(TOPICS[t].name)}</a>`).join('')).join('')}
+    ${SHEET_X.length ? '<p class="sidem">More</p>' + SHEET_X.map(([id, lab]) => `<a href="#s-x-${id}" data-t="x-${id}">${esc(lab)}</a>`).join('') : ''}</aside>
   <div class="scont">
   <h1>Cheat sheet</h1>
   <p class="mut sm"><b class="bt">Blue</b>: blue terms in the lecture notes. <span class="tbm">textbook</span>: from the textbook only.</p>
-  <div class="jump"><select id="jump">${mods.map(m => `<optgroup label="Module ${m}">${ORDER.filter(t => TOPICS[t].m === m).map(t => `<option value="${t}">${TOPICS[t].name}</option>`).join('')}</optgroup>`).join('')}</select></div>
+  <div class="jump"><select id="jump">${mods.map(m => `<optgroup label="Module ${m}">${ORDER.filter(t => TOPICS[t].m === m).map(t => `<option value="${t}">${TOPICS[t].name}</option>`).join('')}</optgroup>`).join('')}${SHEET_X.length ? `<optgroup label="More">${SHEET_X.map(([id, lab]) => `<option value="x-${id}">${esc(lab)}</option>`).join('')}</optgroup>` : ''}</select></div>
   ${mods.map(m => `<h2 class="mod">Module ${m}${mt(m) ? ': ' + mt(m) : ''}</h2>` +
     ORDER.filter(t => TOPICS[t].m === m).map(t => `<section class="sheet" id="s-${t}"><h3>${TOPICS[t].name}</h3>${sheetHTML(t)}</section>`).join('')).join('')}
+  ${SHEET_X.map(([id, , title, html]) => `<section class="sheet" id="s-x-${id}"><h2 class="mod">${esc(title)}</h2>${html}</section>`).join('')}
   </div></div>`;
   const j = $('#jump'), side = $('#side');
   const toSec = t => document.getElementById('s-' + t).scrollIntoView();
