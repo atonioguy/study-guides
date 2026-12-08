@@ -8,6 +8,7 @@ page is a single HTML file you can open directly or serve over GitHub Pages.
 | File | What it is |
 |------|------------|
 | `bmsc3324-exam1.html` | BMSC 3324 Psychology — Exam 1 (Modules 1 & 2): flashcards, mock exams, cheat sheet. Images embedded, no `images/` files. |
+| `bmsc3324-exam4.html` | BMSC 3324 Psychology — Exam 4 (Modules 7 & 8 + comprehensive): Student Qs tab (every jigsaw lecture question as written, module tags, likely-low-yield notes with a hide switch, flashcards), mock exam (15 Modules 7–8 + 15 student). Tabs with no Module 7–8 material yet stay hidden. **Built file — edit `src/bmsc3324-exam4/` and run `python3 build.py`.** |
 | `bmsc3324-exam3.html` | BMSC 3324 Psychology — Exam 3 (Modules 5 & 6): flashcards with in-context lines, mock exam and practice tabs, cheat sheet. **Built file — edit `src/bmsc3324-exam3/` and run `python3 figs.py <media dir>` (figures) then `python3 build.py`.** |
 | `bmsc3324-exam2.html` | BMSC 3324 Psychology — Exam 2 (Modules 3 & 4): flashcards with in-context lines, mock exam and practice tabs (biochem-style), cheat sheet. **Built file — edit `src/bmsc3324-exam2/` and run `python3 figs.py <media dir>` (figures) then `python3 build.py`.** |
 | `exam3.html` | Microbiology — Exam 3 (Modules 5 & 6) review |
@@ -56,3 +57,11 @@ Question ids are positional within each section: after release, only append; rem
 `sheet.js` (topics, mock quotas, cheat sheet), `cards.js` (flashcards + quiz groups), `bank_m3.js` / `bank_m4.js`
 (question bank; the key is always the first option and options are shuffled at display), and `hl.js` (review-link overrides).
 `build.py` concatenates them into the standalone `bmsc3324-exam2.html`.
+
+### bmsc3324-exam4 source
+
+`src/bmsc3324-exam4/` reuses the Exam 3 shell (storage key `bmsc3324_exam4_v1`). `bank_student.js` holds the jigsaw questions as
+`SQ(id, lecture, groups, stem, options in original order, key index or [indexes], {also, flag})`; ids are `J<lecture>-<list><number>`
+(list A is the first list in each file, B the second). `flag` marks a likely-low-yield item and says why; the original wording and key stay.
+Lecture notes for the notes button go in `lectures/bmsc3324-exam4/m<N>.json` as `{title, html}` or `{title, sections:[{id, h, html}]}`;
+`build.py` shows the button only for modules that have a file.
