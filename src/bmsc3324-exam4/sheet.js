@@ -149,33 +149,40 @@ const SHEET = {
 'm8-health': `
 <p>We face more chronic disease than ever: living longer while behaving in unhealthy ways; stress has never been higher. Example: <b>coronary heart disease</b>, the number one cause of death worldwide (WHO, 2013), develops slowly and appears midlife.</p>
 <p>Psychological factors in chronic disease: do patients seek help, follow recommendations, develop depression from lasting illness, have resources to prioritize recovery?</p>
+<p>PhD psychologists fall in three categories: <b>experimental</b> (research; Kerr), <b>counseling</b> (acute life setbacks, licensed professional counselors), and <b>clinical</b> (conditions with biological comorbidity, often with medication). Health psychology is a specialty any of them can have. ${LEC('01:51')}</p>
 <p><b>Health psychology</b>: a relatively new field on psychology's role in <b>maintaining health and preventing and treating illness</b>. It is <b>prevention focused</b>: choices, behaviors, thoughts, and emotions shape health.</p>
 <dl><dt>${B('Stress')}</dt><dd>A complex set of reactions to <b>real or perceived</b> threats to well-being that <b>motivates adaptation</b> (a call to action). Has physiological and psychological responses.</dd></dl>
 <h4>${B('Selye\'s General Adaptation Syndrome')} (physiological)</h4>
-<p>The body mobilizes; hormones act on muscles and organs. The response is <b>nonspecific</b>. Unmanaged stress can damage tissue.</p>
+<p>The body mobilizes; hormones act on muscles and organs. The response is <b>nonspecific</b> (a tiger or a traffic jam: same reaction ${LEC('08:28')}). Unmanaged stress can damage tissue.</p>
+<p>A stressor first triggers <b>adrenaline</b>: faster heartbeat, more efficient breathing, more blood to brain and muscles, higher blood pressure, alertness, <b>higher blood sugar</b>. ${LEC('07:47')}</p>
 <table><tr><th>Phase</th><th>What happens</th><th>Nervous system</th></tr>
 <tr><td>${B('Alarm')}</td><td>Exposed to the stressor, mobilize to meet the threat; highly aroused, <b>short</b></td><td>Sympathetic</td></tr>
 <tr><td>${B('Resistance')}</td><td>Braking mechanism for stimulated organs; resources drawn at an above-normal rate; <b>long-term coping</b></td><td>Parasympathetic</td></tr>
 <tr><td>${B('Exhaustion')}</td><td>Stress prolonged past resistance; wear and tear, <b>immune suppression</b>; serious illness, collapse, or death</td><td></td></tr></table>
+<ul><li>Alarm lasts seconds, maybe 2–3 minutes ("don't quote me"). ${LEC('10:15')}</li>
+<li>Example: supervisor quits (alarm) → a week of no news (resistance) → another week, no clarity (exhaustion). ${LEC('11:43')}</li>
+<li>Stress can cause <b>premature death</b> (research supported). Beyond exhaustion is <b>burnout</b>. ${LEC('12:45')}</li></ul>
 <p class="ez">Easy to confuse: alarm = sympathetic, short; resistance = parasympathetic brake, longer coping; exhaustion = immune system suppressed.</p>`,
 
 'm8-resp': `
 <p>Three psychological responses to stress:</p>
 <dl>
 <dt>${B('Cognitive')}</dt><dd>Reduced concentration, high distractibility, impaired performance on cognitive tasks (reading, writing).</dd>
+<dd>Primary appraisal is not highly conscious: a fast, "thin slicing" label of positive, negative, or neutral. ${LEC('16:08')}</dd>
 <dd><b>Lazarus and Folkman (1984): transactional model</b> of coping: (a) potential stressor (an external event, e.g. a break-up) → (b) <b>primary appraisal</b>: positive, negative, or neutral; if negative, is it harmful or threatening in the future? → (c) <b>secondary appraisal</b>: are my coping abilities sufficient to overcome the harm?</dd>
 <dt>${B('Emotional')}</dt><dd>Anxiety, embarrassment, anger. Anxiety is dangerous when the stress is <b>not controllable</b> (can't cope with the harm); ongoing uncontrollable stress raises the risk of many disorders.</dd>
 <dd><b>Kerr: uncontrollable stress is the worst type of stress</b> (test cue). ${LEC('17:37')}</dd>
 <dt>${B('Behavioral')}</dt><dd>Assertive action (<b>fight</b>), withdrawal (<b>flight</b>), paralysis (<b>freeze</b>), or simply <b>adapt</b> (the roommate's 6:30 a.m. alarm).</dd>
+<dd>A brief freeze can be protective: we process events better than if we jumped straight to full arousal. ${LEC('21:01')}</dd>
 </dl>
 <h4>The nature of ${B('stressors')}</h4>
 <table><tr><th>Factor</th><th>More stressful</th><th>Less stressful</th></tr>
 <tr><td>${B('Lack of control')}</td><td>Death of a chronically ill relative</td><td>A flat tire</td></tr>
 <tr><td>${B('Suddenness')}</td><td>Death in a wreck (unexpected)</td><td>Death after a long illness</td></tr>
 <tr><td>${B('Ambiguity')}</td><td>Unclear ("my boss wants to meet")</td><td>Clear</td></tr></table>
-<p><b>Caveat</b>: stressors need not be negative; a wedding is very stressful despite being joyous.</p>
+<p><b>Caveat</b>: stressors need not be negative; a wedding is very stressful despite being joyous. A promotion to interim director is pleasant when expected and clear, frightening when sudden and ambiguous. ${LEC('24:06')}</p>
 <h4>Yerkes-Dodson: the inverted U ${LEC('14:31')}</h4>
-<p>The notes' "stress curve / human function curve": performance <b>rises</b> with arousal up to an <b>optimum</b>, then <b>falls</b> (too much → fatigue → exhaustion → breakdown). Too little and too much stress both hurt performance.</p>
+<p>Yerkes and Dodson, <b>1908</b>. The notes' "stress curve / human function curve": performance <b>rises</b> with arousal up to an <b>optimum</b>, then <b>falls</b> (too much → fatigue → exhaustion → breakdown). Too little arousal = <b>boredom</b>; too much = <b>distress</b>. Kerr calls Lazarus and Folkman's "optimum level" a renamed version of this older theory.</p>
 <p class="ez">Easy to confuse: primary appraisal (is it a threat?) vs secondary appraisal (can I cope?). Lack of control vs suddenness: the ill relative is about control; the wreck is about suddenness.</p>`,
 
 'm8-disease': `
@@ -186,6 +193,8 @@ const SHEET = {
 <table><tr><th></th><th>Type A personality</th><th>Type B personality</th></tr>
 <tr><td>Traits</td><td>Competitive, ambitious, easily angered</td><td>Relaxed, easy-going, not perfection driven</td></tr>
 <tr><td>Heart attack</td><td><b>More</b> likely to have one, but <b>more likely to survive</b> it</td><td><b>Less</b> likely to have one, but if they do, more likely to be <b>severe or fatal</b></td></tr></table>
+<ul><li>Why Type A survives: the heart and vessels are used to high stress hormones; that small protective value doesn't outweigh stress's long-term harm. ${LEC('28:55')}</li>
+<li>The types are descriptive, not a validated psychometric test; you can be some of both by domain. ${LEC('27:33')}</li></ul>
 <p class="ez">Easy to confuse: Type A has more heart attacks but survives; Type B has fewer but they're worse.</p>`,
 
 'm8-protect': `
@@ -199,6 +208,12 @@ const SHEET = {
 <tr><td>6</td><td>${B('Learn Techniques of Relaxation')}</td><td>Biofeedback, meditation, prayer, changing environments, hobbies</td></tr>
 <tr><td>7</td><td>${B('Physical Exercise')}</td><td>Physical and mental health, stamina, self-esteem, self-confidence; direct: clearer cognition, longer attention span, stronger heart</td></tr>
 <tr><td>8</td><td>${B('Social Support')}</td><td>Don't face it alone; vent; think, cope, and strategize aloud</td></tr></table>
+<ul><li>Not a one-time thing: "sharpening the saw" (rest, recovery, cathartic activities beyond sleep). ${LEC('32:22')}</li>
+<li>#1: simply acknowledging and labeling a stressor, without evaluating it, reduces the stress response. A toxic job → look for another job if you can. ${LEC('33:04')}</li>
+<li>#5: don't make major decisions while highly emotional; quick decisions bring regret. ${LEC('36:49')}</li>
+<li>#7: aerobic and resistance exercise; also better memory and concentration. ${LEC('38:14')}</li>
+<li>#8 caveat: venting that feeds negativity, villainizes someone, and drops your own accountability spirals into more self-made stress. ${LEC('39:43')}</li>
+<li>All eight are learnable; nobody is born good at handling stress. ${LEC('41:07')}</li></ul>
 <p class="ez">Easy to confuse: reappraise (is it real?) vs inoculate (learn for next time) vs remove/negate (take control now).</p>`,
 
 'm8-resil': `
@@ -211,6 +226,12 @@ const SHEET = {
 <tr><td>3. Social relationships</td><td>Social support; social integration</td></tr>
 <tr><td>4. Dispositions and emotions</td><td>Positivity, optimism, humor</td></tr>
 <tr><td>5. Stress management</td><td></td></tr></table>
+<ul><li>Motto: "what doesn't kill us makes us stronger." ${LEC('42:11')}</li>
+<li>Growth opportunities bring more stress, but more chances to build resilience. ${LEC('43:13')}</li>
+<li><b>Problem-based</b> coping: cognitive, aimed at the current problem. <b>Emotion-based</b>: managing your body's and emotions' reaction, whatever the trigger. ${LEC('44:13')}</li>
+<li>Control belief ↔ <b>self-efficacy</b>: overcoming adversity raises self-efficacy, which makes you take on more growth opportunities. ${LEC('44:55')}</li>
+<li>Social relationships: <b>quality</b> over quantity. Social integration = handling all your roles well, tied to a healthy <b>achieved identity</b> (identity theory, earlier in the course). ${LEC('45:36')}</li>
+<li>Positive, optimistic people and those who use humor build more resilience. ${LEC('47:21')}</li></ul>
 <p>Resilience is a lifelong goal: be a <b>victor</b>, not a victim.</p>`,
 
 'm8-mind': `
@@ -224,7 +245,9 @@ const SHEET = {
 <tr><td>Criticism</td><td>Ignore useful negative feedback</td><td>Learn from it</td></tr>
 <tr><td>Success of others</td><td>Feel threatened</td><td>Find lessons and inspiration</td></tr>
 <tr><td>Result</td><td>Plateau early; a deterministic view of the world</td><td>Ever-higher achievement; greater sense of free will</td></tr></table>
+<p>Mindset develops from early experiences, including <b>attachment figures</b>. ${LEC('50:50')} It is a <b>continuum</b> and can differ by domain (fixed in sports, growth in school). ${LEC('56:24')}</p>
 <p>Fixed: fears failure, doesn't see setbacks as teaching moments, won't work at domains they think they aren't gifted in. Growth: values the learning that comes with challenges.</p>
+<p>Step 1 is self-reflection. "Yet" instills <b>hope</b>. ${LEC('59:34')} Mindfulness is non-evaluative and can take just seconds a day. ${LEC('1:03:05')}</p>
 <p><b>10 steps to a growth mindset</b>: identify your mindset · look at your own improvements · review others' success · seek feedback · harness the power of "yet" · learn something new · make mistakes · be kind to yourself · look at examples · set realistic goals.</p>
 <dl><dt>${B('Meditation')}</dt><dd>A practice that aims to increase awareness of the mind and concentration. Mindfulness has its roots in <b>Buddhist</b> meditation.</dd>
 <dt>${B('Mindfulness')}</dt><dd>Awareness and observation of our thoughts, feelings, sensations, and environment <b>without judgement</b> (NIH, 2021).</dd>
@@ -233,14 +256,14 @@ const SHEET = {
 'm8-adv': `
 <p>Top 10 psychological advances in medicine in the last 25 years (Psycom.net, 2021):</p>
 <table><tr><th>#</th><th>Advance</th><th>Details</th></tr>
-<tr><td>1</td><td>Telemedicine / teletherapy</td><td>Early 2000s; COVID-19; expanded reach; lower cost</td></tr>
+<tr><td>1</td><td>Telemedicine / teletherapy</td><td>First by phone over landlines; early 2000s (rural clients); video software; COVID-19 (2020); expanded reach; lower cost ${LEC('1:04:27')}</td></tr>
 <tr><td>2</td><td>Rapid-acting antidepressants</td><td>Current meds take weeks, hard to dose, side effects → <b>ketamine</b> and psychedelics (<b>psilocybin</b>)</td></tr>
 <tr><td>3</td><td>Mental health help on smartphones</td><td>Crisis hotlines; apps (drug reminders, menses trackers); smartwatches (BP, fall alerts); cheaper hearing aids (Lexie)</td></tr>
-<tr><td>4</td><td>More CBT and evidence-based therapies</td><td>Old: psychoanalysis (talk therapy). CBT is <b>short-term and structured</b>; brief therapy; exposure therapy</td></tr>
+<tr><td>4</td><td>More CBT and evidence-based therapies</td><td>Old: psychoanalysis (talk therapy): very long, no cure, insurers wouldn't pay. CBT is <b>short-term and structured</b>; brief therapy; exposure therapy ${LEC('1:09:20')}</td></tr>
 <tr><td>5</td><td>Insurance coverage for mental health and substance use</td><td>Mental Health Parity and Addiction Equity Act (<b>2008</b>); Affordable Care Act (2014); practitioner-determined number of sessions</td></tr>
-<tr><td>6</td><td>Prevention in utero</td><td>Prenatal vitamins (<b>choline</b>); genetic testing; role of stress and chronic pain; <b>debunk the old egg theory</b>, biological age ${LEC('1:12:24')}</td></tr>
+<tr><td>6</td><td>Prevention in utero</td><td>Prenatal vitamins (<b>choline</b>); genetic testing; role of stress and chronic pain; <b>debunk the old egg theory</b>, biological age ${LEC('1:12:24')}. Old theory: older women's eggs are less viable. Now: no "bad egg"; what declines with age is the body's ability to <b>detect errors</b> in a fertilized egg and miscarry early (optimum age 18–28). Vitamins weren't studied much because they aren't FDA-regulated.</td></tr>
 <tr><td>7</td><td>Pain relief via therapy</td><td>Reduce opioid addiction; fibromyalgia, migraine, IBS, back pain; PSRT; <b>MBSR</b></td></tr>
-<tr><td>8</td><td>Gut–brain connection</td><td>Antibiotic misuse harms the gut biome; anxiety and depression linked to IBS; healthy microbes prevent inflammation; <b>95% of serotonin</b> is made in the gut</td></tr>
+<tr><td>8</td><td>Gut–brain connection</td><td>The gut is our "second brain" ${LEC('1:15:35')}; antibiotic misuse harms the gut biome; anxiety and depression linked to IBS; healthy microbes prevent inflammation; <b>95% of serotonin</b> is made in the gut</td></tr>
 <tr><td>9</td><td>Digital data</td><td>AI-generated techniques; genetic databases (23andMe); machine learning and big data</td></tr>
 <tr><td>10</td><td>Alternative treatments</td><td>"Epidemic of pill popping"; functional medicine psychiatry; blood testing, brain mapping; find root causes</td></tr></table>`,
 };
@@ -265,13 +288,19 @@ const SHEET_X = [
 </table>
 <h4>Module 8</h4>
 <table><tr><th>Where</th><th>Conflict</th><th>Trust</th></tr>
-<tr><td>Learning objectives</td><td>LO 3 asks you to self-assess the "eight pillars of wellness," but the notes never list them. LO 5 names self-reflection and goal-setting; the notes cover mindfulness, and goal-setting only as "set realistic goals."</td><td>The eight pillars can't be tested from the notes; the eight <b>strategies</b> to protect health are the eight-item list in the notes.</td></tr>
+<tr><td>Learning objectives, 01:04</td><td>LO 3 asks you to self-assess the "eight pillars of wellness," but neither the notes nor the lecture lists them; Kerr says the self-assessment happens "not just in this lecture, but also in discussions." LO 5's self-reflection shows up only as growth-mindset step 1.</td><td>The eight pillars live in the discussions; the eight <b>strategies</b> to protect health are the eight-item list in the notes.</td></tr>
+<tr><td>Strategy count, 32:43 and 38:56</td><td>Kerr says "I think there's 10 on this list," then "I thought it was 10. Eight is the last one."</td><td>Notes: eight strategies.</td></tr>
+<tr><td>Growth-mindset steps, 1:01:17</td><td>Kerr refers to "these one through nine strategies"; the notes list ten steps.</td><td>Notes: ten steps.</td></tr>
+<tr><td>Behavioral responses, 18:32</td><td>Kerr: fight, flight, and freeze are "the three human responses to an extreme stressor," then adds adapting with the roommate example. The notes list four.</td><td>Notes: fight, flight, freeze, or adapt (adapting is for everyday stressors).</td></tr>
+<tr><td>Cancer, 30:38</td><td>Kerr says cohort studies show "clearly a cause and effect relationship" between stress and cancer. The notes say the link "continues to be researched," and cohort studies show association, not cause.</td><td>Notes: the link is still being researched.</td></tr>
+<tr><td>Humor, 48:24</td><td>Kerr says laughter "initiates the sympathetic nervous system" while calling it stress-reducing; the sympathetic system drives the stress response.</td><td>Not in the notes; know only that humor reduces stress and builds resilience.</td></tr>
 <tr><td>Transactional model figure</td><td>The figure beside Lazarus and Folkman's transactional model is a stress/performance "human function curve," not the appraisal model. Kerr names it the Yerkes-Dodson curve (14:31).</td><td>Transactional model = the text (stressor → primary → secondary appraisal). The figure = Yerkes-Dodson.</td></tr>
-<tr><td>Hypertension, captions</td><td>The captions give "120 million" Americans with hypertension; the notes say 122 million (AHA, 2023).</td><td>Notes: 122 million.</td></tr>
+<tr><td>Hypertension, 29:56</td><td>The lecture says "120 million Americans have stress… per the American Heart Association"; the notes say 122 million Americans have hypertension (AHA, 2023).</td><td>Notes: 122 million, hypertension.</td></tr>
 <tr><td>Resilience figure</td><td>The figure shows four areas (supportive relationships, autonomy, managing emotions, personal challenge); the text lists five factors.</td><td>The text's five factors.</td></tr>
 <tr><td>GAS resistance phase</td><td>The notes put resistance on the parasympathetic system; many textbooks describe continued sympathetic and cortisol activity.</td><td>Notes.</td></tr>
 <tr><td>Heart disease</td><td>CHD is "the number one cause of death worldwide" and "~50% of all deaths in the U.S." (current U.S. figures are far lower).</td><td>Notes' numbers for her items.</td></tr>
-<tr><td>Small slips</td><td><i>Mindset</i> is called a "novel" (it's nonfiction); the Affordable Care Act is dated 2014 (passed 2010, main coverage 2014); "opioid addition" = addiction.</td><td>Notes' dates.</td></tr>
+<tr><td>Small slips</td><td><i>Mindset</i> is called a "novel" in both the notes and the lecture (it's nonfiction); the Affordable Care Act is dated 2014, "six years" after 2008 (passed 2010, main coverage 2014); "opioid addition" = addiction; the source is "Psycom.net" in the notes and "a meta analysis review in 2021" in the lecture.</td><td>Notes' dates.</td></tr>
+<tr><td>Captions</td><td>"cell's general adaptation syndrome" = Selye's (07:23); "thermal diagnosis" = terminal (23:06); "Michael Ruder" = Rutter (42:11); "a motion-based coping" = emotion-based (44:13); "Dr. Duck" = Dweck (51:12); "slobin" = psilocybin (1:06:53); "Insys trackers" = menses trackers (1:07:57).</td><td>Notes' wording.</td></tr>
 </table>
 <h4>Student bank vs the notes</h4>
 <p>No new contradictions. Most of Jigsaw 4 (GAD, PTSD, eating disorders, schizophrenia, ADHD, personality disorders) isn't in Kerr's Module 7 notes, so those come only from the student bank. Jigsaw 2's "four tastes" and "tympanic membrane = middle ear" match Kerr's Module 3 notes.</p>`],

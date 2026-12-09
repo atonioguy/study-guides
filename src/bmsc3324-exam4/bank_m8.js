@@ -307,7 +307,7 @@ TF('m8-adv','t','Telemedicine and teletherapy rose in the early 2000s and expand
 /* ---- added v1.2 (appended at the end so existing question ids don't shift) ---- */
 Q('m8-resp','r','According to Kerr, what is the worst type of stress?',
  ['Uncontrollable stress','Sudden stress that passes quickly','Positive stress, such as planning a wedding','Ambiguous stress that is soon cleared up'],
- 'Kerr names uncontrollable stress as the worst kind and flags it for the test (Lecture 17:37). The notes agree: anxiety is most dangerous when the stress is not controllable, and lack of control is the first stressor factor (Notes §C). Suddenness is the tempting near-miss, but it\'s a separate factor. Pair: uncontrollable vs sudden.');
+ 'Kerr: "If you should have a test question on what is the worst type of stress, the answer would be uncontrollable stress" (Lecture 17:37). The notes agree: anxiety is most dangerous when the stress is not controllable, and lack of control is the first stressor factor (Notes §C). Suddenness is the tempting near-miss, but it\'s a separate factor. Pair: uncontrollable vs sudden.');
 TF('m8-resp','t','Uncontrollable stress is the most harmful type of stress.', true,
  'True. Kerr calls uncontrollable stress the worst kind (Lecture 17:37); the notes say ongoing uncontrollable stress raises the risk of many disorders (Notes §C). Pair: uncontrollable vs controllable stress.');
 Q('m8-resp','a','One student\'s grade depends on a group partner who won\'t answer messages; another has a hard exam she can prepare for. By Kerr\'s rule, whose stress is likely worse?',
@@ -326,6 +326,121 @@ Q('m8-resp','a','With no deadline pressure, a student procrastinates; with overw
  'Too little and too much arousal both lower performance; moderate arousal is best (Lecture 14:31; Notes §C figure). Secondary appraisal is about judging coping ability, not the arousal–performance link. Pair: Yerkes-Dodson vs transactional model.');
 Q('m8-adv','r','Under "mental health problem prevention in utero," which old theory do the notes say has been debunked?',
  ['The old egg theory','The wandering uterus theory','Humorism','The checklist approach to diagnosis'],
- 'The notes list "debunk old egg theory; biological age" under prevention in utero (Notes §F.6); Kerr covers it at 1:12:24. The wandering uterus is Module 7\'s hysteria story, the tempting near-miss. Pair: old egg theory (M8) vs wandering uterus (M7).');
+ 'The notes list "debunk old egg theory; biological age" under prevention in utero (Notes §F.6). Kerr: the old theory blamed less viable eggs in older women; what actually declines is the body\'s ability to detect errors in a fertilized egg (Lecture 1:12:27–1:14:32). The wandering uterus is Module 7\'s hysteria story, the tempting near-miss. Pair: old egg theory (M8) vs wandering uterus (M7).');
 TF('m8-adv','t','The prevention-in-utero advance includes prenatal vitamins (choline), genetic testing, the role of stress and chronic pain, and debunking the old egg theory.', true,
  'True, the notes\' list for advance 6 (Notes §F.6; Lecture 1:12:24). Pair: prevention in utero vs gut–brain connection.');
+
+/* ---- added v1.3 from the Module 8 transcript (appended so existing question ids don't shift) ---- */
+Q('m8-health','r','Kerr describes herself as which type of PhD psychologist, the one focused on research?',
+ ['Experimental psychologist','Counseling psychologist','Clinical psychologist','Health psychologist'],
+ 'All PhD psychologists fall into one of three categories: experimental (research; Kerr\'s own), counseling, or clinical (Lecture 01:51). Health psychology is a specialty any of the three can have, not a fourth category (02:53). Pair: experimental vs clinical.');
+Q('m8-health','a','A client was doing fine until a sudden job loss and needs help getting back to equilibrium, with no medication involved. According to Kerr, which psychologist fits best?',
+ ['Counseling psychologist','Clinical psychologist','Experimental psychologist','Health psychologist only'],
+ 'Counseling psychologists (licensed professional counselors) help when life has acutely thrown you a curveball; clinical psychologists work with conditions that have more biological comorbidity, often alongside medication (Lecture 02:12–02:33). Pair: counseling vs clinical.');
+Q('m8-health','r','According to Kerr, what does a stressor primarily trigger first in the General Adaptation Syndrome?',
+ ['An adrenaline reaction','A drop in blood sugar','A melatonin release','A serotonin surge'],
+ 'A stressor primarily triggers an adrenaline reaction (Lecture 07:47). Adrenaline raises blood sugar for a burst of energy, so "a drop in blood sugar" has it backwards. Pair: adrenaline (alarm) vs calming systems.');
+TF('m8-health','t','In the stress response, adrenaline makes the heart beat faster, helps the lungs breathe more efficiently, sends more blood to the brain and muscles, raises blood pressure, makes the brain more alert, and raises blood sugar.', true,
+ 'True, Kerr\'s list of adrenaline\'s effects (Lecture 08:08). Pair: the alarm-phase (sympathetic) surge vs the resistance-phase brake.');
+TF('m8-health','t','In the stress response, adrenaline makes the heart beat faster, sends more blood to the brain and muscles, raises blood pressure, and lowers blood sugar.', false,
+ 'False. Adrenaline raises blood sugar to give a burst of energy (Lecture 08:08). One item was flipped. Pair: raises vs lowers blood sugar.');
+Q('m8-health','a','Your body reacts the same way to being chased by a tiger as to being stuck in traffic. Which feature of the GAS does this show?',
+ ['The stress response is nonspecific','The stress response is specific to each threat','Only real threats cause stress','The exhaustion phase comes first'],
+ 'Kerr\'s example: the body\'s stress reaction doesn\'t differentiate the trigger; it responds in a general, nonspecific way (Lecture 08:28; Notes §C.1). Pair: nonspecific vs specific.');
+Q('m8-health','r','According to Kerr, what lies beyond the exhaustion stage of the GAS?',
+ ['Burnout','Resistance','Post-traumatic growth','The alarm stage again'],
+ 'Beyond exhaustion is burnout (Lecture 12:45). Post-traumatic growth is resilience leading to better functioning. Pair: burnout vs post-traumatic growth.');
+TF('m8-health','t','According to Kerr, research supports that prolonged stress can result in premature death.', true,
+ 'True: "can stress result in premature death? The answer is yes, that is research supported" (Lecture 12:45). The notes list death as a possible outcome of exhaustion (Notes §C.1.c). Pair: exhaustion vs resistance.');
+Q('m8-health','a','Your supervisor quits without notice. A week passes with no word on who replaces him; you keep working while saving your energy. Which GAS stage are you in?',
+ ['Resistance','Alarm','Exhaustion','Burnout'],
+ 'Kerr\'s own example: the first news is alarm; a week of unknowns while still coping is resistance; another week with no clarity moves you to exhaustion (Lecture 11:43–12:24). Pair: resistance vs exhaustion.');
+Q('m8-resp','r','According to Kerr, Yerkes and Dodson proposed their theory of human performance in what year?',
+ ['1908','1984','1952','2006'],
+ 'Yerkes and Dodson\'s 1908 theory (Lecture 14:27). 1984 is Lazarus and Folkman; 1952 is the first DSM; 2006 is Dweck\'s Mindset. Pair: 1908 (Yerkes-Dodson) vs 1984 (transactional model).');
+Q('m8-resp','r','On the Yerkes-Dodson curve, why does performance suffer at a very low level of arousal?',
+ ['We\'re bored; the task isn\'t engaging', 'We are too distressed to function well', 'Our immune system has been suppressed', 'We have entered the exhaustion phase'],
+ 'At low stimulation we don\'t perform well "because we\'re basically bored" (Lecture 14:47). Distress is the high-arousal end. Pair: low arousal (boredom) vs high arousal (distress).');
+TF('m8-resp','t','According to Kerr, primary appraisal is a slow, highly conscious analysis of a stressor.', false,
+ 'False. Kerr: appraisal is cognitive but not highly conscious; it is a "thin slicing," subconscious response that labels the event positive, negative, or neutral (Lecture 16:08). Pair: fast, subconscious primary appraisal vs deliberate secondary appraisal of resources.');
+Q('m8-resp','r','According to Kerr, what does research show about freezing in response to an overwhelming stressor?',
+ ['A brief freeze can help us process events better', 'Freezing always lowers the chance of survival', 'Freezing only happens in people with a disorder', 'Freezing sends the body straight to exhaustion'],
+ 'Freezing until we can start processing information has some protective factors; because the system didn\'t jump to full sympathetic arousal, we can process events better (Lecture 21:01). Pair: freeze vs fight/flight.');
+Q('m8-resp','a','Being named interim director feels pleasant when you saw it coming and the situation is clear, but horrifying when it\'s sudden and murky. Which two stressor factors explain the difference?',
+ ['Suddenness and ambiguity','Lack of control and valence','Alarm and resistance','Primary and secondary appraisal'],
+ 'Kerr\'s interim-director example: the same promotion is pleasant when expected (not sudden) and clear (low ambiguity), and frightening when sudden and ambiguous (Lecture 24:06–26:11). Pair: suddenness vs ambiguity.');
+Q('m8-disease','r','According to Kerr, why are Type A individuals more likely to survive a major cardiac event?',
+ ['Their hearts are used to high stress hormones', 'They are less likely to have one in the first place', 'They exercise more often than Type B individuals', 'Their heart attacks are always mild ones'],
+ 'Type A hearts and vascular systems are used to high energy and stress hormones, so they are more likely to survive (Lecture 28:55). That small protective value does not outweigh stress\'s long-term harm (29:36). Pair: Type A (more attacks, survive) vs Type B (fewer, more severe).');
+TF('m8-disease','t','According to Kerr, Type A and Type B are measured with a validated psychometric assessment.', false,
+ 'False. Kerr: there is no hard psychometric assessment; the types are descriptive, and a person can show some of both depending on the domain (Lecture 27:33). Pair: descriptive types vs measured traits.');
+Q('m8-protect','r','For the first strategy, identifying stressors, what does Kerr say simply acknowledging and labeling a stressor (without evaluating it) does?',
+ ['It reduces the stress response and makes it manageable', 'It has no effect unless the stressor is also removed', 'It makes the stress response stronger and longer', 'It moves the body straight into the resistance stage'],
+ 'Just acknowledging that something difficult is about to happen "absolutely does reduce our stress response" (Lecture 33:04–33:46). It is a self-awareness strategy. Pair: identify (label it) vs reappraise (judge whether it\'s real).');
+Q('m8-protect','r','According to Kerr, when is the worst time to make a major life decision?',
+ ['When you are highly emotional', 'At the start of a new semester', 'Right after making a pro/con list', 'When the stressor is predictable'],
+ 'Strategy 5: when highly emotional, especially with extreme negative emotion, is not the time for a major decision; quick decisions lead to frustration and regret (Lecture 36:49). Pair: take time with decisions vs remove the stressor.');
+Q('m8-protect','r','What risk of venting does Kerr warn about under social support?',
+ ['Venting that feeds negativity can create more stress', 'Venting to others always makes the stressor go away', 'Venting to loved ones is never a healthy strategy', 'Venting replaces the need for exercise and relaxation'],
+ 'Healthy venting is cathartic; venting that feeds each other\'s negativity, villainizes a person, and drops your own accountability spirals into more self-created stress (Lecture 39:43–41:07). Pair: cathartic venting vs co-dependent venting.');
+Q('m8-protect','r','Kerr says stress management is not a one-time thing. What does the literature call ongoing rest, recovery, and restorative activity?',
+ ['Sharpening the saw','Inoculation','Post-traumatic growth','Thin slicing'],
+ '"Sharpening the saw": taking time to rest, recover, and do pleasant cathartic activities beyond sleep (Lecture 32:22). Inoculation is learning from a stressor for next time. Pair: sharpening the saw vs inoculation.');
+Q('m8-resil','r','Which saying does Kerr give as the motto of psychological resilience and post-traumatic growth?',
+ ['What doesn\'t kill us makes us stronger', 'No pain, no gain, no matter the cost', 'Practice makes perfect over the years', 'Slow and steady always wins the race'],
+ '"What doesn\'t kill us makes us stronger" is the motto; in research it\'s called post-traumatic growth (Lecture 42:11). Pair: post-traumatic growth vs simple recovery.');
+Q('m8-resil','a','During finals week a student can\'t sleep and feels her heart racing, so she uses breathing exercises to calm her body regardless of what the stressor is. Which type of coping is this?',
+ ['Emotion-based coping','Problem-based coping','Secondary appraisal','Inoculation'],
+ 'Emotion-based coping manages the strength of your emotional and bodily reaction, whatever the trigger; problem-based coping is cognitive and aimed at the current problem (Lecture 44:13–44:55; Notes §D). Pair: emotion-based vs problem-based.');
+Q('m8-resil','a','A student facing a failing grade makes a plan with his professor and sets a study schedule to fix the problem. Which type of coping is this?',
+ ['Problem-based coping','Emotion-based coping','Social integration','A fixed mindset'],
+ 'Problem-based coping is cognitive and focused on the current problem: do I have the resources and ability to handle it? (Lecture 44:13). Pair: problem-based vs emotion-based.');
+Q('m8-resil','r','How does Kerr connect resilience and self-efficacy?',
+ ['Overcoming adversity raises self-efficacy, so we take on more growth opportunities', 'Self-efficacy is fixed at birth, so resilience can\'t change it at all', 'High self-efficacy makes people avoid new challenges to protect their record', 'They are unrelated factors that are studied separately in the research'],
+ 'Belief in control relates to self-efficacy; each time we come out of adversity stronger, resilience increases self-efficacy, and we become more willing to take on new growth opportunities (Lecture 44:55–45:36). Pair: control belief vs self-efficacy.');
+Q('m8-resil','r','For the social relationships factor, what matters more according to Kerr?',
+ ['The quality of relationships','The number of relationships','Relationships at work only','Online relationships'],
+ '"Quality is more important" than quantity (Lecture 45:36). Pair: quality vs quantity.');
+Q('m8-resil','s','Kerr links social integration to an earlier course idea: moving smoothly across all your roles (student, sibling, employee). Which idea is it?',
+ ['A healthy achieved identity', 'Piaget\'s formal operational stage', 'Vygotsky\'s scaffolding', 'Secure attachment in infancy'],
+ 'Social integration ties back to identity theory: a healthy achieved or consolidated identity means managing all your roles well, which inoculates you against stress in any one domain (Lecture 46:36–47:21). Attachment is the tempting earlier-module distractor. Pair: identity (adolescence) vs attachment (infancy).');
+Q('m8-resil','r','According to Kerr, why does putting yourself in growth opportunities build resilience?',
+ ['More stressors mean more chances to build resilience', 'It keeps your overall stress levels low and steady', 'It lets you avoid challenges you might fail at', 'It lets you skip coping with stress altogether'],
+ 'Growth opportunities bring stress more often, but also more chances to build resilience; what develops it is our response to and evaluation of stressors, not keeping stress low (Lecture 43:13–43:53). Pair: response and evaluation vs avoidance.');
+Q('m8-mind','r','According to Kerr, where does our mindset come from?',
+ ['Early experiences, including attachment figures', 'Our genes alone, fixed before birth', 'A single major event in adulthood', 'Our personality type (Type A or Type B)'],
+ 'We aren\'t born with a mindset; it develops from early, formative experiences, including attachment figures, and early views of self (Lecture 50:50; Notes §E). Pair: learned mindset vs inborn talent.');
+TF('m8-mind','t','According to Kerr, a person has either a fixed or a growth mindset, and it is the same across every domain of life.', false,
+ 'False. Mindset is a continuum, and you can be fixed in one domain (sports) and growth in another (academics) (Lecture 56:24). Pair: continuum vs two buckets.');
+Q('m8-mind','r','What does Kerr say the word "yet" adds in the step "harness the power of yet"?',
+ ['Hope','Guilt','Certainty','Competition'],
+ '"I can\'t do this math problem yet" instills hope, a positive, empowering emotion (Lecture 59:14–59:34). Pair: "yet" (growth) vs "never" (fixed).');
+Q('m8-mind','r','According to Kerr, what is the first step toward developing a growth mindset?',
+ ['Self-reflection on your own mindset', 'Setting realistic goals for each domain', 'Looking at examples of successful others', 'Learning something new and unthreatening'],
+ 'Step 1 is self-reflection: identify where you are fixed and where you are growth (Lecture 56:45–57:49; Notes §E). Setting realistic goals is the last step. Pair: first step vs last step.');
+TF('m8-mind','t','According to Kerr, mindfulness is non-evaluative and can take as little as a few seconds a day.', true,
+ 'True. Mindfulness is acknowledging the present moment without judgment, and a practice can be a few seconds or minutes (Lecture 1:02:20–1:03:05). Pair: mindfulness (non-evaluative) vs meditation (aims to increase concentration).');
+Q('m8-adv','r','According to Kerr, what was the first form of teletherapy?',
+ ['Sessions by phone over landlines', 'Video sessions on Zoom or Teams', 'Mental health smartphone apps', 'AI-generated therapy techniques'],
+ 'The first teletherapy was phone calls over regular hard-wired lines; it grew in the early 2000s by reaching rural clients, then exploded with video software and the 2020 pandemic (Lecture 1:04:27–1:05:28). Pair: phone (first) vs video (later).');
+Q('m8-adv','r','What did the old egg theory claim?',
+ ['Older women\'s eggs are less viable, causing developmental delays', 'Women stop producing healthy eggs entirely by age 28', 'Men\'s sperm becomes less viable after age 20, causing disorders', 'A wandering uterus in older women causes hysteria and delays'],
+ 'The now-debunked theory said older women\'s eggs are less viable, leading to developmental delays and genetic disorders such as Down syndrome (Lecture 1:12:47). The wandering uterus is Module 7\'s hysteria. Pair: old egg theory vs wandering uterus.');
+Q('m8-adv','r','According to Kerr, what actually declines as a woman ages, debunking the old egg theory?',
+ ['The body\'s detection of errors in a fertilized egg', 'The health of each egg that is released', 'The number of eggs produced each month', 'The partner\'s sperm quality and count'],
+ 'There\'s "no such thing as a bad egg"; what decreases is the body\'s ability to detect a minute error in a fertilized egg and end that pregnancy early through spontaneous miscarriage (Lecture 1:13:08–1:14:32). Pair: error detection vs egg quality.');
+Q('m8-adv','r','According to Kerr, what is the optimum child-rearing age, when the body is best at catching errors in a fertilized egg?',
+ ['18–28','28–38','15–20','35–45'],
+ 'Age 18–28; at that age the body picks up on tiny imperfections and induces an early miscarriage, often before the woman knows she is pregnant (Lecture 1:13:29–1:14:12). Pair: 18–28 vs later ages.');
+Q('m8-adv','r','Which phrase does Kerr use for the gut biome?',
+ ['Our second brain','Our first line of defense','Our stress center','Our hormone factory'],
+ 'The gut biome is "our second brain"; overprescribing antibiotics disrupts its healthy microbes (Lecture 1:15:35). Pair: gut–brain connection vs pain relief via therapy.');
+Q('m8-adv','r','According to Kerr, why didn\'t insurance companies want to pay for psychoanalysis?',
+ ['It was very long and never led to a cure', 'It was too short to change behavior at all', 'It relied only on psychoactive medication', 'It was only offered by phone or teletherapy'],
+ 'Psychoanalysis (talk therapy) was very long, had no cure, and didn\'t produce much behavior change; CBT is short-term and structured (Lecture 1:09:20–1:10:00). Pair: psychoanalysis vs CBT.');
+Q('m8-adv','r','According to Kerr, why was little research done on prenatal vitamins until recently?',
+ ['They aren\'t regulated by the FDA','They were banned until 2008','They were only sold overseas','They were thought to cause miscarriages'],
+ 'Prenatal vitamins have been around forever but aren\'t FDA-regulated, so little efficacy research was done; now we know how important choline is (Lecture 1:11:24–1:11:44). Pair: choline (prenatal) vs serotonin (gut).');
+Q('m8-adv','r','What did the insurance advances change about the number of therapy sessions?',
+ ['The practitioner now decides how many sessions are needed', 'Insurers now cap therapy at five sessions per year', 'Patients must pay for every session out of pocket', 'Sessions are now covered only if done by teletherapy'],
+ 'The Parity Act (2008) and the ACA six years later removed session limits; the practitioner decides how many sessions a person needs (Lecture 1:10:22–1:11:03; Notes §F.5). Pair: practitioner-determined vs insurer-limited.');
