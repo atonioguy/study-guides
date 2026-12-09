@@ -165,6 +165,7 @@ const SHEET = {
 <dt>${B('Cognitive')}</dt><dd>Reduced concentration, high distractibility, impaired performance on cognitive tasks (reading, writing).</dd>
 <dd><b>Lazarus and Folkman (1984): transactional model</b> of coping: (a) potential stressor (an external event, e.g. a break-up) → (b) <b>primary appraisal</b>: positive, negative, or neutral; if negative, is it harmful or threatening in the future? → (c) <b>secondary appraisal</b>: are my coping abilities sufficient to overcome the harm?</dd>
 <dt>${B('Emotional')}</dt><dd>Anxiety, embarrassment, anger. Anxiety is dangerous when the stress is <b>not controllable</b> (can't cope with the harm); ongoing uncontrollable stress raises the risk of many disorders.</dd>
+<dd><b>Kerr: uncontrollable stress is the worst type of stress</b> (test cue). ${LEC('17:37')}</dd>
 <dt>${B('Behavioral')}</dt><dd>Assertive action (<b>fight</b>), withdrawal (<b>flight</b>), paralysis (<b>freeze</b>), or simply <b>adapt</b> (the roommate's 6:30 a.m. alarm).</dd>
 </dl>
 <h4>The nature of ${B('stressors')}</h4>
@@ -173,6 +174,8 @@ const SHEET = {
 <tr><td>${B('Suddenness')}</td><td>Death in a wreck (unexpected)</td><td>Death after a long illness</td></tr>
 <tr><td>${B('Ambiguity')}</td><td>Unclear ("my boss wants to meet")</td><td>Clear</td></tr></table>
 <p><b>Caveat</b>: stressors need not be negative; a wedding is very stressful despite being joyous.</p>
+<h4>Yerkes-Dodson: the inverted U ${LEC('14:31')}</h4>
+<p>The notes' "stress curve / human function curve": performance <b>rises</b> with arousal up to an <b>optimum</b>, then <b>falls</b> (too much → fatigue → exhaustion → breakdown). Too little and too much stress both hurt performance.</p>
 <p class="ez">Easy to confuse: primary appraisal (is it a threat?) vs secondary appraisal (can I cope?). Lack of control vs suddenness: the ill relative is about control; the wreck is about suddenness.</p>`,
 
 'm8-disease': `
@@ -235,7 +238,7 @@ const SHEET = {
 <tr><td>3</td><td>Mental health help on smartphones</td><td>Crisis hotlines; apps (drug reminders, menses trackers); smartwatches (BP, fall alerts); cheaper hearing aids (Lexie)</td></tr>
 <tr><td>4</td><td>More CBT and evidence-based therapies</td><td>Old: psychoanalysis (talk therapy). CBT is <b>short-term and structured</b>; brief therapy; exposure therapy</td></tr>
 <tr><td>5</td><td>Insurance coverage for mental health and substance use</td><td>Mental Health Parity and Addiction Equity Act (<b>2008</b>); Affordable Care Act (2014); practitioner-determined number of sessions</td></tr>
-<tr><td>6</td><td>Prevention in utero</td><td>Prenatal vitamins (<b>choline</b>); genetic testing; role of stress and chronic pain; debunk "old egg" theory, biological age</td></tr>
+<tr><td>6</td><td>Prevention in utero</td><td>Prenatal vitamins (<b>choline</b>); genetic testing; role of stress and chronic pain; <b>debunk the old egg theory</b>, biological age ${LEC('1:12:24')}</td></tr>
 <tr><td>7</td><td>Pain relief via therapy</td><td>Reduce opioid addiction; fibromyalgia, migraine, IBS, back pain; PSRT; <b>MBSR</b></td></tr>
 <tr><td>8</td><td>Gut–brain connection</td><td>Antibiotic misuse harms the gut biome; anxiety and depression linked to IBS; healthy microbes prevent inflammation; <b>95% of serotonin</b> is made in the gut</td></tr>
 <tr><td>9</td><td>Digital data</td><td>AI-generated techniques; genetic databases (23andMe); machine learning and big data</td></tr>
@@ -245,7 +248,7 @@ const SHEET = {
 // extra cheat-sheet sections after the modules: [id, sidebar label, title, html]
 const SHEET_X = [
 ['conflicts', 'Source conflicts', 'Source conflicts: which version to trust', `
-<p class="mut sm">Rule: the notes and their tables win over spoken asides, unless Kerr explicitly says otherwise. Times are in the Module 7 lecture. Module 8 has no transcript yet.</p>
+<p class="mut sm">Rule: the notes and their tables win over spoken asides, unless Kerr explicitly says otherwise. Times in the Module 7 table are from the Module 7 lecture; times in the Module 8 table are from the Module 8 lecture.</p>
 <h4>Module 7</h4>
 <table><tr><th>Where</th><th>Conflict</th><th>Trust</th></tr>
 <tr><td>Mood table, 25:56</td><td>Kerr: "I'm not going to ask you to memorize this table," yet the table holds every criterion, symptom, and drug.</td><td>Know the minimums (number of symptoms, duration) and the drug classes; don't memorize brand names.</td></tr>
@@ -260,10 +263,11 @@ const SHEET_X = [
 <tr><td>Learning objectives</td><td>LO 3 (criteria for normality vs abnormality) has no section of its own; the closest is "a disorder = symptoms + significant distress + impaired functioning." LO 5 promises ASD <b>treatments</b>, but the ASD section has none. The LO list also runs LO 5 and 6 together.</td><td>Expect LO 3 as "distress + impaired functioning" and the history's "deviated from norms."</td></tr>
 <tr><td>Captions</td><td>Auto-caption errors: "some autogenic" = somatogenic (04:38); "Hypocrisies" = Hippocrates (09:54); "maladactive" = maladaptive (10:16); "and hedonia" = anhedonia (27:42); "uniform mood disorders" = unipolar (36:34); "MDDs have to have occurred" = MDEs (36:54); "high morbidity" = comorbidity (37:56); "social brain symptoms" = systems (41:51); "ASD-III / ASD-I" = Level 3 / Level 1 (44:56).</td><td>Notes' wording.</td></tr>
 </table>
-<h4>Module 8 (notes only)</h4>
+<h4>Module 8</h4>
 <table><tr><th>Where</th><th>Conflict</th><th>Trust</th></tr>
 <tr><td>Learning objectives</td><td>LO 3 asks you to self-assess the "eight pillars of wellness," but the notes never list them. LO 5 names self-reflection and goal-setting; the notes cover mindfulness, and goal-setting only as "set realistic goals."</td><td>The eight pillars can't be tested from the notes; the eight <b>strategies</b> to protect health are the eight-item list in the notes.</td></tr>
-<tr><td>Transactional model figure</td><td>The figure beside Lazarus and Folkman's transactional model is a stress/performance "human function curve," not the appraisal model.</td><td>The text: stressor → primary appraisal → secondary appraisal.</td></tr>
+<tr><td>Transactional model figure</td><td>The figure beside Lazarus and Folkman's transactional model is a stress/performance "human function curve," not the appraisal model. Kerr names it the Yerkes-Dodson curve (14:31).</td><td>Transactional model = the text (stressor → primary → secondary appraisal). The figure = Yerkes-Dodson.</td></tr>
+<tr><td>Hypertension, captions</td><td>The captions give "120 million" Americans with hypertension; the notes say 122 million (AHA, 2023).</td><td>Notes: 122 million.</td></tr>
 <tr><td>Resilience figure</td><td>The figure shows four areas (supportive relationships, autonomy, managing emotions, personal challenge); the text lists five factors.</td><td>The text's five factors.</td></tr>
 <tr><td>GAS resistance phase</td><td>The notes put resistance on the parasympathetic system; many textbooks describe continued sympathetic and cortisol activity.</td><td>Notes.</td></tr>
 <tr><td>Heart disease</td><td>CHD is "the number one cause of death worldwide" and "~50% of all deaths in the U.S." (current U.S. figures are far lower).</td><td>Notes' numbers for her items.</td></tr>
