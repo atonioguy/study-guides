@@ -1,4 +1,4 @@
-const VERSION = 'v1.3';
+const VERSION = 'v1.4';
 const ORDER = Object.keys(TOPICS);
 const MODS = [7, 8];
 const MODNAME = { 7: 'Module 7: Psychological disorders', 8: 'Module 8: Psychological well-being' };
