@@ -2171,7 +2171,7 @@ const tInfo = t => TOPICS[t] || { m: JIG[t.slice(1)].m, name: 'Jigsaw ' + t.slic
 const isRight = (q, i) => Array.isArray(q.ans) ? q.ans.includes(i) : i === q.ans;
 const ansText = q => [].concat(q.ans).map(i => q.o[i]).join(' / ');
 const N_LOW = SBANK.filter(q => q.flag).length;
-const stuOk = q => !(S.lowHide && q.flag); // the "Hide likely low yield" switch covers mocks, practice, and flashcards
+const stuOk = q => !(S.lowHide && q.flag); // the "Hide disputed keys" switch covers mocks, practice, and flashcards
 // plain-definition items replaced by a vignette version move to "Recycled" (shown, but not counted)
 BANK.forEach(q => { if (!q.replaces) return; const old = BANK.find(x => x !== q && !x.replaces && x.q.startsWith(q.replaces)); if (old) old.rec = 1; else console.warn('replaces: no match for', q.replaces); });
 const inUse = (q, inc) => !q.cut && (inc || !q.rec);
@@ -2243,7 +2243,7 @@ function fb(q, picked, shown) {
 }
 // student questions have no written explanation: the low-yield reason (if any), the source, and the notes button
 function stuNote(q) {
-  return `${q.flag ? `<p class="lowy"><b>Likely low yield.</b> ${esc(q.flag)}</p>` : ''}<p class="sm mut srcl">${esc(q.id)} · Jigsaw ${q.j}, groups ${q.g} ${lecBtns(q)}</p>`;
+  return `${q.flag ? `<p class="lowy"><b>Disputed key.</b> ${esc(q.flag)}</p>` : ''}<p class="sm mut srcl">${esc(q.id)} · Jigsaw ${q.j}, groups ${q.g} ${lecBtns(q)}</p>`;
 }
 const modTags = q => q.mods.map((m, i) => `<span class="mtag${i ? ' also' : ''}" title="${i ? 'Also covered in the Module ' + m + ' notes' : 'Jigsaw lecture module'}">M${m}</span>`).join('');
 // question body: stem, figure, options. state: picked index or null; reveal: bool
@@ -2287,7 +2287,7 @@ function mockView() {
   <div class="box">
     ${hasM.map(m => `<label class="chk"><input type="checkbox" data-mod="m${m}" ${S.set['m' + m] ? 'checked' : ''}> ${esc(MODNAME[m])} (${BANK.filter(q => TOPICS[q.t].m === m && inUse(q, S.set.rec)).length})</label>`).join('')}
     <label class="chk"><input type="checkbox" data-mod="stu" ${S.set.stu ? 'checked' : ''}> Student jigsaw questions (${SBANK.filter(stuOk).length})</label>
-    <label class="chk"><input type="checkbox" id="lowHide" ${S.lowHide ? 'checked' : ''}> Hide likely low-yield student questions (${N_LOW})</label>
+    <label class="chk"><input type="checkbox" id="lowHide" ${S.lowHide ? 'checked' : ''}> Hide disputed-key student questions (${N_LOW})</label>
     ${nRec ? `<label class="chk"><input type="checkbox" data-mod="rec" ${S.set.rec ? 'checked' : ''}> Include recycled definition questions (${nRec})</label>` : ''}
     <div class="row"><span class="sm lab">Length</span>${seg('len', [[MOCK_N, MOCK_N + ' questions'], [10, '10 questions']])}</div>
     <div class="row"><span class="sm lab">Timer</span>${seg('timer', [[true, 'On'], [false, 'Off']])}<span class="mut sm">${S.set.timer ? Math.round(n * Q_MS / 60000) + ' min' : ''}</span></div>
@@ -2484,7 +2484,7 @@ function prClr(P) {
   armBtn(clr, `Tap again to reset ${na}`, () => { P.forEach(q => delete S.q[q.id]); save(); prDraw(); });
 }
 function qTag(q, num) {
-  if (q.stu) return `<span class="qn"><b>${num}</b> · ${modTags(q)} Jigsaw ${q.j}${q.flag ? ' <span class="lowb">Likely low yield</span>' : ''}</span>`;
+  if (q.stu) return `<span class="qn"><b>${num}</b> · ${modTags(q)} Jigsaw ${q.j}${q.flag ? ' <span class="lowb">Disputed key</span>' : ''}</span>`;
   return `<span class="qn"><b>${num}</b> · M${TOPICS[q.t].m} · ${esc(TOPICS[q.t].name)}</span>`;
 }
 // ctx: where the card lives. show(): reveal answers before answering; after(): refresh the reset button
@@ -2539,7 +2539,7 @@ function prShow() {
 
 // ---------- STUDENT QUESTIONS (jigsaw lectures) ----------
 // own tab: practice list, one-at-a-time quiz, and question flashcards. Filters: jigsaw lecture, module tag,
-// missed/flagged/unanswered, and the shared "Hide likely low yield" switch (S.lowHide).
+// missed/flagged/unanswered, and the shared "Hide disputed keys" switch (S.lowHide).
 S.sf = Object.assign({ mode: 'list', j: 'all', m: 'all', missed: false, flag: false, un: false, show: false, shuf: false, rep: false }, S.sf || {});
 S.smark = S.smark || {};
 const STU_MODS = [...new Set(SBANK.flatMap(q => q.mods))].sort((a, b) => a - b);
@@ -2561,7 +2561,7 @@ function studentView() {
   <div class="seg" id="smode"><button type="button" data-v="list" class="${f.mode === 'list' ? 'on' : ''}">Questions</button><button type="button" data-v="cards" class="${f.mode === 'cards' ? 'on' : ''}">Flashcards</button></div>
   <div class="filters">
     <div class="row">${jsel}${msel}</div>
-    <div class="row">${f.mode === 'list' ? pill('missed', 'Missed') + pill('flag', 'Flagged') + pill('un', 'Unanswered') + pill('show', 'Show all answers') + pill('shuf', 'Shuffle') : ''}<button type="button" class="pill ${S.lowHide ? 'on' : ''}" id="slow" aria-pressed="${!!S.lowHide}">Hide likely low yield (${N_LOW})</button></div>
+    <div class="row">${f.mode === 'list' ? pill('missed', 'Missed') + pill('flag', 'Flagged') + pill('un', 'Unanswered') + pill('show', 'Show all answers') + pill('shuf', 'Shuffle') : ''}<button type="button" class="pill ${S.lowHide ? 'on' : ''}" id="slow" aria-pressed="${!!S.lowHide}">Hide disputed keys (${N_LOW})</button></div>
     ${f.mode === 'list' ? `<div class="row"><button class="btn pri" id="squiz">Quiz me one at a time</button><span class="mut sm" id="scnt"></span><button class="btn sm" id="sclr" title="Clears your answers to the questions shown with the current filters. Flags and mock history are kept.">Reset answers</button></div>
     <label class="chk rep"><input type="checkbox" id="srep" ${f.rep ? 'checked' : ''}> Repeat missed until right</label>` : ''}
   </div>
@@ -2625,8 +2625,8 @@ function sfcDraw() {
   const q = SFC.list[SFC.i], m = S.smark[q.id];
   w.innerHTML = ctl + `
   <button class="card ${SFC.flip ? 'back' : ''}" id="scard">
-    <span class="cmeta"><span>${modTags(q)} Jigsaw ${q.j}${q.flag ? ' · <span class="lowb">Likely low yield</span>' : ''}${m ? ' · ' + (m === 'got' ? 'got it' : 'unsure') : ''}</span><span>${SFC.i + 1} of ${SFC.list.length}</span></span>
-    ${SFC.flip ? `<span class="ctext">${esc(ansText(q))}</span><span class="ctx">${esc(q.q)}</span>${q.flag ? `<span class="ctx lowy"><b>Likely low yield.</b> ${esc(q.flag)}</span>` : ''}`
+    <span class="cmeta"><span>${modTags(q)} Jigsaw ${q.j}${q.flag ? ' · <span class="lowb">Disputed key</span>' : ''}${m ? ' · ' + (m === 'got' ? 'got it' : 'unsure') : ''}</span><span>${SFC.i + 1} of ${SFC.list.length}</span></span>
+    ${SFC.flip ? `<span class="ctext">${esc(ansText(q))}</span><span class="ctx">${esc(q.q)}</span>${q.flag ? `<span class="ctx lowy"><b>Disputed key.</b> ${esc(q.flag)}</span>` : ''}`
       : `<span class="ctext sq">${esc(q.q)}</span>${needsOpts(q) ? `<span class="copts">${q.o.map((o, i) => `<span>${'abcde'[i]}. ${esc(o)}</span>`).join('')}</span>` : ''}`}
   </button>
   <div class="row cnav"><button class="btn ${m === 'unsure' ? 'on' : ''}" id="sno">Unsure</button><button class="btn pri" id="syes">Got it</button>
