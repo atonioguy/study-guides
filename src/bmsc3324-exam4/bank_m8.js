@@ -303,3 +303,29 @@ Q('m8-adv','r','The "alternative treatments" advance responds to what problem na
  'Alternative treatments: epidemic of pill popping; functional medicine psychiatry; blood testing and brain mapping; identify root causes (Notes §F.10). Antibiotic misuse is the gut–brain advance. Pair: alternative treatments vs gut–brain.');
 TF('m8-adv','t','Telemedicine and teletherapy rose in the early 2000s and expanded with the COVID-19 pandemic, reaching more clients at lower cost.', true,
  'True (Notes §F.1). Pair: telemedicine vs smartphone help.');
+
+/* ---- added v1.2 (appended at the end so existing question ids don't shift) ---- */
+Q('m8-resp','r','According to Kerr, what is the worst type of stress?',
+ ['Uncontrollable stress','Sudden stress that passes quickly','Positive stress, such as planning a wedding','Ambiguous stress that is soon cleared up'],
+ 'Kerr names uncontrollable stress as the worst kind and flags it for the test (Lecture 17:37). The notes agree: anxiety is most dangerous when the stress is not controllable, and lack of control is the first stressor factor (Notes §C). Suddenness is the tempting near-miss, but it\'s a separate factor. Pair: uncontrollable vs sudden.');
+TF('m8-resp','t','Uncontrollable stress is the most harmful type of stress.', true,
+ 'True. Kerr calls uncontrollable stress the worst kind (Lecture 17:37); the notes say ongoing uncontrollable stress raises the risk of many disorders (Notes §C). Pair: uncontrollable vs controllable stress.');
+Q('m8-resp','a','One student\'s grade depends on a group partner who won\'t answer messages; another has a hard exam she can prepare for. By Kerr\'s rule, whose stress is likely worse?',
+ ['The first: she can\'t control the outcome','The second: the exam is harder','Both are equal, since both are negative','Neither: academic stress isn\'t harmful'],
+ 'Stress you can\'t control is the worst kind (Lecture 17:37; Notes §C, lack of control). A hard but controllable task is less harmful. Pair: uncontrollable vs difficult-but-controllable.');
+Q('m8-resp','r','The notes\' stress curve shows performance rising with arousal up to an optimum, then falling. What is this inverted-U relationship called?',
+ ['The Yerkes-Dodson law','Selye\'s General Adaptation Syndrome','Lazarus and Folkman\'s transactional model','The biopsychosocial model'],
+ 'The inverted-U "human function curve" in the notes is the Yerkes-Dodson curve (Lecture 14:31; Notes §C figure). The GAS is a three-phase time course, not a performance curve. Pair: Yerkes-Dodson vs GAS.');
+Q('m8-resp','f','On the Yerkes-Dodson (human function) curve, where is performance highest?',
+ ['At a moderate, optimum level of arousal','At the lowest level of arousal','At the highest level of arousal','At the breakdown point'],
+ 'Performance peaks in the middle (optimum); too little or too much arousal lowers it (Notes §C figure; Lecture 14:31). Pair: optimum vs too much.');
+TF('m8-resp','t','According to the Yerkes-Dodson curve, performance keeps rising as stress increases.', false,
+ 'False. It is an inverted U: performance rises to an optimum, then falls toward fatigue, exhaustion, and breakdown (Notes §C figure; Lecture 14:31). Pair: inverted U vs straight line.');
+Q('m8-resp','a','With no deadline pressure, a student procrastinates; with overwhelming pressure, she freezes. Which idea explains why she does worst at both extremes?',
+ ['The Yerkes-Dodson inverted-U curve','The transactional model\'s secondary appraisal','The alarm phase of the GAS','A fixed mindset'],
+ 'Too little and too much arousal both lower performance; moderate arousal is best (Lecture 14:31; Notes §C figure). Secondary appraisal is about judging coping ability, not the arousal–performance link. Pair: Yerkes-Dodson vs transactional model.');
+Q('m8-adv','r','Under "mental health problem prevention in utero," which old theory do the notes say has been debunked?',
+ ['The old egg theory','The wandering uterus theory','Humorism','The checklist approach to diagnosis'],
+ 'The notes list "debunk old egg theory; biological age" under prevention in utero (Notes §F.6); Kerr covers it at 1:12:24. The wandering uterus is Module 7\'s hysteria story, the tempting near-miss. Pair: old egg theory (M8) vs wandering uterus (M7).');
+TF('m8-adv','t','The prevention-in-utero advance includes prenatal vitamins (choline), genetic testing, the role of stress and chronic pain, and debunking the old egg theory.', true,
+ 'True, the notes\' list for advance 6 (Notes §F.6; Lecture 1:12:24). Pair: prevention in utero vs gut–brain connection.');
