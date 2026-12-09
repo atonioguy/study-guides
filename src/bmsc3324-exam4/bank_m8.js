@@ -444,3 +444,195 @@ Q('m8-adv','r','According to Kerr, why was little research done on prenatal vita
 Q('m8-adv','r','What did the insurance advances change about the number of therapy sessions?',
  ['The practitioner now decides how many sessions are needed', 'Insurers now cap therapy at five sessions per year', 'Patients must pay for every session out of pocket', 'Sessions are now covered only if done by teletherapy'],
  'The Parity Act (2008) and the ACA six years later removed session limits; the practitioner decides how many sessions a person needs (Lecture 1:10:22–1:11:03; Notes §F.5). Pair: practitioner-determined vs insurer-limited.');
+
+/* ============ v1.4 REBALANCE: application + contrast items (each retires the recall item named in `replaces`) ============ */
+
+/* ---- m8-health ---- */
+Q('m8-health','c','Which statement correctly contrasts the alarm and resistance stages of the General Adaptation Syndrome?',
+ ['Alarm: sympathetic nervous system, highly aroused, short; resistance: parasympathetic braking while the body draws on resources at an above-normal rate','Alarm: parasympathetic braking; resistance: sympathetic arousal','Alarm: immune system suppressed; resistance: highly aroused and short','Both activate the sympathetic nervous system for long periods'],
+ "Alarm activates the sympathetic NS, is highly aroused and short; resistance activates the parasympathetic NS as a brake while resources are drawn at an above-normal rate (Notes §C.1; Lecture 09:48–11:28). Pair: alarm vs resistance.",
+ {replaces:'Which GAS phase activates the sympathetic'});
+Q('m8-health','c','Which statement correctly contrasts the resistance and exhaustion stages of the General Adaptation Syndrome?',
+ ['Resistance: the body copes using resources at an above-normal rate; exhaustion: wear and tear, a suppressed immune system, possible illness or collapse','Resistance: wear and tear and a suppressed immune system; exhaustion: longer-term coping','Resistance: the first, highly aroused stage; exhaustion: the parasympathetic brake','Both end with collapse or death'],
+ "Resistance allows longer-term coping; if stress lasts past resistance, exhaustion brings wear and tear, immune suppression, and possible serious illness, collapse, or death (Notes §C.1). Pair: resistance vs exhaustion.",
+ {replaces:'In which GAS phase is the immune system suppressed'});
+Q('m8-health','a','A student hears a crash in the hallway: heart pounding, adrenaline surging, completely focused for a few seconds. Which GAS stage is she in?',
+ ['Alarm','Resistance','Exhaustion','Burnout'],
+ "Alarm = the immediate, highly aroused, short sympathetic response to a sudden stressor (Notes §C.1.a; Lecture 09:48). Resistance comes only if the stressor lasts. Pair: alarm vs resistance.",
+ {replaces:'Which GAS phase activates the parasympathetic'});
+Q('m8-health','a','A nurse wonders whether her heart patient can afford his medication and will remember to take it on time. Which field asks these questions?',
+ ['Health psychology','Psychopharmacology','Affective neuroscience','Developmental psychology'],
+ "Health psychology studies psychology's role in maintaining health and preventing and treating illness, including whether patients seek help, follow recommendations, and have the resources to recover (Notes §B; Lecture 05:17). Pair: health psychology vs psychopharmacology.",
+ {replaces:'What does health psychology focus on'});
+Q('m8-health','a','Hearing rumors of layoffs, an employee starts updating his résumé and learning new skills. What does the notes\' definition of stress say this reaction shows?',
+ ['Stress motivates adaptation; it is a call to action','Stress always harms performance','Stress is only a reaction to real, not perceived, threats','Stress is a purely physical response'],
+ "Stress = a complex set of reactions to real or perceived threats to one's well-being that motivates adaptation (a call to action) (Notes §C). Pair: stress as motivation vs stress as harm.",
+ {replaces:'How do the notes define stress'});
+Q('m8-health','a','A sudden stressor hits and the first thing you feel is a surge of adrenaline; if it drags on, your body shifts to conserving resources. Which model describes this sequence?',
+ ['Selye\'s General Adaptation Syndrome','Lazarus and Folkman\'s transactional model','The Yerkes-Dodson law','Dweck\'s mindset model'],
+ "Selye's GAS explains the physiological stress response: alarm, then resistance, then exhaustion (Notes §C.1). The transactional model explains cognitive appraisal. Pair: GAS (body) vs transactional model (thinking).",
+ {replaces:'Which model explains the physiological response'});
+Q('m8-health','a','A cardiologist notices that patients who become depressed after a heart attack recover worse. Which of the notes\' health psychology questions does this address?',
+ ['Do patients develop negative psychological symptoms due to lasting illness?','Do patients seek help when appropriate?','Do patients have the resources to prioritize recovery?','Do patients follow doctor recommendations?'],
+ "One question health psychologists tackle: do patients develop negative psychological symptoms, such as depression, due to lasting illness (Notes §B)? Pair: psychological symptoms vs adherence.",
+ {replaces:'Which question is one that health psychologists tackle'});
+
+/* ---- m8-resp ---- */
+Q('m8-resp','c','In Lazarus and Folkman\'s transactional model, which statement correctly contrasts primary and secondary appraisal?',
+ ['Primary: is the event positive, negative, or neutral, and how threatening? Secondary: are my coping abilities enough to overcome it?','Primary: are my coping abilities enough? Secondary: is the event positive or negative?','Primary: the body\'s alarm reaction; secondary: the resistance stage','Both ask only whether the event is negative'],
+ "Primary appraisal judges the event (positive, negative, neutral; harmful or threatening). Secondary appraisal asks whether your coping abilities are sufficient (Notes §C.1; Lecture 16:39). Pair: primary vs secondary appraisal.",
+ {replaces:'In the transactional model, what happens in primary'});
+Q('m8-resp','a','Facing surgery, a patient thinks, "I have great doctors and my family will be there. I can get through this." Which step of the transactional model is this?',
+ ['Secondary appraisal','Primary appraisal','The alarm stage','Potential stressor'],
+ "Weighing whether your resources and coping abilities are enough is secondary appraisal (Notes §C.1). Judging the event as threatening would be primary. Pair: secondary vs primary appraisal.",
+ {replaces:'In the transactional model, what happens in secondary'});
+Q('m8-resp','a','During finals, a student rereads the same paragraph five times and can\'t concentrate. Which type of psychological stress response is this?',
+ ['Cognitive','Emotional','Behavioral','Physiological'],
+ "Cognitive responses include reduced concentration, high distractibility, and impaired performance on tasks like reading and writing (Notes §C). Pair: cognitive vs emotional.",
+ {replaces:'Which is a cognitive response to stress'});
+Q('m8-resp','a','During a stressful week, a man feels anxious, embarrassed by small mistakes, and quick to anger. Which type of psychological stress response is this?',
+ ['Emotional','Cognitive','Behavioral','Physiological'],
+ "Emotional responses are negative emotional states such as anxiety, embarrassment, and anger (Notes §C.2). Pair: emotional vs behavioral.",
+ {replaces:'Which are emotional responses associated'});
+Q('m8-resp','c','Which statement correctly contrasts the behavioral responses to stress in the notes?',
+ ['Fight: assertive action; flight: withdrawal from the stressor; freeze: becoming paralyzed; adapt: getting used to it','Fight: withdrawal; flight: assertive action; freeze: adapting','Fight and flight are emotional responses; freeze is cognitive','Freeze: assertive action; adapt: becoming paralyzed'],
+ "Behavioral responses: assertive action (fight), withdrawal (flight), paralysis (freeze), or adapting, like getting used to a roommate's 6:30 alarm (Notes §C.3; Lecture 21:49). Pair: fight vs flight vs freeze.",
+ {replaces:'Which four behavioral responses to stress'});
+Q('m8-resp','a','Two employees face the same deadline. One chooses when and how to work; the other\'s schedule keeps changing without warning. Whose stressor is worse, according to the notes?',
+ ['The one with no control over the situation','The one who chooses how to work','They are equal, since the deadline is the same','Neither, since deadlines aren\'t stressors'],
+ "Lack of control is one of the three factors that make stressors worse (with suddenness and ambiguity) (Notes §C), and Kerr calls uncontrollable stress the worst kind (Lecture 17:37). Pair: control vs lack of control.",
+ {replaces:'Which three factors characterize stressors'});
+Q('m8-resp','a','A caregiver has no way to change her mother\'s illness or her own long hours. Why is her anxiety especially dangerous, according to the notes?',
+ ['The stress is uncontrollable','The stress is positive in valence','She is still in the alarm stage','Her stressor is too clear'],
+ "Anxiety is especially dangerous when the stress isn't controllable (you can't cope with the harm); ongoing uncontrollable stress raises the risk of many disorders (Notes §C.2; Lecture 17:25). Pair: uncontrollable vs controllable stress.",
+ {replaces:'When is anxiety especially dangerous'});
+
+/* ---- m8-disease ---- */
+Q('m8-disease','c','Which statement correctly contrasts Type A and Type B personalities?',
+ ['Type A: competitive, ambitious, easily angered; Type B: relaxed, easy-going, not perfection driven','Type A: relaxed and easy-going; Type B: competitive and easily angered','Type A: introspective and apathetic; Type B: volatile and irritable','Both are competitive; they differ only in heart-attack risk'],
+ "Type A = competitive, ambitious, easily angered; Type B = relaxed, easy-going, not perfection driven (Notes §C). Pair: Type A vs Type B.",
+ {replaces:'How do the notes describe a Type A'});
+Q('m8-disease','a','A laid-back coworker who never rushes asks about his heart risk. Based on research in the notes, what is true for him?',
+ ['He is less likely to have a heart attack, but if he does, it is more likely to be severe or fatal','He is more likely to have a heart attack and more likely to survive it','He has no heart-attack risk at all','He is more likely to have a heart attack and more likely to die from it'],
+ "Type B: less likely to have a heart attack, but more likely to have a severe one or die from it. Type A: more likely to have one but more likely to survive it, since their hearts are used to high stress hormones (Notes §C; Lecture 28:55). Pair: Type A vs Type B outcomes.",
+ {replaces:'What does research show about Type B'});
+Q('m8-disease','a','A colleague is relaxed, easy-going, and not driven by perfection. Which personality type is this?',
+ ['Type B','Type A','Phlegmatic','Fixed mindset'],
+ "Relaxed, easy-going, not perfection driven = Type B (Notes §C). Phlegmatic is a humorism temperament from Module 7. Pair: Type B vs Type A.",
+ {replaces:'How do the notes describe a Type B'});
+Q('m8-disease','c','Which statement correctly contrasts what the notes say about stress and coronary heart disease versus stress and cancer?',
+ ['CHD: stress is a clearly linked contributor; cancer: the link is still being researched, though cohort studies show higher stress before diagnosis','CHD: the link is still being researched; cancer: stress is the proven main cause','Neither has any known link to stress','Both are caused only by smoking and diet'],
+ "CHD has many contributors (diet, smoking, obesity, blood pressure, cholesterol) and has been linked to stress; for cancer the link is still being researched, with cohort studies showing more stress before cancer (Notes §C; Lecture 30:47). Pair: CHD vs cancer.",
+ {replaces:'What do the notes say about the link between stress and cancer'});
+
+/* ---- m8-protect ---- */
+Q('m8-protect','a','A student who hates conflict decides her goal is to avoid all stress from now on. Why do the notes call that unrealistic?',
+ ['Some degree of stress keeps us healthy, motivated, and alert','Stress has no effect on health','All stress is uncontrollable','Avoiding stress causes the alarm stage'],
+ "We can't avoid all stress, and some is needed to keep us healthy, motivated, and alert; the goal is to learn from stress and cope in healthy ways (Notes §D). Pair: avoiding stress vs managing it.",
+ {replaces:"Why isn't avoiding all stress"});
+Q('m8-protect','a','A stressed student starts biofeedback, tries meditation, and picks up a hobby. Which of the eight strategies is she using?',
+ ['Learn techniques of relaxation','Physical exercise','Reappraise the situation','Inoculate against future stressors'],
+ "Learning techniques of relaxation includes biofeedback, meditation, prayer, changing environments, and hobbies (Notes §D.6). Pair: relaxation vs exercise.",
+ {replaces:'Which are listed under "learn techniques'});
+Q('m8-protect','a','A student starts jogging and notices clearer thinking, a longer attention span, and better stamina. Which strategy is she using?',
+ ['Physical exercise','Learn techniques of relaxation','Social support','Take time with important decisions'],
+ "Physical exercise improves physical and mental health; direct effects include clearer cognitive functioning, longer attention span, and a stronger heart (Notes §D.7). Pair: exercise vs relaxation.",
+ {replaces:'Which is a direct effect of physical exercise'});
+Q('m8-protect','a','After a terrible day, a student talks it through with a close friend and works out a plan out loud. Which strategy is this?',
+ ['Social support','Reappraise the situation','Identify stressors','Learn techniques of relaxation'],
+ "Social support: don't face stress alone; venting to others is a way to think, cope, and strategize aloud. Kerr warns that venting which only feeds negativity adds stress (Notes §D.8; Lecture 39:18). Pair: social support vs reappraisal.",
+ {replaces:'Why does social support help with stress'});
+Q('m8-protect','c','Which statement correctly contrasts "reappraise the situation" and "inoculate against future stressors"?',
+ ['Reappraise: ask whether the stressor is real or imagined and get trusted opinions now; inoculate: learn from it so you\'re ready the next time','Reappraise: learn from it for next time; inoculate: judge whether the stressor is real now','Both mean avoiding the stressor entirely','Reappraise: exercise; inoculate: meditate'],
+ "Reappraise = be objective in the moment: real or imagined, what's my mood, ask trusted others. Inoculate = learn from the experience, don't repeat mistakes, accept that stress will return and pass (Notes §D.3–4). Pair: reappraise vs inoculate.",
+ {replaces:'What should our goal be in response to stress'});
+
+/* ---- m8-resil ---- */
+Q('m8-resil','c','Which statement correctly contrasts resilience and post-traumatic growth?',
+ ['Resilience: bouncing back to normal functioning after adversity; post-traumatic growth: functioning better than before','Resilience: functioning better than before; post-traumatic growth: returning to normal','Both mean avoiding all adversity','Post-traumatic growth is the older name for resilience'],
+ "Resilience = bouncing back to normal functioning or not showing poor outcomes; when resilience leads to better functioning afterward, that's post-traumatic growth (Notes §D). Hardiness, not PTG, is the older name. Pair: resilience vs post-traumatic growth.",
+ {replaces:'Resilience that leads to better functioning'});
+Q('m8-resil','a','After losing her job, a woman returns to her usual routine and mood within a few months. What does this show?',
+ ['Psychological resilience','Post-traumatic growth','Identity foreclosure','The exhaustion stage'],
+ "Resilience is the ability to bounce back from negative situations to normal functioning (Notes §D). If she ended up better off than before, it would be post-traumatic growth. Pair: resilience vs post-traumatic growth.",
+ {replaces:'What is psychological resilience'});
+Q('m8-resil','a','A researcher in 1980 studies why some people stay healthy under heavy stress. Which term would her papers most likely use?',
+ ['Hardiness','Resilience','Grit','Growth mindset'],
+ "Before the mid-1980s, resilience was called hardiness in the research literature, with roots in Erikson's psychosocial theory; Michael Rutter has led resilience research since then (Notes §D; Lecture 42:41). Pair: hardiness (old term) vs resilience (current term).",
+ {replaces:'Before the mid-1980s, what was resilience called'});
+Q('m8-resil','a','A student has a wide network of clubs and classmates and two close friends who really listen. Which resilience factor is this?',
+ ['Social relationships','Dispositions and emotions','Control and self-efficacy','Stress management'],
+ "Social relationships = social support plus social integration (Notes §D). Kerr adds that quality matters more than quantity. Pair: social relationships vs dispositions.",
+ {replaces:'Under "social relationships,"'});
+Q('m8-resil','a','A cancer patient keeps cracking jokes and expects things to work out. Which resilience factor is this?',
+ ['Dispositions and emotions','Social relationships','Coping','Control and self-efficacy'],
+ "Dispositions and emotions = positivity, optimism, and humor (Notes §D). Pair: dispositions vs coping.",
+ {replaces:'Which items fall under the "dispositions'});
+Q('m8-resil','a','A student believes her effort decides her grade and is confident she can master organic chemistry. Which resilience factor is this?',
+ ['Control (belief) and self-efficacy','Dispositions and emotions','Social relationships','Stress management'],
+ "Control (belief) and self-efficacy is one of the five factors that can protect or harm health, along with coping, social relationships, dispositions and emotions, and stress management (Notes §D). Pair: self-efficacy vs optimism.",
+ {replaces:'How many factors do the notes say are studied'});
+
+/* ---- m8-mind ---- */
+Q('m8-mind','c','In Dweck\'s figure, which statement correctly contrasts fixed and growth mindsets about intelligence?',
+ ['Fixed: intelligence is static; growth: intelligence can be developed','Fixed: intelligence can be developed; growth: intelligence is static','Both see intelligence as static','Both see intelligence as inherited and unchangeable'],
+ "Fixed mindset = intelligence is static, leading to a desire to look smart; growth mindset = intelligence can be developed, leading to a desire to learn (Notes §E figure). Pair: fixed vs growth.",
+ {replaces:'In Dweck\'s figure, what does a fixed mindset believe'});
+Q('m8-mind','a','A student avoids honors classes so she won\'t risk looking unintelligent. Which mindset does this response to challenges show?',
+ ['Fixed: avoids challenges','Growth: embraces challenges','Growth: persists in the face of setbacks','Fixed: learns from criticism'],
+ "Fixed mindset avoids challenges; growth mindset embraces them (Notes §E figure). Pair: avoid vs embrace challenges.",
+ {replaces:'In Dweck\'s figure, how does a growth mindset respond to challenges'});
+Q('m8-mind','a','When his code fails, a student quits after one try and says he\'s just not a programmer. How does this mindset respond to obstacles?',
+ ['Fixed: gives up easily','Growth: persists despite setbacks','Growth: sees effort as the path to mastery','Fixed: embraces challenges'],
+ "Fixed mindset gives up easily when facing obstacles; growth mindset persists in the face of setbacks (Notes §E figure). Pair: give up vs persist.",
+ {replaces:'In Dweck\'s figure, how does a fixed mindset respond to obstacles'});
+Q('m8-mind','a','A student says practicing piano is pointless because you\'re either musical or you aren\'t. How does this mindset see effort?',
+ ['As fruitless or worse','As the path to mastery','As a way to look smart','As a source of inspiration'],
+ "Fixed mindset sees effort as fruitless or worse; growth mindset sees effort as the path to mastery (Notes §E figure). Pair: effort as fruitless vs path to mastery.",
+ {replaces:'In Dweck\'s figure, how does a fixed mindset see effort'});
+Q('m8-mind','c','In Dweck\'s figure, which statement correctly contrasts how fixed and growth mindsets handle criticism?',
+ ['Fixed: ignores useful negative feedback; growth: learns from criticism','Fixed: learns from criticism; growth: ignores it','Both ignore negative feedback','Fixed: feels inspired by criticism; growth: feels threatened by it'],
+ "Fixed mindset ignores useful negative feedback; growth mindset learns from criticism (Notes §E figure). Don't mix with success of others: fixed feels threatened, growth finds inspiration. Pair: ignore vs learn from criticism.",
+ {replaces:'In Dweck\'s figure, how does a growth mindset respond to criticism'});
+Q('m8-mind','a','When a classmate wins a scholarship, a student feels threatened instead of inspired. Which mindset is this?',
+ ['Fixed','Growth','Mindfulness','Resilience'],
+ "Fixed mindset feels threatened by others' success; growth mindset finds lessons and inspiration in it (Notes §E figure). Pair: threatened vs inspired.",
+ {replaces:'In Dweck\'s figure, how does a fixed mindset react to the success'});
+Q('m8-mind','a','On a walk, a woman notices her thoughts, the breeze, and her breathing without labeling any of it good or bad. What is she practicing?',
+ ['Mindfulness','Reappraisal','Biofeedback','Inoculation'],
+ "Mindfulness = awareness and observation of thoughts, feelings, sensations, and environment without judgment (NIH, 2021; Notes §E). Pair: mindfulness vs reappraisal.",
+ {replaces:'How does the NIH (2021) define mindfulness'});
+Q('m8-mind','c','Which statement correctly contrasts meditation and mindfulness as the notes define them?',
+ ['Meditation: a practice to increase awareness of the mind and concentration; mindfulness: nonjudgmental awareness of thoughts, feelings, sensations, and surroundings','Meditation: nonjudgmental awareness; mindfulness: a concentration practice','Both are types of physical exercise','Mindfulness came first; meditation is rooted in mindfulness'],
+ "Mindfulness has its roots in Buddhist meditation; meditation aims to increase awareness of the mind and concentration, while mindfulness is nonjudgmental awareness of the present (Notes §E). Pair: meditation vs mindfulness.",
+ {replaces:'How do the notes define meditation'});
+
+/* ---- m8-adv ---- */
+Q('m8-adv','a','A severely depressed patient can\'t wait the weeks an SSRI takes to work. Which advance from the notes fits her need?',
+ ['Rapid-acting antidepressants such as ketamine and psilocybin','Telemedicine','Insurance parity','Prenatal choline'],
+ "Rapid-acting antidepressants (ketamine, psychedelics like psilocybin) answer the problems of current meds: weeks to act, hard dosing, unpleasant side effects (Notes §F.2). Pair: rapid-acting antidepressants vs SSRIs.",
+ {replaces:'Which drugs are listed as rapid-acting'});
+Q('m8-adv','a','A client wants short-term, structured therapy instead of years of open-ended talk therapy. Which advance fits?',
+ ['Increased use of CBT and evidence-based therapies','Alternative treatments','Mental health help on smartphones','Pain relief via therapy'],
+ "Advance 4: older psychoanalysis (talk therapy) vs CBT, which is short-term and structured, alongside brief and exposure therapy (Notes §F.4). Pair: psychoanalysis vs CBT.",
+ {replaces:'How do the notes contrast CBT'});
+Q('m8-adv','a','A patient with IBS also struggles with anxiety and depression. Which advance from the notes connects these?',
+ ['Recognition of the gut-brain connection','Pain relief via therapy','Rapid-acting antidepressants','Using digital data'],
+ "The gut-brain connection links anxiety and depression to IBS; 95% of serotonin is made in the gut, which Kerr calls our \"second brain\" (Notes §F.8). Pair: gut-brain connection vs pain relief via therapy.",
+ {replaces:'Which phrase does Kerr use for the gut biome'});
+Q('m8-adv','a','A migraine patient tries Psychophysiologic Symptom Relief Therapy instead of another round of opioids. Which advance is this?',
+ ['Pain relief via therapy','Alternative treatments','Gut-brain connection','Rapid-acting antidepressants'],
+ "Pain relief via therapy (PSRT, MBSR) aims to reduce opioid addiction and drug resistance for fibromyalgia, migraine, IBS, and back pain (Notes §F.7). Pair: pain relief via therapy vs alternative treatments.",
+ {replaces:'Which therapies are listed under pain relief'});
+Q('m8-adv','a','Under her insurance, a patient now gets as many therapy sessions as her therapist decides she needs. Which advance is this?',
+ ['Insurance coverage for mental health and substance use treatment','Increased use of CBT','Telemedicine','Alternative treatments'],
+ "Insurance coverage (Mental Health Parity and Addiction Equity Act 2008; ACA 2014) made the number of sessions practitioner-determined (Notes §F.5). Pair: insurance coverage vs CBT.",
+ {replaces:'What did the insurance advances change about the number'});
+Q('m8-adv','a','A therapist sees a rural client by video, reaching someone who could never drive to her office. Which advance is this?',
+ ['The rise of telemedicine and teletherapy','Mental health help on smartphones','Using digital data','Alternative treatments'],
+ "Telemedicine/teletherapy began in the early 2000s, expanded with COVID-19, and broadened client reach at lower cost; the first form was sessions by landline phone (Notes §F.1; Lecture 1:04:42). Pair: telemedicine vs smartphone help.",
+ {replaces:'According to Kerr, what was the first form of teletherapy'});
+Q('m8-adv','a','Instead of adding another pill, a psychiatrist uses blood testing and brain mapping to find the root cause of a patient\'s symptoms. Which advance is this?',
+ ['Alternative treatments for mental health conditions','Using digital data','Rapid-acting antidepressants','Pain relief via therapy'],
+ "Alternative treatments respond to the \"epidemic of pill popping\" with functional-medicine psychiatry, blood testing, and brain mapping to identify root causes (Notes §F.10). Pair: alternative treatments vs digital data.",
+ {replaces:'The "alternative treatments" advance'});

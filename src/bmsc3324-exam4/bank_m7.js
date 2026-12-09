@@ -500,3 +500,267 @@ Q('m7-pharm','r','Why are clinical trials of psychoactive drugs in juveniles har
 Q('m7-pharm','r','Kerr says psychoactive drugs should be used at what dose and for how long?',
  ['The minimum effective dose for the shortest time needed', 'The highest dose tolerated, continued for life', 'Any dose at all, as long as therapy is added', 'A high dose given only during hospital stays'],
  'Minimum effective amount for the shortest period needed, while monitoring side effects (Lecture 51:09). Pair: minimum effective vs maximum tolerated.');
+
+/* ============ v1.4 REBALANCE: application + contrast items (each retires the recall item named in `replaces`) ============ */
+
+/* ---- m7-hist ---- */
+Q('m7-hist','a',"A healer says a man's sadness comes from an imbalance of fluids in his body and prescribes treatments to rebalance them. Which approach is this?",
+ ['Somatogenic','Supernatural','Psychogenic','Biopsychosocial'],
+ "Somatogenic theories blame disturbances in physical functioning: illness, genes, brain damage, or (historically) humors (Notes §B.2). Supernatural would blame spirits or curses; psychogenic would blame stress or experience. Pair: somatogenic vs psychogenic.",
+ {replaces:'Somatogenic theories explain mental illness'});
+Q('m7-hist','c','Which statement correctly contrasts somatogenic and psychogenic theories?',
+ ['Somatogenic: physical causes such as illness, genes, or brain damage; psychogenic: psychological causes such as stress or trauma','Somatogenic: psychological causes such as stress or trauma; psychogenic: physical causes such as illness or genes','Somatogenic: evil spirits and curses; psychogenic: physical causes such as genes','Both blame physical causes; they differ only in which organ they point to'],
+ "Somatogenic = soma, the body: illness, genes, brain damage (Notes §B.2). Psychogenic = the mind: psychological stress (Galen), trauma, learned thoughts (Notes §B.3). Supernatural is the third, earlier approach. Pair: somatogenic vs psychogenic.",
+ {replaces:'Who is credited with recognizing psychological stress'});
+Q('m7-hist','a','In ancient Greece, a woman diagnosed with hysteria is told to sniff strong substances to guide her uterus back into place. Which approach does this treatment come from?',
+ ['Somatogenic','Supernatural','Psychogenic','Humanism'],
+ "The wandering uterus is a physical (bodily) explanation, so hysteria and its sniffing treatment are somatogenic (Notes §B.2). Trephination for spirits would be supernatural. Pair: somatogenic (wandering uterus) vs supernatural (spirits).",
+ {replaces:'How was the "wandering uterus" treated?'});
+Q('m7-hist','a','An 18th-century reformer unchains patients, gives them purposeful work, and lets them move about the hospital freely. Which movement does this reflect?',
+ ['Humanism','Animalism','The asylum era','Supernatural theory'],
+ "Humanism in the 18th century brought better conditions, purposeful activity, and freedom to move about (Notes §B). Animalism was the asylum-era view that patients couldn't reason, so fear was used. Pair: humanism vs animalism.",
+ {replaces:'What did the emergence of humanism'});
+Q('m7-hist','c','Which statement correctly contrasts the 16th-century asylum era with 18th-century humanism?',
+ ['Asylums confined people to protect the public and used fear; humanism brought better conditions and freedom of movement','Asylums gave patients purposeful activity; humanism confined them to protect the public','Both eras treated patients with purposeful work and freedom','Asylums used trephination; humanism used bloodletting'],
+ "16th-century hospitals and asylums aimed to protect the public from \"undesirable\" people and, viewing illness as animalism, used fear (Notes §B). Humanism reversed this with better conditions, activity, and freedom. Pair: asylum confinement vs humanism.",
+ {replaces:'In the 16th century, what was the main goal'});
+Q('m7-hist','a','A healer drills a hole in a man\'s skull to let out the spirit causing his seizures. Which approach does this treatment belong to?',
+ ['Supernatural','Somatogenic','Psychogenic','Humanism'],
+ "Trephination, drilling holes in the skull to release trapped evil spirits, is a supernatural-era treatment (Notes §B.1.a). Kerr: \"clearly it was not effective\" (Lecture 03:54). Pair: supernatural (spirits) vs somatogenic (body).",
+ {replaces:'What was trephination?'});
+
+/* ---- m7-humors ---- */
+Q('m7-humors','a','A patient is cheerful, carefree, and hopeful. Under humorism, which humor dominates?',
+ ['Blood','Yellow bile','Black bile','Phlegm'],
+ "Sanguine = blood = carefree, happy, hopeful (Notes §B.2 humors table). Yellow bile is choleric (irritable); black bile is melancholic (apathetic); phlegm is phlegmatic (sluggish). Pair: sanguine vs phlegmatic.",
+ {replaces:'Which humor matches the sanguine'});
+Q('m7-humors','a','A patient is sluggish and lazy. Under humorism, which temperament is this?',
+ ['Phlegmatic','Sanguine','Choleric','Melancholic'],
+ "Too much phlegm = phlegmatic = sluggish, lazy (Notes §B.2). Melancholic (black bile) is apathetic and introspective, a common mix-up because both look low-energy. Pair: phlegmatic vs melancholic.",
+ {replaces:'Which humor matches the phlegmatic'});
+Q('m7-humors','c','Which statement correctly contrasts the choleric and melancholic temperaments?',
+ ['Choleric: yellow bile, volatile and irritable; melancholic: black bile, apathetic and introspective','Choleric: black bile, apathetic; melancholic: yellow bile, irritable','Choleric: blood, carefree; melancholic: phlegm, sluggish','Choleric: phlegm, sluggish; melancholic: blood, hopeful'],
+ "Yellow bile → choleric → volatile, irritable; black bile → melancholic → apathetic, introspective (Notes §B.2). The two biles are the classic swap. Pair: yellow vs black bile.",
+ {replaces:'Which humor matches the choleric'});
+Q('m7-humors','a','After a loss, a widow becomes apathetic and deeply introspective. A Hippocratic physician would call her temperament what?',
+ ['Melancholic','Choleric','Phlegmatic','Sanguine'],
+ "Apathetic and introspective = too much black bile = melancholic (Notes §B.2). Choleric is irritable; phlegmatic is sluggish. Pair: melancholic vs phlegmatic.",
+ {replaces:'Which humor matches the melancholic'});
+Q('m7-humors','c','In the notes\' humors table, which statement correctly contrasts where yellow bile and black bile come from?',
+ ['Yellow bile: spleen; black bile: gall bladder','Yellow bile: gall bladder; black bile: spleen','Yellow bile: liver; black bile: lungs','Yellow bile: lungs; black bile: liver'],
+ "The notes' table assigns yellow bile to the spleen and black bile to the gall bladder (Notes §B.2). Many textbooks swap these; go with the notes on Kerr's exam (see Source conflicts). Blood = liver; phlegm = lungs. Pair: spleen vs gall bladder.",
+ {replaces:"In the notes' humors table, which organ produces yellow bile"});
+Q('m7-humors','a','A Hippocratic physician wants to reduce a melancholic patient\'s excess humor. According to the notes\' table, which organ produces that humor?',
+ ['Gall bladder','Spleen','Liver','Lungs'],
+ "Melancholic = black bile, which the notes' table places in the gall bladder (Notes §B.2). The spleen is yellow bile in the notes' version. Pair: gall bladder (black) vs spleen (yellow).",
+ {replaces:"In the notes' humors table, which organ produces black bile"});
+Q('m7-humors','a','A physician applies leeches to a patient. Under humorism, which humor did he believe was in excess?',
+ ['Blood','Phlegm','Yellow bile','Black bile'],
+ "Too much blood was treated by bleeding the patient with leeches (Lecture 08:42; Notes §B.2). Pair: bloodletting (blood) vs the other humors.",
+ {replaces:'Under humorism, how was a patient with too much blood'});
+Q('m7-humors','a','A merchant becomes volatile and snaps at everyone. A Hippocratic physician would blame an excess of which humor?',
+ ['Yellow bile','Black bile','Blood','Phlegm'],
+ "Volatile and irritable = too much yellow bile = choleric (Notes §B.2). Black bile is apathetic, not angry. Pair: yellow vs black bile.",
+ {replaces:'Which behavior did Hippocrates tie to too much yellow bile'});
+Q('m7-humors','c','Which statement correctly contrasts the phlegmatic and sanguine temperaments?',
+ ['Phlegmatic: phlegm, sluggish and lazy; sanguine: blood, carefree and hopeful','Phlegmatic: blood, carefree; sanguine: phlegm, sluggish','Phlegmatic: yellow bile, irritable; sanguine: black bile, apathetic','Phlegmatic: black bile, introspective; sanguine: yellow bile, volatile'],
+ "Phlegm → phlegmatic → sluggish, lazy; blood → sanguine → carefree, happy, hopeful (Notes §B.2). Pair: phlegmatic vs sanguine.",
+ {replaces:'Which behavior did Hippocrates tie to too much phlegm'});
+
+/* ---- m7-dsm ---- */
+Q('m7-dsm','c','Which statement correctly contrasts the DSM-III and the DSM-5-TR?',
+ ['DSM-III used a five-axis system; DSM-5-TR groups disorders by underlying vulnerabilities and symptom characteristics','DSM-III groups disorders by underlying vulnerabilities; DSM-5-TR uses a five-axis system','Both use the five-axis system','DSM-III was the first DSM; DSM-5-TR was the first with operational definitions'],
+ "The DSM-III (1980) introduced the multiaxial system and operational definitions; the DSM-5-TR groups disorders by underlying vulnerabilities and symptom characteristics (Notes §C). Pair: DSM-III axes vs DSM-5-TR groupings.",
+ {replaces:'Which DSM revision introduced the multiaxial'});
+Q('m7-dsm','a','On the DSM-III, a clinician records that her patient recently divorced and lost his job. Which axis?',
+ ['Axis IV','Axis I','Axis III','Axis V'],
+ "Axis IV = psychosocial and environmental stressors (Notes §C). Axis III is medical conditions; Axis V is global functioning. Pair: Axis IV (stressors) vs Axis V (functioning).",
+ {replaces:'In the DSM-III, what did Axis IV cover'});
+Q('m7-dsm','a','On the DSM-III, a clinician records that his patient has diabetes and high blood pressure. Which axis?',
+ ['Axis III','Axis I','Axis II','Axis IV'],
+ "Axis III = medical conditions (Notes §C). Axis IV is life stressors, not physical illness. Pair: Axis III (medical) vs Axis IV (stressors).",
+ {replaces:'In the DSM-III, what did Axis III cover'});
+Q('m7-dsm','a','On the DSM-III, a clinician records a patient\'s personality disorder. Which axis?',
+ ['Axis II','Axis I','Axis III','Axis V'],
+ "Axis II = personality disorders and mental retardation (Notes §C). Axis I is the clinical syndrome. Pair: Axis I vs Axis II.",
+ {replaces:'In the DSM-III, what did Axis II cover'});
+Q('m7-dsm','a','On the DSM-III, a clinician rates how well her patient is functioning overall in daily life. Which axis?',
+ ['Axis V','Axis IV','Axis III','Axis I'],
+ "Axis V = global assessment of functioning (Notes §C). Axis IV is stressors. Pair: Axis V (functioning) vs Axis IV (stressors).",
+ {replaces:'In the DSM-III, what did Axis V cover'});
+Q('m7-dsm','a','A clinician checks off symptoms one at a time and diagnoses as soon as enough boxes are ticked, without weighing the whole picture. Which DSM-III pitfall is this?',
+ ['Using the symptoms as a checklist','Labeling everything schizophrenia','Ignoring medical conditions on Axis III','Grouping disorders by underlying vulnerabilities'],
+ "The DSM-III's main pitfall was clinicians using its symptoms as a checklist (Notes §C). The schizophrenia catch-all was the problem the DSM-III fixed, not its pitfall. Pair: pitfall (checklist) vs result (fewer schizophrenia diagnoses).",
+ {replaces:'What was the main pitfall of the DSM-III'});
+Q('m7-dsm','a','Before 1980, clinicians often called a patient schizophrenic whenever no other diagnosis fit. What did the DSM-III introduce that cut down on this?',
+ ['Operational definitions of the diagnostic categories','The five-axis medical-conditions system','Grouping by underlying vulnerabilities','Specific cultural assessment tools'],
+ "Schizophrenia had become a catch-all (Lecture 18:52). The DSM-III's operational definitions made categories clear, so fewer people were diagnosed with it (Notes §C). Pair: operational definitions (cause) vs fewer schizophrenia diagnoses (result).",
+ {replaces:'What did the DSM-III introduce for the first time'});
+Q('m7-dsm','a','A clinician needs cultural-difference guidance, specific assessment tools, and information on emerging conditions. Which DSM-5-TR section?',
+ ['Section III','Section I','Section II','The appendix of axes'],
+ "Section III holds specific assessment tools, cultural differences, and emerging conditions (Notes §C). Section II is criteria and codes; Section I is basic guidelines. Pair: Section II vs Section III.",
+ {replaces:'Which DSM-5-TR section holds specific'});
+Q('m7-dsm','c','Which statement correctly contrasts DSM-5-TR Sections I and II?',
+ ['Section I: basic guidelines for professional use; Section II: criteria and codes, the largest section','Section I: criteria and codes; Section II: basic guidelines','Section I: cultural tools and emerging conditions; Section II: basic guidelines','Section I: the five axes; Section II: operational definitions'],
+ "Section I = basic guidelines for professional use; Section II = criteria and codes, the largest; Section III = tools, culture, emerging conditions (Notes §C). Pair: Section I vs Section II.",
+ {replaces:'What does DSM-5-TR Section I contain'});
+Q('m7-dsm','c','Which statement correctly contrasts Kräpelin\'s 1883 system with the first DSM?',
+ ['Kräpelin: symptom patterns pointing to a physiological cause; first DSM (1952, APA): topical descriptions of specific problem behaviors','Kräpelin: topical descriptions of problem behaviors; first DSM: symptom patterns pointing to a physiological cause','Kräpelin: the five-axis system; first DSM: operational definitions','Kräpelin: the APA\'s first manual; first DSM: a German classification'],
+ "Kräpelin (1883) centered on symptom patterns suggesting an underlying physiological cause; the first DSM (1952, APA) developed organically as topical descriptions of specific problem behaviors (Notes §C). Pair: Kräpelin vs DSM-I.",
+ {replaces:'How did the earliest versions of the DSM develop'});
+
+/* ---- m7-mde ---- */
+Q('m7-mde','c','Which statement correctly contrasts manic and hypomanic episodes?',
+ ['Manic: one week or longer; hypomanic: four or more days; both need at least three symptoms','Manic: four or more days; hypomanic: one week or longer','Manic: two weeks and five symptoms; hypomanic: one week and three symptoms','Manic: three symptoms; hypomanic: five symptoms'],
+ "Manic episode = one week or longer; hypomanic = four or more days; both need at least three symptoms (Notes §D). Two weeks and five symptoms belong to a major depressive episode. Pair: manic vs hypomanic.",
+ {replaces:'What is the minimum duration for a hypomanic'});
+Q('m7-mde','a','For five days, a woman is unusually energetic, talkative, sleeps little, and is full of new plans; it ends before a week is up. Which episode fits best?',
+ ['Hypomanic episode','Manic episode','Major depressive episode','Persistent depressive disorder'],
+ "Four or more days with at least three symptoms = hypomanic; a manic episode needs one week or longer (Notes §D). Pair: hypomanic (4+ days) vs manic (1+ week).",
+ {replaces:'What is the minimum duration for a manic'});
+Q('m7-mde','c','Which statement correctly contrasts the primary treatments for depressive and manic episodes?',
+ ['Depressive: antidepressants such as SSRIs plus therapy; manic: mood-stabilizing drugs such as lithium','Depressive: mood stabilizers such as lithium; manic: SSRIs plus therapy','Both are treated first with lithium','Depressive: antipsychotics only; manic: talk therapy only'],
+ "Major depressive episodes: psychoactive drugs (SSRIs most often) plus therapy (Notes §D; Lecture 29:42). Manic/hypomanic episodes: mood stabilizers, historically lithium (Lecture 34:31). Pair: antidepressant vs mood stabilizer.",
+ {replaces:'What is the primary treatment for a manic'});
+Q('m7-mde','a','A man who has fished every weekend for 30 years no longer enjoys it, or anything else. Which symptom is this?',
+ ['Anhedonia','Grandiosity','Psychomotor retardation','Distractibility'],
+ "Anhedonia = loss of interest in joyful things, a core MDE symptom (Notes §D; Lecture 28:00). Grandiosity is a manic symptom. Pair: anhedonia (depression) vs grandiosity (mania).",
+ {replaces:'What is anhedonia'});
+Q('m7-mde','a','During an episode, a man insists he will soon be president and that he is smarter than all his professors. Which symptom is this?',
+ ['Grandiosity','Anhedonia','Excessive guilt','Psychomotor agitation'],
+ "Grandiosity = an inflated sense of self-esteem, a manic/hypomanic symptom (Notes §D). Pair: grandiosity (mania) vs worthlessness (depression).",
+ {replaces:'What is grandiosity'});
+Q('m7-mde','c','Which statement correctly contrasts SSRIs and SNRIs?',
+ ['SSRIs block reuptake of serotonin; SNRIs block reuptake of serotonin and norepinephrine','SSRIs block reuptake of serotonin and norepinephrine; SNRIs block only serotonin','SSRIs are mood stabilizers; SNRIs are antidepressants','SSRIs were the earliest antidepressants; SNRIs replaced lithium'],
+ "SSRI = selective serotonin reuptake inhibitor; SNRI = serotonin and norepinephrine reuptake inhibitor, used for the ~20% SSRIs don't help (Lecture 29:47–30:12). Pair: SSRI vs SNRI.",
+ {replaces:'What does SNRI stand for'});
+Q('m7-mde','a','A patient\'s depressive symptoms began the week she started a new prescription. Before diagnosing a major depressive episode, what should the clinician do?',
+ ['Rule out effects of substances and general medical conditions','Start an SSRI right away','Check for at least three manic symptoms','Wait two years to confirm it'],
+ "Before treating an MDE, effects of substances and general medical conditions must be ruled out (Notes §D). Pair: rule-outs vs diagnosis.",
+ {replaces:'Before treating a major depressive episode'});
+Q('m7-mde','a','A psychiatrist starts a severely depressed patient on medication and schedules therapy for a few weeks later. Why the delay?',
+ ['So the patient can focus well enough for therapy to work','Because therapy and medication can\'t be combined','Because therapy is less effective than medication','Because the medication takes two years to work'],
+ "Drugs are often given first for 2–4 weeks so the person isn't too low-energy or unfocused for therapy (Lecture 31:36). Pair: medication first vs therapy second.",
+ {replaces:'Why are psychoactive drugs often prescribed'});
+Q('m7-mde','a','A patient\'s extreme manic episodes haven\'t responded to other drugs. Which mood stabilizer, historically the most effective, might be used despite its side effects?',
+ ['Lithium (Lithobid)','Haloperidol','An SSRI','An MAOI'],
+ "Lithium historically works best but is kept for extreme cases because of its side effects (Lecture 34:36). Haloperidol is an antipsychotic, not a mood stabilizer. Pair: lithium vs haloperidol.",
+ {replaces:'Which mood stabilizer historically works best'});
+Q('m7-mde','c','Which statement correctly contrasts the earliest antidepressants with the most-prescribed ones today?',
+ ['Earliest: MAOIs; most prescribed today: SSRIs','Earliest: SSRIs; most prescribed today: MAOIs','Earliest: SNRIs; most prescribed today: lithium','Earliest: lithium; most prescribed today: SNRIs'],
+ "MAOIs were the earliest antidepressants; SSRIs are the most frequently prescribed now (Notes §D; Lecture 29:42). Pair: MAOI vs SSRI.",
+ {replaces:'Which antidepressants were the earliest'});
+
+/* ---- m7-mood ---- */
+Q('m7-mood','c','Which statement correctly contrasts unipolar and bipolar mood disorders?',
+ ['Unipolar: depression with no manic or hypomanic episode ever; bipolar: at least one manic or hypomanic episode','Unipolar: at least one manic episode; bipolar: depression only','Unipolar: lasts two weeks; bipolar: lasts one week','Both require a manic episode; they differ only in duration'],
+ "Any manic or hypomanic episode rules out a unipolar disorder; a single manic episode meets the bipolar criterion (Notes §D). Pair: unipolar vs bipolar.",
+ {replaces:'Which history rules out a unipolar'});
+Q('m7-mood','c','Which statement correctly contrasts major depressive disorder and persistent depressive disorder?',
+ ['Both are unipolar; MDD is far more common (15% lifetime) and PDD, also called dysthymia, is rarer (0.5%)','MDD is bipolar; PDD is unipolar','PDD is far more common (15%); MDD is rarer (0.5%)','MDD is also called dysthymia; PDD is also called cyclothymia'],
+ "MDD and PDD are the two unipolar disorders; national lifetime prevalence is 15% for MDD and 0.5% for PDD in the notes; PDD = dysthymia (Notes §D; Lecture 27:08). Cyclothymic disorder is in the bipolar group. Pair: MDD vs PDD.",
+ {replaces:'What is the lifetime prevalence of persistent'});
+Q('m7-mood','a','A patient has had one clear manic episode and no other mood history. Which group does this fit?',
+ ['Bipolar disorders','Unipolar mood disorders','Persistent depressive disorder','No disorder: a single episode isn\'t enough'],
+ "A single manic episode is enough to meet the bipolar row's episode criterion (Notes §D; Lecture 38:43). Pair: one manic episode (bipolar) vs depression only (unipolar).",
+ {replaces:"Which is enough to meet the bipolar row's episode"});
+Q('m7-mood','a','Over two years, a patient has had about seven alternating stretches of hypomania and depression. Which group does this fit?',
+ ['Bipolar disorders','Unipolar mood disorders','A single major depressive episode','No disorder, since none was a full manic episode'],
+ "\"Numerous\" alternating periods of hypomania and depression, usually more than five, over at least two years fall in the bipolar group (Lecture 38:49–38:58; Notes §D). Pair: alternating highs and lows (bipolar) vs lows only (unipolar).",
+ {replaces:'According to Kerr, "numerous"'});
+Q('m7-mood','a','A newly diagnosed bipolar patient\'s first treatment step is learning everything she can about the disorder. What is this called?',
+ ['Psychoeducation','Cognitive behavioral therapy','Mood stabilization','Psychoanalysis'],
+ "Psychoeducation is listed first for bipolar disorder because it has no cure and tends to worsen with age (Notes §D; Lecture 39:42). Pair: psychoeducation vs psychotherapy.",
+ {replaces:'Which treatment is listed first for bipolar'});
+Q('m7-mood','a','A therapist invites a bipolar client\'s spouse to join some sessions. Why is this common?',
+ ['Bipolar disorder is very hard on relationships','Spouses must consent to lithium treatment','Bipolar disorder is caused by family conflict','Family members are needed to confirm the manic episode'],
+ "Psychotherapy for bipolar disorder often involves family members because the disorder is very hard on relationships (Notes §D). Pair: family therapy (relationships) vs psychoeducation (the patient learning).",
+ {replaces:'Why does psychotherapy for bipolar disorder'});
+Q('m7-mood','a','A 25-year-old woman asks how her risk of a mood disorder compares with her twin brother\'s. What do the notes say?',
+ ['She is 2–3 times more likely to develop one','Their risk is the same','He is 2–3 times more likely to develop one','She is 15 times more likely to develop one'],
+ "Females are 2–3 times more likely than males to develop a mood disorder; average onset is the mid-20s for both (Notes §D). Pair: sex difference vs age of onset.",
+ {replaces:'Compared with males, how likely'});
+Q('m7-mood','a','A patient with bipolar disorder also shows intense worry, inattention and impulsivity, and trauma symptoms. What do the notes say about this?',
+ ['Anxiety, ADHD, and PTSD are highly comorbid with bipolar disorder','These symptoms rule out bipolar disorder','These symptoms mean the diagnosis should be unipolar','Only substance use is comorbid with bipolar disorder'],
+ "The notes list anxiety, ADHD, and PTSD as highly comorbid with bipolar disorder (Notes §D). Pair: comorbidity vs rule-out.",
+ {replaces:'Which conditions are listed as highly comorbid'});
+Q('m7-mood','c','Which statement correctly contrasts the duration requirements for a major depressive episode and the notes\' unipolar disorder row?',
+ ['MDE: at least two weeks; unipolar row: depressed mood most days for at least two years','MDE: at least two years; unipolar row: at least two weeks','Both require at least two weeks','Both require at least one week'],
+ "An MDE needs five or more symptoms for two weeks; the unipolar row needs depression most days for at least two years (Notes §D; Lecture 37:15). Watch out: two years is really the PDD (dysthymia) criterion; MDD itself is built from 2-week episodes. Pair: 2 weeks vs 2 years.",
+ {replaces:"In the notes' unipolar row, how long"});
+
+/* ---- m7-asd ---- */
+Q('m7-asd','c','Which statement correctly contrasts the pre-2013 ASD categories with the current levels?',
+ ['Before 2013: separate diagnoses (autistic disorder, PDD-NOS, Asperger\'s); now: one spectrum rated by how much support is needed (Levels 1–3)','Before 2013: Levels 1–3; now: autistic disorder, PDD-NOS, and Asperger\'s','Both use the same three named diagnoses','Before 2013: one spectrum; now: separate diagnoses'],
+ "Historically ASD was split into autistic disorder (most severe), PDD-NOS (middle), and Asperger's (mildest); now it's one spectrum with Levels 1–3 by support needed (Notes §E). Pair: historical categories vs current levels.",
+ {replaces:'Which ASD level is currently the lowest'});
+Q('m7-asd','a','Before 2013, a boy with typical language development but real trouble with social skills got which diagnosis?',
+ ['Asperger\'s syndrome','Autistic disorder','PDD-NOS','ASD Level 3'],
+ "Asperger's syndrome = milder symptoms affecting communication or social skills (Notes §E). Autistic disorder was the most severe. Pair: Asperger's (mildest) vs autistic disorder (most severe).",
+ {replaces:'Which historical category was characterized by milder'});
+Q('m7-asd','a','Before 2013, a girl whose symptoms were too severe for Asperger\'s but didn\'t fully meet the criteria for autistic disorder got which diagnosis?',
+ ['Pervasive Developmental Disorder, Not Otherwise Specified','Asperger\'s syndrome','Autistic disorder','ASD Level 2'],
+ "PDD-NOS went to children in the middle who didn't fully meet autistic disorder or Asperger's criteria (Notes §E; Lecture 44:10). Pair: PDD-NOS (middle) vs Asperger's (mild).",
+ {replaces:'Which diagnosis was given to children who fell in the middle'});
+Q('m7-asd','a','Before 2013, a nonverbal child placed in a special-education classroom most likely had which diagnosis?',
+ ['Autistic disorder','Asperger\'s syndrome','PDD-NOS','ASD Level 1'],
+ "Autistic disorder was the most severe category; those children usually weren't mainstreamed (Lecture 44:01; Notes §E). Pair: autistic disorder vs Asperger's.",
+ {replaces:'Before 2013, which historical category was used for the most severe'});
+Q('m7-asd','c','Which statement correctly contrasts ASD Level 1 and Level 3?',
+ ['Level 1 requires some support; Level 3 requires very substantial support','Level 1 requires very substantial support; Level 3 requires some support','Level 1 is the old autistic disorder; Level 3 is Asperger\'s','Both require substantial support; they differ only in age of onset'],
+ "Level 1 = some support (lowest); Level 2 = substantial; Level 3 = very substantial (Notes §E). The current levels run the opposite direction from the old severity list. Pair: Level 1 vs Level 3.",
+ {replaces:'How much support does ASD Level 1'});
+Q('m7-asd','a','A parent notices her 2-year-old rarely makes eye contact, doesn\'t respond to his name, and lines up toys the same way over and over. Which pair of ASD features does this show?',
+ ['Social communication deficits and repetitive or restricted behaviors','Grandiosity and racing thoughts','Anhedonia and psychomotor retardation','Inattention and hyperactivity'],
+ "ASD is defined by social communication deficits plus repetitive or restricted behaviors, emerging in the first 3 years (Notes §E). Pair: ASD's two core features vs ADHD-like symptoms.",
+ {replaces:'Which two features define ASD'});
+Q('m7-asd','a','Two children both have ASD: one needs only minor help with planning, the other needs care throughout the day. How can they share one diagnosis?',
+ ['It is a spectrum: symptoms vary in degree from mild to severe','One of them must be misdiagnosed','The milder child has Asperger\'s, which is a separate disorder today','ASD severity depends only on age'],
+ "ASD is a spectrum disorder because its symptoms vary in degree from mild to severe (Notes §E). Asperger's is no longer a separate diagnosis. Pair: spectrum vs separate categories.",
+ {replaces:'Why is ASD called a spectrum disorder'});
+
+/* ---- m7-pharm ---- */
+Q('m7-pharm','c','Which statement correctly contrasts agonists and antagonists?',
+ ['Agonists increase activity at the synapse; antagonists reduce it','Agonists reduce activity at the synapse; antagonists increase it','Both increase activity, at different receptors','Agonists act on the liver; antagonists act on the brain'],
+ "Agonists increase activity at the synapse; antagonists reduce it (Notes §F). Pair: agonist vs antagonist.",
+ {replaces:'What do agonist drugs do'});
+Q('m7-pharm','a','A drug boosts GABA activity at the synapse to calm a patient\'s anxiety. What type of drug is it?',
+ ['Agonist','Antagonist','Reuptake blocker for glutamate','Metabolite'],
+ "Increasing activity at the synapse = agonist (Notes §F). Blocking or lowering activity would be an antagonist. Pair: agonist vs antagonist.",
+ {replaces:'What do antagonist drugs do'});
+Q('m7-pharm','c','Which statement correctly contrasts glutamate and GABA?',
+ ['Glutamate: major excitatory neurotransmitter, tied to learning; GABA: major inhibitory, tied to anxiety and epilepsy','Glutamate: major inhibitory, tied to anxiety; GABA: major excitatory, tied to learning','Both are inhibitory; glutamate acts in the PNS','Glutamate: reward and Parkinson\'s; GABA: arousal and depression'],
+ "Glutamate = learning, major excitatory; GABA = anxiety disorders, epilepsy, major inhibitory (Notes §F table). Pair: excitatory vs inhibitory.",
+ {replaces:'Which neurotransmitter is the major excitatory'});
+Q('m7-pharm','a','A patient with Parkinson\'s disease has trouble starting and controlling movements. Which neurotransmitter\'s motor circuits does the notes\' table link to this?',
+ ['Dopamine','Acetylcholine','Serotonin','GABA'],
+ "Dopamine = reward circuits, motor circuits involved in Parkinson's, schizophrenia (Notes §F table). Acetylcholine handles PNS muscle movement, a common distractor. Pair: dopamine (Parkinson's) vs acetylcholine (Alzheimer's).",
+ {replaces:"In the notes' table, which neurotransmitter is tied to reward circuits"});
+Q('m7-pharm','a','A researcher studying memory loss in Alzheimer\'s disease would focus on which neurotransmitter from the notes\' table?',
+ ['Acetylcholine','Dopamine','Norepinephrine','Glutamate'],
+ "Acetylcholine = learning and memory, Alzheimer's disease, PNS muscle movement (Notes §F table). Glutamate is tied to learning too but not to Alzheimer's in the table. Pair: acetylcholine vs glutamate.",
+ {replaces:"In the notes' neurotransmitter table, which neurotransmitter is tied to lea"});
+Q('m7-pharm','a','After a long race, a runner feels euphoric and barely notices her aching legs. Which neurotransmitters from the notes\' table explain this?',
+ ['Endogenous opioids (endorphins and enkephalins)','Acetylcholine','GABA','Norepinephrine'],
+ "Endogenous opioids (endorphins, enkephalins) = pain, analgesia, reward (Notes §F table). Pair: opioids (pain relief) vs norepinephrine (arousal).",
+ {replaces:'Endorphins and enkephalins'});
+Q('m7-pharm','c','Which statement correctly contrasts pharmacokinetics and a drug\'s mechanism of action?',
+ ['Pharmacokinetics: how the body handles the drug (LADME); mechanism of action: the biochemical interaction that produces its effect','Pharmacokinetics: the biochemical interaction at the receptor; mechanism of action: how the body absorbs and excretes the drug','Both mean how the drug is excreted','Pharmacokinetics: how drugs affect behavior; mechanism of action: the LADME steps'],
+ "Pharmacokinetics = how the body handles a drug, tracked with LADME; MOA = the specific biochemical interaction producing the effect (Notes §F). Psychopharmacology is the broader study of how drugs affect behavior. Pair: pharmacokinetics vs MOA.",
+ {replaces:'What is pharmacokinetics'});
+Q('m7-pharm','a','A patient takes her pill twice a day by mouth. Which LADME step describes how the drug is administered?',
+ ['Liberation','Absorption','Distribution','Excretion'],
+ "L = liberation: how the drug is administered, e.g., a pill taken twice a day (Lecture 52:05). Pair: liberation (administration) vs absorption (entering the bloodstream).",
+ {replaces:'In LADME, what does the L stand for'});
+Q('m7-pharm','a','A patient with liver disease feels a drug\'s effects far longer than expected. Which LADME step is most likely impaired?',
+ ['Metabolism','Liberation','Distribution','Absorption'],
+ "Metabolism, mainly in the liver, breaks the drug down so it no longer has psychoactive effects (Notes §F). Pair: metabolism (liver) vs excretion (leaving the body).",
+ {replaces:'In LADME, which step breaks the drug down'});
+Q('m7-pharm','c','In LADME, which statement correctly contrasts distribution and excretion?',
+ ['Distribution: the drug reaches the organ of interest (the brain) and starts its effect; excretion: the drug leaves the body','Distribution: the drug leaves the body; excretion: the drug reaches the brain','Distribution: the liver breaks the drug down; excretion: how it is administered','Both describe how the drug is administered'],
+ "D = distribution to the organ of interest; E = excretion out of the body; M (metabolism) breaks it down in between (Notes §F). Pair: distribution vs excretion.",
+ {replaces:'In LADME, which step is how the drug leaves the body'});
+Q('m7-pharm','a','A psychiatrist prescribes the lowest dose that works and plans to taper the patient off as soon as possible. Which principle is she following?',
+ ['The minimum effective dose for the shortest time needed','The maximum tolerated dose for the fastest result','A fixed dose for life','Doubling the dose until side effects appear'],
+ "Kerr: use the minimum amount that is effective for the shortest period of time needed (Lecture 51:09). Pair: minimum effective dose vs maximum dose.",
+ {replaces:'Kerr says psychoactive drugs should be used at what dose'});
